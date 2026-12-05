@@ -1,73 +1,86 @@
 # Appseal
 
-[![tests](https://github.com/tamikolaw/Appseal/actions/workflows/tests.yml/badge.svg)](https://github.com/tamikolaw/Appseal/actions/workflows/tests.yml)
+[![tests](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml/badge.svg)](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml)
 
-Песочница для AppImage с графическим интерфейсом в духе [Flatseal](https://github.com/tchx84/Flatseal).
-Каждый AppImage запускается через [bubblewrap](https://github.com/containers/bubblewrap) с теми правами, которые вы ему дали.
+**English** · [Русский](README.ru.md) · [Português](README.pt.md) · [Español](README.es.md) · [Deutsch](README.de.md)
 
-## Возможности
+A graphical sandbox manager for AppImage, in the spirit of [Flatseal](https://github.com/tchx84/Flatseal).
+Every AppImage is launched through [bubblewrap](https://github.com/containers/bubblewrap) with exactly the permissions you give it.
 
-- Права для каждого приложения и общие настройки «Все AppImage»; если значение совпадает с общим, переопределение снимается само.
-- Приватный домашний каталог по умолчанию. Отдельно можно открыть «Загрузки», «Изображения», «Видео», «Музыка», «Документы» или весь `~`.
-- Сеть, сокеты X11/Wayland, звук (PulseAudio/PipeWire), GPU, KVM, USB, камеры.
-- Порталы с фильтрацией D-Bus: выбор файлов, тема оформления, уведомления, открытие ссылок, а также свои имена служб.
-- Фильтр системных вызовов (seccomp), изолированный `/tmp`, выбор вложенной песочницы.
-- Изменения применяются сразу. Appseal сам ведёт скрипт запуска в `~/.local/bin` и запись в меню приложений.
-- Настройки сохраняются при перемещении AppImage в другую папку.
-- Интерфейс на 13 языках; по умолчанию — язык системы (см. [«Языки»](#языки)).
-- Адаптивное окно: работает на экранах от 360 px, в том числе на телефонах. На узком экране список приложений и настройки показываются по очереди, на широком — рядом.
+## Features
 
-## Языки
+- Per-application permissions plus shared settings under "All AppImages". If a value matches the shared one, the override is removed automatically.
+- Private home folder by default. You can open Downloads, Pictures, Videos, Music, Documents, or the whole `~` separately.
+- Network, X11/Wayland sockets, audio (PulseAudio/PipeWire), GPU, KVM, USB, cameras.
+- Portals with D-Bus filtering: file chooser, appearance (theme), notifications, opening links, and your own service names.
+- System call filter (seccomp), isolated `/tmp`, and a choice of nested sandboxes.
+- Changes apply instantly. Appseal maintains the launcher script in `~/.local/bin` and the application menu entry for you.
+- Settings are kept when you move an AppImage to another folder.
+- Interface in 13 languages; the system language is used by default (see [Languages](#languages)).
+- Adaptive window: works on screens from 360 px wide, including phones. On a narrow screen the app list and the settings are shown one after the other; on a wide screen, side by side.
 
-Русский, португальский, английский, немецкий, французский, польский, арабский, украинский, турецкий, испанский, японский, упрощённый и традиционный китайский.
+## Languages
 
-- **По умолчанию** Appseal берёт язык системы (`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`). Если для него нет перевода, интерфейс английский.
-- **Выбор вручную**: «Все AppImage» → «Общие настройки» → «Язык». Названия языков показаны на них самих. Выбор вступает в силу после перезапуска; пункт «Как в системе» возвращает автоматический выбор.
-- Арабский отображается справа налево.
-- Сообщения командной строки (`appseal --run`, `--sync`) переводятся так же. Отчёт `--diagnose`, журналы и скрипты-обёртки пока остаются на русском.
+Russian (Русский), Portuguese (Português), English, German (Deutsch), French (Français), Polish (Polski), Arabic (العربية), Ukrainian (Українська), Turkish (Türkçe), Spanish (Español), Japanese (日本語), Simplified Chinese (简体中文) and Traditional Chinese (繁體中文).
 
-Как добавить или поправить перевод: [docs/TRANSLATING.md](docs/TRANSLATING.md).
+- **Default:** Appseal uses the system language (`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`). If there is no translation for it, the interface is in English.
+- **Manual choice:** All AppImages → Shared settings → Language. Language names are shown in their own language. The choice takes effect after a restart; "System default" restores automatic selection.
+- Arabic is displayed right to left.
+- Command-line messages (`appseal --run`, `--sync`) are translated the same way. The `--diagnose` report, logs and wrapper scripts are still in Russian.
 
-## Установка
+To add or fix a translation, see [docs/TRANSLATING.md](docs/TRANSLATING.md).
 
-Поддерживаются процессоры `x86_64` и `aarch64` (ARM64). На хосте должны быть `bubblewrap` и `xdg-dbus-proxy` (он нужен для порталов).
+## Installation
+
+Supported CPUs: `x86_64` and `aarch64` (ARM64). The host needs `bubblewrap` and `xdg-dbus-proxy` (the latter is required for portals).
+
+**From a prebuilt package (easiest).** Download the file for your CPU from the [Releases](https://github.com/TamikHui/Appseal/releases) page and install it:
 
 ```bash
-git clone https://github.com/tamikolaw/Appseal.git
+flatpak install --user ./appseal-<version>-x86_64.flatpak    # regular PCs and laptops
+flatpak install --user ./appseal-<version>-aarch64.flatpak   # ARM64
+```
+
+Run `uname -m` to see your architecture. Flatpak downloads the GNOME runtime from Flathub by itself. To verify a download: `sha256sum -c SHA256SUMS --ignore-missing`.
+
+**From source:**
+
+```bash
+git clone https://github.com/TamikHui/Appseal.git
 cd Appseal
-./build.sh run        # сборка Flatpak, установка и запуск (тесты не запускаются)
+./build.sh run        # build the Flatpak, install and launch it (tests are not run)
 ```
 
-Подробнее о сборке: [docs/BUILDING.md](docs/BUILDING.md).
+More about building: [docs/BUILDING.md](docs/BUILDING.md) (in Russian).
 
-## Как это работает
+## How it works
 
-Appseal не запускает приложения сам. Для каждого AppImage он записывает скрипт-обёртку (`~/.local/bin/appseal-<имя>-<хэш>`) и файл `.desktop`. Скрипт собирает аргументы `bwrap` по вашим правам и запускает AppImage. Профили лежат в `~/.config/appseal/profiles/`.
+Appseal does not launch applications itself. For each AppImage it writes a wrapper script (`~/.local/bin/appseal-<name>-<hash>`) and a `.desktop` file. The script assembles the `bwrap` arguments from your permissions and starts the AppImage. Profiles are stored in `~/.config/appseal/profiles/`.
 
-## Известные ограничения
+## Known limitations
 
-- **Сохранение рядом с исходным файлом.** Через «Портал: выбор файлов» приложение получает только выбранный файл и не может создать рядом новый: результат остаётся скрытым файлом `.xdp-…`. Для таких приложений (например, compressO) включите нужную папку, например «Видео», и выключите портал выбора файлов либо выберите папку вывода в настройках самого приложения.
-- **Тёмная тема GTK3/WebKitGTK.** Такие приложения не читают схему из портала, поэтому при включённом «Портал: тема оформления» Appseal передаёт им тёмную схему через `GTK_THEME` и файл `gtk-3.0/settings.ini`.
-- Проект проверялся на Fedora Atomic. На других дистрибутивах возможны отличия; сообщения об ошибках приветствуются.
-- **Кнопка «Показать в папке».** Приложения (compressO и другие на Tauri/Electron) просят хост подсветить файл через `org.freedesktop.FileManager1`. В песочнице это закрыто по умолчанию: включите «Файловый менеджер: показать в папке». Окно файлового менеджера откроется на хосте, поэтому он увидит файл только по настоящему пути: если приложение сохранило результат в своей приватной домашней папке (`~/.local/share/appseal/appdata/<id>`), откроется не то место. Для таких случаев выберите папку вывода из списка доступных (например, «Видео»).
-- **Телефоны.** Адаптивность проверена автоматически (окно 360 px, сворачивание панелей, кнопка «Назад», все языки), но не на настоящем телефоне. Сенсорное управление, экранную клавиатуру и работу в Phosh стоит проверить на устройстве.
-- **Другие архитектуры.** Фильтр системных вызовов (seccomp) собирается только для `x86_64` и `aarch64`. Например, на `riscv64` или 32-битном ARM приложения запускаются без него: переключатель «Фильтр системных вызовов» ничего не делает, а в журнале появляется предупреждение.
+- **Saving next to the source file.** With "Portal: file chooser" the application only receives the file you picked and cannot create a new one beside it, so the result stays as a hidden `.xdp-…` file. For such apps (for example compressO), enable the folder you need, such as Videos, and turn the file chooser portal off, or pick an output folder in the app's own settings.
+- **Dark theme in GTK3/WebKitGTK.** These apps do not read the color scheme from the portal, so when "Portal: appearance" is on, Appseal passes them the dark scheme through `GTK_THEME` and the `gtk-3.0/settings.ini` file.
+- The project has been tested on Fedora Atomic. Other distributions may behave differently; bug reports are welcome.
+- **"Show in folder" button.** Applications (compressO and other Tauri/Electron apps) ask the host to highlight a file via `org.freedesktop.FileManager1`. This is blocked in the sandbox by default: turn on "File manager: show in folder". The file manager window opens on the host, so it can only find the file by its real path. If the app saved its result in its private home (`~/.local/share/appseal/appdata/<id>`), the wrong place will open. In such cases choose an output folder from the available ones (for example Videos).
+- **Phones.** Adaptivity has been verified automatically (360 px window, collapsing panes, the Back button, all languages) but not on a real phone. Touch input, the on-screen keyboard and running under Phosh should be tested on a device.
+- **Other architectures.** The system call filter (seccomp) is built only for `x86_64` and `aarch64`. On `riscv64` or 32-bit ARM, for example, applications run without it: the "System call filter" switch does nothing and a warning appears in the log.
 
-## Безопасность самого Appseal
+## Security of Appseal itself
 
-Для запуска `bwrap` на хосте Flatpak-версии нужны `--filesystem=home` и `--talk-name=org.freedesktop.Flatpak`. Это широкие права, и вы доверяете им самому Appseal, а не только приложениям внутри песочницы.
+To run `bwrap` on the host, the Flatpak version needs `--filesystem=home` and `--talk-name=org.freedesktop.Flatpak`. These are broad permissions, and you trust Appseal itself with them, not only the applications inside the sandbox.
 
-## Тесты
+## Tests
 
-Тесты нужны разработчикам и не запускаются при обычной установке.
+Tests are for developers and are not run during a normal installation.
 
 ```bash
-./build.sh test       # только тесты
-./build.sh check      # тесты, затем сборка и установка
+./build.sh test       # tests only
+./build.sh check      # tests, then build and install
 ```
 
-Интеграционные тесты запускают настоящие `bwrap` и `xdg-dbus-proxy` и пропускаются, если их нет. Для тестов локализации и окна нужен `msgfmt` (пакет `gettext`), а для проверки шаблона переводов — ещё и правила `metainfo.its` (пакет `appstream`). В CI тесты идут на `x86_64` и `aarch64`.
+Integration tests run the real `bwrap` and `xdg-dbus-proxy` and are skipped if they are missing. Localization and window tests need `msgfmt` (the `gettext` package); checking the translation template also needs the `metainfo.its` rules (the `appstream` package). In CI the tests run on `x86_64` and `aarch64`.
 
-## Лицензия
+## License
 
-GPL-3.0-or-later, см. [LICENSE](LICENSE). Список изменений: [CHANGELOG.md](CHANGELOG.md).
+GPL-3.0-or-later, see [LICENSE](LICENSE). Changes are listed in [CHANGELOG.md](CHANGELOG.md) (in Russian).
