@@ -21,7 +21,7 @@ Jedes AppImage wird über [bubblewrap](https://github.com/containers/bubblewrap)
 
 ## Sprachen
 
-Russisch (Русский), Portugiesisch (Português), Englisch (English), Deutsch, Französisch (Français), Polnisch (Polski), Arabisch (العربية), Ukrainisch (Українська), Türkisch (Türkçe), Spanisch (Español), Japanisch (日本語), vereinfachtes Chinesisch (简体中文) und traditionelles Chinesisch (繁體中文).
+Russisch, Portugiesisch, Englisch, Deutsch, Französisch, Polnisch, Arabisch, Ukrainisch, Türkisch, Spanisch, Japanisch, vereinfachtes Chinesisch und traditionelles Chinesisch.
 
 - **Standard:** Appseal verwendet die Systemsprache (`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`). Gibt es dafür keine Übersetzung, erscheint die Oberfläche auf Englisch.
 - **Manuelle Wahl:** Alle AppImages → Gemeinsame Einstellungen → Sprache. Die Sprachnamen werden in der jeweiligen Sprache angezeigt. Die Wahl gilt nach einem Neustart; «Systemstandard» stellt die automatische Auswahl wieder her.
