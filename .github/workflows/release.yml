@@ -1,0 +1,141 @@
+name: release
+
+# Выпуск: поставьте тег вида v1.0.0 (git tag v1.0.0 && git push origin v1.0.0).
+# Workflow соберёт пакеты .flatpak для x86_64 и aarch64 на «родных» раннерах
+# и выложит их во вкладку Releases вместе с SHA256SUMS.
+# Запустить вручную для уже существующего тега можно во вкладке Actions → release → Run workflow.
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Существующий тег, например v1.0.0"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  APP_ID: io.github.tamikolaw.Appseal
+  TAG: ${{ inputs.tag || github.ref_name }}
+
+jobs:
+  bundle:
+    name: Пакет .flatpak (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Версия из тега
+        run: |
+          version="${TAG#v}"
+          echo "VERSION=${version}" >> "$GITHUB_ENV"
+          meson_version="$(sed -n "s/^project('appseal', version: '\([^']*\)'.*/\1/p" meson.build)"
+          if [ "$meson_version" != "$version" ]; then
+            echo "::warning::Версия в meson.build ($meson_version) не совпадает с тегом ($version)"
+          fi
+
+      - name: Установить flatpak и flatpak-builder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+
+      - name: Среда выполнения GNOME (версия берётся из манифеста)
+        run: |
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          runtime_version="$(python3 -c 'import json; print(json.load(open("io.github.tamikolaw.Appseal.json"))["runtime-version"])')"
+          flatpak install --user -y --noninteractive flathub \
+            "org.gnome.Platform//${runtime_version}" "org.gnome.Sdk//${runtime_version}"
+
+      - name: Сборка
+        # репозиторий вне дерева проекта: иначе он попадёт в исходники сборки
+        run: flatpak-builder --user --disable-rofiles-fuse --force-clean --repo=/tmp/appseal-repo build-dir "$APP_ID.json"
+
+      - name: Пакет .flatpak
+        # --runtime-repo: при установке пакета Flatpak сам предложит добавить Flathub и скачать среду GNOME
+        run: |
+          mkdir -p dist
+          flatpak build-bundle \
+            --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
+            /tmp/appseal-repo "dist/appseal-${VERSION}-${{ matrix.arch }}.flatpak" "$APP_ID"
+          ls -lh dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: appseal-flatpak-${{ matrix.arch }}
+          path: dist/appseal-*.flatpak
+          if-no-files-found: error
+
+  publish:
+    name: Публикация в Releases
+    needs: bundle
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: appseal-flatpak-*
+          path: dist
+          merge-multiple: true
+
+      - name: Контрольные суммы
+        working-directory: dist
+        run: |
+          sha256sum appseal-*.flatpak | tee SHA256SUMS
+
+      - name: Описание релиза
+        run: |
+          version="${TAG#v}"
+          # раздел этой версии из CHANGELOG.md, если он есть
+          awk -v v="$version" '
+            /^## \[/ { if (found) exit; if (index($0, "[" v "]")) { found = 1; next } }
+            found { print }
+          ' CHANGELOG.md > changes.md
+          {
+            echo "## Установка"
+            echo
+            echo "Скачайте пакет под свой процессор и выполните:"
+            echo
+            echo '```bash'
+            echo "flatpak install --user ./appseal-${version}-x86_64.flatpak   # обычные ПК и ноутбуки (x86-64)"
+            echo "flatpak install --user ./appseal-${version}-aarch64.flatpak  # ARM64: Raspberry Pi 4/5, телефоны, ноутбуки на ARM"
+            echo '```'
+            echo
+            echo "Узнать архитектуру: \`uname -m\` (\`x86_64\` или \`aarch64\`). Среду GNOME Flatpak скачает сам из Flathub."
+            echo "Проверка файлов: \`sha256sum -c SHA256SUMS --ignore-missing\`."
+            if [ -s changes.md ]; then
+              echo
+              echo "## Что нового"
+              cat changes.md
+            fi
+          } > notes.md
+          cat notes.md
+
+      - name: Создать или обновить релиз
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" dist/* --title "Appseal ${TAG#v}" --notes-file notes.md --verify-tag --repo "$GITHUB_REPOSITORY"
+          fi
