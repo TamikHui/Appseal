@@ -1,0 +1,739 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: appseal 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 03:42+0000\n"
+"PO-Revision-Date: 2026-12-01 12:00+0000\n"
+"Last-Translator: Appseal contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: data/io.github.tamikolaw.Appseal.desktop.in:3
+msgid "Appseal"
+msgstr "Appseal"
+
+#: data/io.github.tamikolaw.Appseal.desktop.in:4
+msgid "Sandbox permissions for AppImages, like Flatseal"
+msgstr "AppImage’lar için korumalı alan izinleri, Flatseal gibi"
+
+#: data/io.github.tamikolaw.Appseal.desktop.in:10
+msgid "appimage;sandbox;bwrap;bubblewrap;permissions;"
+msgstr "appimage;sandbox;korumalı alan;bwrap;bubblewrap;izinler;"
+
+#: data/io.github.tamikolaw.Appseal.Run.desktop.in:3
+msgid "Appseal (run in sandbox)"
+msgstr "Appseal (korumalı alanda çalıştır)"
+
+#: data/io.github.tamikolaw.Appseal.Run.desktop.in:4
+msgid "Run an AppImage inside its Appseal sandbox"
+msgstr "Bir AppImage’ı Appseal korumalı alanında çalıştırır"
+
+#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:7
+msgid "Manage AppImage sandbox permissions like Flatseal"
+msgstr "AppImage korumalı alan izinlerini Flatseal gibi yönetin"
+
+#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:10
+msgid ""
+"Appseal is a graphical tool for managing the sandbox permissions of AppImage "
+"applications, in the spirit of Flatseal. Each AppImage is launched through "
+"bubblewrap with exactly the access you allow: home folder or selected user "
+"folders, network, display and audio sockets, GPU, KVM, USB and cameras, plus "
+"filtered access to desktop portals."
+msgstr ""
+"Appseal, Flatseal anlayışıyla AppImage uygulamalarının korumalı alan "
+"izinlerini yönetmek için grafik bir araçtır. Her AppImage, bubblewrap "
+"üzerinden tam olarak sizin izin verdiğiniz erişimle başlatılır: ev klasörü "
+"veya seçili kullanıcı klasörleri, ağ, ekran ve ses soketleri, GPU, KVM, USB "
+"ve kameralar ile masaüstü portallarına süzülmüş erişim."
+
+#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:17
+msgid ""
+"Permissions are stored per application, with global defaults for all "
+"AppImages, and changes are applied instantly: Appseal keeps a launcher "
+"script and a menu entry up to date. Moving an AppImage to another folder "
+"keeps its settings."
+msgstr ""
+"İzinler uygulama başına saklanır, tüm AppImage’lar için genel varsayılanlar "
+"da vardır ve değişiklikler anında uygulanır: Appseal başlatma betiğini ve "
+"menü girdisini güncel tutar. Bir AppImage’ı başka bir klasöre taşımak "
+"ayarlarını korur."
+
+#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:34
+msgid "Initial release."
+msgstr "İlk sürüm."
+
+#: src/appseal.py:30
+msgid "Usage: appseal --run FILE.AppImage [ARGUMENTS…]"
+msgstr "Kullanım: appseal --run DOSYA.AppImage [ARGÜMANLAR…]"
+
+#: src/appseal.py:34
+#, python-brace-format
+msgid "Appseal: file not found: {path}"
+msgstr "Appseal: dosya bulunamadı: {path}"
+
+#: src/appseal.py:39
+#, python-brace-format
+msgid "Appseal: no permission to execute: {path}"
+msgstr "Appseal: çalıştırma izni yok: {path}"
+
+#: src/appseal.py:60
+#, python-brace-format
+msgid ""
+"Protected: {protected}; menu entries hidden: {hidden}; skipped (no "
+"permission to execute): {skipped}"
+msgstr ""
+"Korunan: {protected}; gizlenen menü girdisi: {hidden}; atlanan (çalıştırma "
+"izni yok): {skipped}"
+
+#: src/appseal.py:71
+#, python-brace-format
+msgid "GTK 4 / libadwaita not found: {error}"
+msgstr "GTK 4 / libadwaita bulunamadı: {error}"
+
+#: src/editors.py:77
+msgid "Choose folder…"
+msgstr "Klasör seç…"
+
+#: src/editors.py:100
+msgid "from global settings"
+msgstr "ortak ayarlardan"
+
+#: src/editors.py:110
+msgid "Allow writing"
+msgstr "Yazmaya izin ver"
+
+#: src/editors.py:114
+msgid "Remove"
+msgstr "Kaldır"
+
+#: src/editors.py:153
+msgid "Custom folders"
+msgstr "Özel klasörler"
+
+#: src/editors.py:153
+msgid ""
+"Extra access to folders. ~ is the home folder; the pencil allows writing."
+msgstr "Klasörlere ek erişim. ~ ev klasörüdür; kalem yazmaya izin verir."
+
+#: src/editors.py:154
+msgid "Path, e.g. ~/Music"
+msgstr "Yol, örn. ~/Müzik"
+
+#: src/editors.py:155
+msgid "read and write"
+msgstr "okuma ve yazma"
+
+#: src/editors.py:155
+msgid "read only"
+msgstr "salt okunur"
+
+#: src/editors.py:166
+msgid "AppImage search folders"
+msgstr "AppImage arama klasörleri"
+
+#: src/editors.py:167
+#, python-brace-format
+msgid "In addition to {dirs}. ~ is the home folder."
+msgstr "{dirs} klasörlerine ek olarak. ~ ev klasörüdür."
+
+#: src/editors.py:168
+msgid "Path, e.g. ~/Games"
+msgstr "Yol, örn. ~/Oyunlar"
+
+#: src/editors.py:173
+msgid "Environment variables"
+msgstr "Ortam değişkenleri"
+
+#: src/editors.py:173
+msgid "NAME=value"
+msgstr "AD=değer"
+
+#: src/editors.py:178
+msgid "Name, e.g. org.freedesktop.Notifications"
+msgstr "Ad, örn. org.freedesktop.Notifications"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "B"
+msgstr "B"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "KB"
+msgstr "KB"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "MB"
+msgstr "MB"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "GB"
+msgstr "GB"
+
+#: src/window.py:60
+msgid "Home folder"
+msgstr "Ev klasörü"
+
+#: src/window.py:60
+msgid ""
+"The whole ~. Off (default): the app gets its own private HOME and receives "
+"files through the file chooser dialog"
+msgstr ""
+"Tüm ~. Kapalı (varsayılan): uygulama kendi özel HOME klasörüne sahip olur ve "
+"dosyaları seçim penceresi üzerinden alır"
+
+#: src/window.py:61
+msgid "Downloads"
+msgstr "İndirilenler"
+
+#: src/window.py:61
+msgid "XDG downloads folder (follows the system language)"
+msgstr "XDG indirilenler klasörü (sistem diline uyar)"
+
+#: src/window.py:62
+msgid "Pictures"
+msgstr "Resimler"
+
+#: src/window.py:62
+msgid "XDG pictures folder"
+msgstr "XDG resimler klasörü"
+
+#: src/window.py:63
+msgid "Videos"
+msgstr "Videolar"
+
+#: src/window.py:63
+msgid ""
+"XDG videos folder. Needed if the app saves its result next to the source "
+"file (then it is better to turn off “Portal: file chooser”)"
+msgstr ""
+"XDG videolar klasörü. Uygulama sonucu kaynak dosyanın yanına kaydediyorsa "
+"gerekir (o zaman “Portal: dosya seçici” seçeneğini kapatmak daha iyidir)"
+
+#: src/window.py:64
+msgid "Music"
+msgstr "Müzik"
+
+#: src/window.py:64
+msgid "XDG music folder"
+msgstr "XDG müzik klasörü"
+
+#: src/window.py:65
+msgid "Documents"
+msgstr "Belgeler"
+
+#: src/window.py:65
+msgid "XDG documents folder"
+msgstr "XDG belgeler klasörü"
+
+#: src/window.py:66 src/window.py:87
+msgid "Network"
+msgstr "Ağ"
+
+#: src/window.py:66
+msgid "Allow network access"
+msgstr "Ağ erişimine izin ver"
+
+#: src/window.py:67
+msgid "Wayland socket"
+msgstr "Wayland soketi"
+
+#: src/window.py:68
+msgid "Gives access to all windows of the X server — Wayland is safer"
+msgstr "X sunucusunun tüm pencerelerine erişim verir — Wayland daha güvenlidir"
+
+#: src/window.py:69
+msgid "Sound"
+msgstr "Ses"
+
+#: src/window.py:70
+msgid "Screen recording and modern audio"
+msgstr "Ekran kaydı ve modern ses"
+
+#: src/window.py:74
+msgid "Cameras"
+msgstr "Kameralar"
+
+#: src/window.py:75
+msgid "Portal: appearance"
+msgstr "Portal: görünüm"
+
+#: src/window.py:75
+msgid "The system’s light/dark scheme and fonts"
+msgstr "Sistemin açık/koyu şeması ve yazı tipleri"
+
+#: src/window.py:76
+msgid "Portal: notifications"
+msgstr "Portal: bildirimler"
+
+#: src/window.py:76
+msgid "Showing notifications"
+msgstr "Bildirimleri gösterme"
+
+#: src/window.py:77
+msgid "Portal: open link"
+msgstr "Portal: bağlantı aç"
+
+#: src/window.py:77
+msgid "Opening links in the host browser"
+msgstr "Bağlantıları ana bilgisayarın tarayıcısında açma"
+
+#: src/window.py:78
+msgid "Portal: file chooser"
+msgstr "Portal: dosya seçici"
+
+#: src/window.py:78
+msgid ""
+"The system shows the “Open” and “Save” dialogs; the app only receives the "
+"files you pick. New files cannot be created next to the chosen one — for "
+"such apps, turn this off and grant access to the needed folder"
+msgstr ""
+"“Aç” ve “Kaydet” pencerelerini sistem gösterir; uygulama yalnızca seçtiğiniz "
+"dosyaları alır. Seçilen dosyanın yanında yeni dosya oluşturulamaz — bu tür "
+"uygulamalar için bunu kapatın ve gereken klasöre erişim verin"
+
+#: src/window.py:79
+msgid "File manager: show in folder"
+msgstr "Dosya yöneticisi: klasörde göster"
+
+#: src/window.py:79
+msgid ""
+"The “Show in folder” button: the app can ask the system file manager to "
+"highlight a file. It cannot read or open files this way"
+msgstr "“Klasörde göster” düğmesi: uygulama, sistemin dosya yöneticisinden bir dosyayı vurgulamasını isteyebilir. Bu yolla dosyaları okuyamaz veya açamaz"
+
+#: src/window.py:80
+msgid "System call filter"
+msgstr "Sistem çağrısı filtresi"
+
+#: src/window.py:80
+msgid "seccomp: blocks dangerous kernel calls"
+msgstr "seccomp: tehlikeli çekirdek çağrılarını engeller"
+
+#: src/window.py:81
+msgid "Nested sandboxes"
+msgstr "İç içe korumalı alanlar"
+
+#: src/window.py:81
+msgid ""
+"Needed by Chromium/Electron; turn off for stricter isolation if the app "
+"works without them"
+msgstr ""
+"Chromium/Electron için gereklidir; uygulama onlarsız çalışıyorsa daha sıkı "
+"yalıtım için kapatın"
+
+#: src/window.py:82
+msgid "Strict /etc"
+msgstr "Sıkı /etc"
+
+#: src/window.py:82
+msgid "Only the needed files are visible, not the whole /etc"
+msgstr "/etc’nin tamamı değil, yalnızca gerekli dosyalar görünür"
+
+#: src/window.py:83
+msgid "Temporary files on disk"
+msgstr "Diskte geçici dosyalar"
+
+#: src/window.py:83
+msgid ""
+"AppImage extraction and /var/tmp go to ~/.cache/appseal/tmp instead of RAM"
+msgstr "AppImage açma ve /var/tmp, RAM yerine ~/.cache/appseal/tmp içine gider"
+
+#: src/window.py:86
+msgid "File system"
+msgstr "Dosya sistemi"
+
+#: src/window.py:86
+msgid "Access to files"
+msgstr "Dosyalara erişim"
+
+#: src/window.py:87
+msgid "Internet access"
+msgstr "İnternet erişimi"
+
+#: src/window.py:88
+msgid "Sockets"
+msgstr "Soketler"
+
+#: src/window.py:89
+msgid "Devices"
+msgstr "Aygıtlar"
+
+#: src/window.py:90
+msgid "Portals"
+msgstr "Portallar"
+
+#: src/window.py:90
+msgid ""
+"D-Bus buses are closed; portals are let through a filter, interface by "
+"interface"
+msgstr ""
+"D-Bus yolları kapalıdır; portallar arayüz arayüz bir filtreden geçirilir"
+
+#: src/window.py:91
+msgid "Features"
+msgstr "Özellikler"
+
+#: src/window.py:135
+msgid "Refresh list"
+msgstr "Listeyi yenile"
+
+#: src/window.py:139
+msgid "Search"
+msgstr "Ara"
+
+#: src/window.py:151
+msgid "Permissions"
+msgstr "İzinler"
+
+#: src/window.py:154
+msgid "Reset settings"
+msgstr "Ayarları sıfırla"
+
+#: src/window.py:161
+msgid "Choose an AppImage"
+msgstr "Bir AppImage seçin"
+
+#: src/window.py:162
+msgid ""
+"Choose an app on the left, or “All AppImages” for shared settings. Changes "
+"are saved immediately."
+msgstr ""
+"Solda bir uygulama seçin ya da ortak ayarlar için “Tüm AppImage’lar” seçin. "
+"Değişiklikler hemen kaydedilir."
+
+#: src/window.py:177
+msgid "Application"
+msgstr "Uygulama"
+
+#: src/window.py:178
+msgid "File"
+msgstr "Dosya"
+
+#: src/window.py:179
+msgid "Sandbox in the applications menu"
+msgstr "Uygulama menüsünde korumalı alan"
+
+#: src/window.py:181
+msgid "Run now"
+msgstr "Şimdi çalıştır"
+
+#: src/window.py:181
+msgid "With the current settings; output is written to the log"
+msgstr "Geçerli ayarlarla; çıktı günlüğe yazılır"
+
+#: src/window.py:183
+msgid "Run"
+msgstr "Çalıştır"
+
+#: src/window.py:186
+msgid "Launch log"
+msgstr "Çalıştırma günlüğü"
+
+#: src/window.py:187
+msgid "Open"
+msgstr "Aç"
+
+#: src/window.py:190
+msgid "Application data"
+msgstr "Uygulama verileri"
+
+#: src/window.py:191
+msgid "Private home folder, used when access to yours is off"
+msgstr "Sizinkine erişim kapalıyken kullanılan özel ev klasörü"
+
+#: src/window.py:192
+msgid "Delete…"
+msgstr "Sil…"
+
+#: src/window.py:201
+msgid "Shared settings"
+msgstr "Ortak ayarlar"
+
+#: src/window.py:202
+msgid "Apply to all AppImages; an app’s own settings override them."
+msgstr ""
+"Tüm AppImage’lara uygulanır; uygulamanın kendi ayarları bunları geçersiz "
+"kılar."
+
+#: src/window.py:204
+msgid "Protect all AppImages automatically"
+msgstr "Tüm AppImage’ları otomatik koru"
+
+#: src/window.py:205
+msgid ""
+"Every AppImage found gets a sandboxed menu entry, and the regular entries of "
+"the same app (AppImageLauncher, Gear Lever, etc.) are hidden. Can also be "
+"turned off for a single app."
+msgstr ""
+"Bulunan her AppImage korumalı alanlı bir menü girdisi alır, aynı uygulamanın "
+"sıradan girdileri (AppImageLauncher, Gear Lever vb.) gizlenir. Tek bir "
+"uygulama için de kapatılabilir."
+
+#: src/window.py:211
+msgid "Open AppImages with Appseal"
+msgstr "AppImage’ları Appseal ile aç"
+
+#: src/window.py:212
+msgid ""
+"Double-clicking in the file manager will run the file in the sandbox. File "
+"managers that execute the file directly bypass this."
+msgstr ""
+"Dosya yöneticisinde çift tıklamak dosyayı korumalı alanda çalıştırır. "
+"Dosyayı doğrudan çalıştıran yöneticiler bunu atlar."
+
+#: src/window.py:214 src/window.py:506
+msgid "Make default"
+msgstr "Varsayılan yap"
+
+#: src/window.py:220
+msgid "Language"
+msgstr "Dil"
+
+#: src/window.py:220
+msgid "Takes effect after Appseal is restarted"
+msgstr "Appseal yeniden başlatıldıktan sonra geçerli olur"
+
+#: src/window.py:221
+msgid "System default"
+msgstr "Sistem varsayılanı"
+
+#: src/window.py:238
+msgid "Restore the inherited value"
+msgstr "Devralınan değeri geri yükle"
+
+#: src/window.py:249
+msgid "Session D-Bus: talk to…"
+msgstr "Oturum D-Bus’ı: şunlarla konuş…"
+
+#: src/window.py:249
+msgid "Names of services the app is allowed to access."
+msgstr "Uygulamanın erişmesine izin verilen hizmetlerin adları."
+
+#: src/window.py:252
+msgid "Session D-Bus: own names"
+msgstr "Oturum D-Bus’ı: kendi adları"
+
+#: src/window.py:252
+msgid "For example, org.mpris.MediaPlayer2.* to control a media player."
+msgstr "Örneğin bir medya oynatıcıyı denetlemek için org.mpris.MediaPlayer2.*."
+
+#: src/window.py:256
+msgid "System D-Bus: talk to…"
+msgstr "Sistem D-Bus’ı: şunlarla konuş…"
+
+#: src/window.py:256
+msgid "The system bus is closed by default."
+msgstr "Sistem yolu varsayılan olarak kapalıdır."
+
+#: src/window.py:301 src/window.py:462
+msgid "All AppImages"
+msgstr "Tüm AppImage’lar"
+
+#: src/window.py:301
+msgid "Default shared settings"
+msgstr "Varsayılan ortak ayarlar"
+
+#: src/window.py:306
+msgid "Applications"
+msgstr "Uygulamalar"
+
+#: src/window.py:312
+msgid "No AppImages found"
+msgstr "AppImage bulunamadı"
+
+#: src/window.py:312
+msgid "Put files in ~/AppImages"
+msgstr "Dosyaları ~/AppImages içine koyun"
+
+#: src/window.py:338
+#, python-brace-format
+msgid ""
+"Protected automatically: {protected}; regular menu entries hidden: {hidden}"
+msgstr "Otomatik korunan: {protected}; gizlenen sıradan menü girdisi: {hidden}"
+
+#: src/window.py:341
+#, python-brace-format
+msgid "Protected automatically: {protected}"
+msgstr "Otomatik korunan: {protected}"
+
+#: src/window.py:343
+#, python-brace-format
+msgid "Regular menu entries hidden: {hidden}"
+msgstr "Gizlenen sıradan menü girdisi: {hidden}"
+
+#: src/window.py:360
+msgid ""
+"Auto-protection is off: new AppImages will not appear in the menu on their "
+"own"
+msgstr ""
+"Otomatik koruma kapalı: yeni AppImage’lar menüde kendiliğinden görünmez"
+
+#: src/window.py:369
+msgid "Restart Appseal to change the language"
+msgstr "Dili değiştirmek için Appseal’ı yeniden başlatın"
+
+#: src/window.py:381
+msgid "Runs in the sandbox from the menu"
+msgstr "Menüden korumalı alanda çalışır"
+
+#: src/window.py:387
+#, python-brace-format
+msgid "(copy: {path})"
+msgstr "(kopya: {path})"
+
+#: src/window.py:488
+#, python-brace-format
+msgid "(+ {count} more)"
+msgstr "(+ {count} tane daha)"
+
+#: src/window.py:497
+msgid "Checking…"
+msgstr "Denetleniyor…"
+
+#: src/window.py:506
+msgid "Already the default"
+msgstr "Zaten varsayılan"
+
+#: src/window.py:525
+#, python-brace-format
+msgid "Installed: {path}"
+msgstr "Kuruldu: {path}"
+
+#: src/window.py:526
+msgid ""
+"Turned off by you: no menu entry is created, and none will be created "
+"automatically"
+msgstr ""
+"Sizin tarafınızdan kapatıldı: menü girdisi oluşturulmaz ve otomatik olarak "
+"da oluşturulmaz"
+
+#: src/window.py:598
+#, python-brace-format
+msgid "Could not save: {error}"
+msgstr "Kaydedilemedi: {error}"
+
+#: src/window.py:611
+#, python-brace-format
+msgid "{name}: exited with code {code}"
+msgstr "{name}: {code} koduyla sonlandı"
+
+#: src/window.py:613
+msgid "Open log"
+msgstr "Günlüğü aç"
+
+#: src/window.py:624
+msgid "No log yet: the app has not been launched from here"
+msgstr "Henüz günlük yok: uygulama buradan başlatılmadı"
+
+#: src/window.py:632
+msgid "Appears after launching with the “Run” button"
+msgstr "“Çalıştır” düğmesiyle başlatınca görünür"
+
+#: src/window.py:637
+msgid "No saved data"
+msgstr "Kayıtlı veri yok"
+
+#: src/window.py:638
+#, python-brace-format
+msgid "Using {size} in {path}"
+msgstr "{path} içinde {size} yer kaplıyor"
+
+#: src/window.py:646
+msgid "Delete application data?"
+msgstr "Uygulama verileri silinsin mi?"
+
+#: src/window.py:647
+msgid ""
+"The settings and files the app saved in the sandbox’s private home folder "
+"will be deleted. Your own files are not affected. This cannot be undone."
+msgstr ""
+"Uygulamanın korumalı alanın özel ev klasörüne kaydettiği ayarlar ve dosyalar "
+"silinecek. Kendi dosyalarınız etkilenmez. Bu işlem geri alınamaz."
+
+#: src/window.py:649 src/window.py:758
+msgid "Cancel"
+msgstr "İptal"
+
+#: src/window.py:650
+msgid "Delete"
+msgstr "Sil"
+
+#: src/window.py:659
+msgid "Application data deleted"
+msgstr "Uygulama verileri silindi"
+
+#: src/window.py:661
+#, python-brace-format
+msgid "Could not delete: {error}"
+msgstr "Silinemedi: {error}"
+
+#: src/window.py:682 src/window.py:705
+msgid "No permission to execute, and it could not be set"
+msgstr "Çalıştırma izni yok ve ayarlanamadı"
+
+#: src/window.py:690
+#, python-brace-format
+msgid "Menu entry created: {name}"
+msgstr "Menü girdisi oluşturuldu: {name}"
+
+#: src/window.py:694
+msgid "Sandbox turned off: the app runs as usual again"
+msgstr "Korumalı alan kapatıldı: uygulama yeniden normal şekilde çalışır"
+
+#: src/window.py:697
+#, python-brace-format
+msgid "Error: {error}"
+msgstr "Hata: {error}"
+
+#: src/window.py:713
+#, python-brace-format
+msgid "Could not launch: {error}"
+msgstr "Başlatılamadı: {error}"
+
+#: src/window.py:715
+msgid "Launched in the sandbox"
+msgstr "Korumalı alanda başlatıldı"
+
+#: src/window.py:732
+msgid "Appseal is now the handler for AppImage files"
+msgstr "Appseal artık AppImage dosyalarının işleyicisi"
+
+#: src/window.py:732
+msgid "Could not set the handler"
+msgstr "İşleyici ayarlanamadı"
+
+#: src/window.py:737
+msgid "Choose a folder"
+msgstr "Bir klasör seçin"
+
+#: src/window.py:754
+msgid "Reset settings?"
+msgstr "Ayarlar sıfırlansın mı?"
+
+#: src/window.py:755
+msgid "Shared settings will return to their defaults."
+msgstr "Ortak ayarlar varsayılan değerlerine dönecek."
+
+#: src/window.py:756
+msgid ""
+"This app’s settings will return to the shared values. The menu entry and app "
+"data will remain."
+msgstr ""
+"Bu uygulamanın ayarları ortak değerlere dönecek. Menü girdisi ve uygulama "
+"verileri kalacak."
+
+#: src/window.py:759
+msgid "Reset"
+msgstr "Sıfırla"
+
+#: src/window.py:771
+msgid "Settings reset"
+msgstr "Ayarlar sıfırlandı"

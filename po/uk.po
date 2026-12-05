@@ -1,0 +1,740 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: appseal 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 03:42+0000\n"
+"PO-Revision-Date: 2026-12-01 12:00+0000\n"
+"Last-Translator: Appseal contributors\n"
+"Language-Team: Ukrainian\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: data/io.github.tamikolaw.Appseal.desktop.in:3
+msgid "Appseal"
+msgstr "Appseal"
+
+#: data/io.github.tamikolaw.Appseal.desktop.in:4
+msgid "Sandbox permissions for AppImages, like Flatseal"
+msgstr "Керування правами AppImage у пісочниці, як Flatseal"
+
+#: data/io.github.tamikolaw.Appseal.desktop.in:10
+msgid "appimage;sandbox;bwrap;bubblewrap;permissions;"
+msgstr "appimage;пісочниця;sandbox;bwrap;bubblewrap;права;дозволи;"
+
+#: data/io.github.tamikolaw.Appseal.Run.desktop.in:3
+msgid "Appseal (run in sandbox)"
+msgstr "Appseal (запуск у пісочниці)"
+
+#: data/io.github.tamikolaw.Appseal.Run.desktop.in:4
+msgid "Run an AppImage inside its Appseal sandbox"
+msgstr "Запускає AppImage в пісочниці за його налаштуваннями Appseal"
+
+#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:7
+msgid "Manage AppImage sandbox permissions like Flatseal"
+msgstr "Керування правами AppImage у пісочниці, як у Flatseal"
+
+#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:10
+msgid ""
+"Appseal is a graphical tool for managing the sandbox permissions of AppImage "
+"applications, in the spirit of Flatseal. Each AppImage is launched through "
+"bubblewrap with exactly the access you allow: home folder or selected user "
+"folders, network, display and audio sockets, GPU, KVM, USB and cameras, plus "
+"filtered access to desktop portals."
+msgstr ""
+"Appseal — графічна програма для керування правами AppImage у пісочниці за "
+"зразком Flatseal. Кожен AppImage запускається через bubblewrap рівно з тими "
+"правами, які ви дозволили: домашня тека або вибрані теки, мережа, сокети "
+"дисплея та звуку, GPU, KVM, USB і камери, а також фільтрований доступ до "
+"порталів робочого столу."
+
+#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:17
+msgid ""
+"Permissions are stored per application, with global defaults for all "
+"AppImages, and changes are applied instantly: Appseal keeps a launcher "
+"script and a menu entry up to date. Moving an AppImage to another folder "
+"keeps its settings."
+msgstr ""
+"Права зберігаються окремо для кожного застосунку, плюс спільні налаштування "
+"за промовчанням для всіх AppImage. Зміни застосовуються одразу: Appseal сам "
+"підтримує актуальними скрипт запуску й запис у меню. Якщо перемістити "
+"AppImage в іншу теку, його налаштування збережуться."
+
+#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:34
+msgid "Initial release."
+msgstr "Перший випуск."
+
+#: src/appseal.py:30
+msgid "Usage: appseal --run FILE.AppImage [ARGUMENTS…]"
+msgstr "Використання: appseal --run ФАЙЛ.AppImage [АРГУМЕНТИ…]"
+
+#: src/appseal.py:34
+#, python-brace-format
+msgid "Appseal: file not found: {path}"
+msgstr "Appseal: файл не знайдено: {path}"
+
+#: src/appseal.py:39
+#, python-brace-format
+msgid "Appseal: no permission to execute: {path}"
+msgstr "Appseal: немає права на виконання: {path}"
+
+#: src/appseal.py:60
+#, python-brace-format
+msgid ""
+"Protected: {protected}; menu entries hidden: {hidden}; skipped (no "
+"permission to execute): {skipped}"
+msgstr ""
+"Захищено: {protected}; приховано записів меню: {hidden}; пропущено (немає "
+"права на виконання): {skipped}"
+
+#: src/appseal.py:71
+#, python-brace-format
+msgid "GTK 4 / libadwaita not found: {error}"
+msgstr "Не знайдено GTK 4 / libadwaita: {error}"
+
+#: src/editors.py:77
+msgid "Choose folder…"
+msgstr "Вибрати теку…"
+
+#: src/editors.py:100
+msgid "from global settings"
+msgstr "зі спільних налаштувань"
+
+#: src/editors.py:110
+msgid "Allow writing"
+msgstr "Дозволити запис"
+
+#: src/editors.py:114
+msgid "Remove"
+msgstr "Прибрати"
+
+#: src/editors.py:153
+msgid "Custom folders"
+msgstr "Власні теки"
+
+#: src/editors.py:153
+msgid ""
+"Extra access to folders. ~ is the home folder; the pencil allows writing."
+msgstr "Додатковий доступ до тек. ~ — домашня тека; олівець дозволяє запис."
+
+#: src/editors.py:154
+msgid "Path, e.g. ~/Music"
+msgstr "Шлях, наприклад ~/Музика"
+
+#: src/editors.py:155
+msgid "read and write"
+msgstr "читання і запис"
+
+#: src/editors.py:155
+msgid "read only"
+msgstr "лише читання"
+
+#: src/editors.py:166
+msgid "AppImage search folders"
+msgstr "Теки пошуку AppImage"
+
+#: src/editors.py:167
+#, python-brace-format
+msgid "In addition to {dirs}. ~ is the home folder."
+msgstr "Крім {dirs}. ~ — домашня тека."
+
+#: src/editors.py:168
+msgid "Path, e.g. ~/Games"
+msgstr "Шлях, наприклад ~/Ігри"
+
+#: src/editors.py:173
+msgid "Environment variables"
+msgstr "Змінні середовища"
+
+#: src/editors.py:173
+msgid "NAME=value"
+msgstr "ІМ’Я=значення"
+
+#: src/editors.py:178
+msgid "Name, e.g. org.freedesktop.Notifications"
+msgstr "Ім’я, наприклад org.freedesktop.Notifications"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "B"
+msgstr "Б"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "KB"
+msgstr "КБ"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "MB"
+msgstr "МБ"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "GB"
+msgstr "ГБ"
+
+#: src/window.py:60
+msgid "Home folder"
+msgstr "Домашня тека"
+
+#: src/window.py:60
+msgid ""
+"The whole ~. Off (default): the app gets its own private HOME and receives "
+"files through the file chooser dialog"
+msgstr ""
+"Уся тека ~. Вимкнено (за промовчанням): застосунок має власний приватний "
+"HOME, а потрібні файли отримує через діалог вибору"
+
+#: src/window.py:61
+msgid "Downloads"
+msgstr "Завантаження"
+
+#: src/window.py:61
+msgid "XDG downloads folder (follows the system language)"
+msgstr "Тека завантажень XDG (враховує мову системи)"
+
+#: src/window.py:62
+msgid "Pictures"
+msgstr "Зображення"
+
+#: src/window.py:62
+msgid "XDG pictures folder"
+msgstr "Тека зображень XDG"
+
+#: src/window.py:63
+msgid "Videos"
+msgstr "Відео"
+
+#: src/window.py:63
+msgid ""
+"XDG videos folder. Needed if the app saves its result next to the source "
+"file (then it is better to turn off “Portal: file chooser”)"
+msgstr ""
+"Тека відео XDG. Потрібна, якщо застосунок зберігає результат поруч із "
+"вихідним файлом (тоді «Портал: вибір файлів» краще вимкнути)"
+
+#: src/window.py:64
+msgid "Music"
+msgstr "Музика"
+
+#: src/window.py:64
+msgid "XDG music folder"
+msgstr "Тека музики XDG"
+
+#: src/window.py:65
+msgid "Documents"
+msgstr "Документи"
+
+#: src/window.py:65
+msgid "XDG documents folder"
+msgstr "Тека документів XDG"
+
+#: src/window.py:66 src/window.py:87
+msgid "Network"
+msgstr "Мережа"
+
+#: src/window.py:66
+msgid "Allow network access"
+msgstr "Дозволити доступ до мережі"
+
+#: src/window.py:67
+msgid "Wayland socket"
+msgstr "Сокет Wayland"
+
+#: src/window.py:68
+msgid "Gives access to all windows of the X server — Wayland is safer"
+msgstr "Дає доступ до всіх вікон X-сервера — Wayland безпечніший"
+
+#: src/window.py:69
+msgid "Sound"
+msgstr "Звук"
+
+#: src/window.py:70
+msgid "Screen recording and modern audio"
+msgstr "Запис екрана й сучасний звук"
+
+#: src/window.py:74
+msgid "Cameras"
+msgstr "Камери"
+
+#: src/window.py:75
+msgid "Portal: appearance"
+msgstr "Портал: тема оформлення"
+
+#: src/window.py:75
+msgid "The system’s light/dark scheme and fonts"
+msgstr "Світла/темна схема та шрифти системи"
+
+#: src/window.py:76
+msgid "Portal: notifications"
+msgstr "Портал: сповіщення"
+
+#: src/window.py:76
+msgid "Showing notifications"
+msgstr "Показ сповіщень"
+
+#: src/window.py:77
+msgid "Portal: open link"
+msgstr "Портал: відкрити посилання"
+
+#: src/window.py:77
+msgid "Opening links in the host browser"
+msgstr "Відкриття посилань у браузері хоста"
+
+#: src/window.py:78
+msgid "Portal: file chooser"
+msgstr "Портал: вибір файлів"
+
+#: src/window.py:78
+msgid ""
+"The system shows the “Open” and “Save” dialogs; the app only receives the "
+"files you pick. New files cannot be created next to the chosen one — for "
+"such apps, turn this off and grant access to the needed folder"
+msgstr ""
+"Діалоги «Відкрити» та «Зберегти» показує система; застосунок отримує лише "
+"вибрані файли. Нові файли поруч із вибраним створити не можна — для таких "
+"застосунків вимкніть це й надайте доступ до потрібної теки"
+
+#: src/window.py:79
+msgid "File manager: show in folder"
+msgstr "Файловий менеджер: показати в папці"
+
+#: src/window.py:79
+msgid ""
+"The “Show in folder” button: the app can ask the system file manager to "
+"highlight a file. It cannot read or open files this way"
+msgstr "Кнопка «Показати в папці»: застосунок може попросити системний файловий менеджер виділити файл. Читати чи відкривати файли таким способом він не може"
+
+#: src/window.py:80
+msgid "System call filter"
+msgstr "Фільтр системних викликів"
+
+#: src/window.py:80
+msgid "seccomp: blocks dangerous kernel calls"
+msgstr "seccomp: забороняє небезпечні виклики ядра"
+
+#: src/window.py:81
+msgid "Nested sandboxes"
+msgstr "Вкладені пісочниці"
+
+#: src/window.py:81
+msgid ""
+"Needed by Chromium/Electron; turn off for stricter isolation if the app "
+"works without them"
+msgstr ""
+"Потрібні Chromium/Electron; вимкніть для суворості, якщо застосунок працює "
+"без них"
+
+#: src/window.py:82
+msgid "Strict /etc"
+msgstr "Суворий /etc"
+
+#: src/window.py:82
+msgid "Only the needed files are visible, not the whole /etc"
+msgstr "Видно лише потрібні файли, а не весь /etc"
+
+#: src/window.py:83
+msgid "Temporary files on disk"
+msgstr "Тимчасові файли на диску"
+
+#: src/window.py:83
+msgid ""
+"AppImage extraction and /var/tmp go to ~/.cache/appseal/tmp instead of RAM"
+msgstr ""
+"Розпакування AppImage і /var/tmp — у ~/.cache/appseal/tmp, а не в "
+"оперативній пам’яті"
+
+#: src/window.py:86
+msgid "File system"
+msgstr "Файлова система"
+
+#: src/window.py:86
+msgid "Access to files"
+msgstr "Доступ до файлів"
+
+#: src/window.py:87
+msgid "Internet access"
+msgstr "Доступ до інтернету"
+
+#: src/window.py:88
+msgid "Sockets"
+msgstr "Сокети"
+
+#: src/window.py:89
+msgid "Devices"
+msgstr "Пристрої"
+
+#: src/window.py:90
+msgid "Portals"
+msgstr "Портали"
+
+#: src/window.py:90
+msgid ""
+"D-Bus buses are closed; portals are let through a filter, interface by "
+"interface"
+msgstr ""
+"Шини D-Bus закриті; портали пропускаються через фільтр за окремими "
+"інтерфейсами"
+
+#: src/window.py:91
+msgid "Features"
+msgstr "Можливості"
+
+#: src/window.py:135
+msgid "Refresh list"
+msgstr "Оновити список"
+
+#: src/window.py:139
+msgid "Search"
+msgstr "Пошук"
+
+#: src/window.py:151
+msgid "Permissions"
+msgstr "Дозволи"
+
+#: src/window.py:154
+msgid "Reset settings"
+msgstr "Скинути налаштування"
+
+#: src/window.py:161
+msgid "Choose an AppImage"
+msgstr "Виберіть AppImage"
+
+#: src/window.py:162
+msgid ""
+"Choose an app on the left, or “All AppImages” for shared settings. Changes "
+"are saved immediately."
+msgstr ""
+"Виберіть застосунок ліворуч або «Усі AppImage» для спільних налаштувань. "
+"Зміни зберігаються одразу."
+
+#: src/window.py:177
+msgid "Application"
+msgstr "Застосунок"
+
+#: src/window.py:178
+msgid "File"
+msgstr "Файл"
+
+#: src/window.py:179
+msgid "Sandbox in the applications menu"
+msgstr "Пісочниця в меню застосунків"
+
+#: src/window.py:181
+msgid "Run now"
+msgstr "Запустити зараз"
+
+#: src/window.py:181
+msgid "With the current settings; output is written to the log"
+msgstr "З поточними налаштуваннями; вивід записується в журнал"
+
+#: src/window.py:183
+msgid "Run"
+msgstr "Запустити"
+
+#: src/window.py:186
+msgid "Launch log"
+msgstr "Журнал запуску"
+
+#: src/window.py:187
+msgid "Open"
+msgstr "Відкрити"
+
+#: src/window.py:190
+msgid "Application data"
+msgstr "Дані застосунку"
+
+#: src/window.py:191
+msgid "Private home folder, used when access to yours is off"
+msgstr "Особиста домашня тека, коли доступ до вашої вимкнено"
+
+#: src/window.py:192
+msgid "Delete…"
+msgstr "Видалити…"
+
+#: src/window.py:201
+msgid "Shared settings"
+msgstr "Спільні налаштування"
+
+#: src/window.py:202
+msgid "Apply to all AppImages; an app’s own settings override them."
+msgstr "Діють для всіх AppImage; налаштування застосунку їх перевизначають."
+
+#: src/window.py:204
+msgid "Protect all AppImages automatically"
+msgstr "Автоматично захищати всі AppImage"
+
+#: src/window.py:205
+msgid ""
+"Every AppImage found gets a sandboxed menu entry, and the regular entries of "
+"the same app (AppImageLauncher, Gear Lever, etc.) are hidden. Can also be "
+"turned off for a single app."
+msgstr ""
+"Кожен знайдений AppImage отримує запис у меню з пісочницею, а звичайні "
+"записи того самого застосунку (AppImageLauncher, Gear Lever тощо) "
+"приховуються. Можна вимкнути й для окремого застосунку."
+
+#: src/window.py:211
+msgid "Open AppImages with Appseal"
+msgstr "Відкривати AppImage через Appseal"
+
+#: src/window.py:212
+msgid ""
+"Double-clicking in the file manager will run the file in the sandbox. File "
+"managers that execute the file directly bypass this."
+msgstr ""
+"Подвійний клац у файловому менеджері запустить файл у пісочниці. Менеджери, "
+"що виконують файл напряму, це обходять."
+
+#: src/window.py:214 src/window.py:506
+msgid "Make default"
+msgstr "Зробити типовим"
+
+#: src/window.py:220
+msgid "Language"
+msgstr "Мова"
+
+#: src/window.py:220
+msgid "Takes effect after Appseal is restarted"
+msgstr "Набуде чинності після перезапуску Appseal"
+
+#: src/window.py:221
+msgid "System default"
+msgstr "Як у системі"
+
+#: src/window.py:238
+msgid "Restore the inherited value"
+msgstr "Повернути успадковане значення"
+
+#: src/window.py:249
+msgid "Session D-Bus: talk to…"
+msgstr "D-Bus сеансу: розмовляти з…"
+
+#: src/window.py:249
+msgid "Names of services the app is allowed to access."
+msgstr "Імена служб, до яких застосунку дозволено доступ."
+
+#: src/window.py:252
+msgid "Session D-Bus: own names"
+msgstr "D-Bus сеансу: займати імена"
+
+#: src/window.py:252
+msgid "For example, org.mpris.MediaPlayer2.* to control a media player."
+msgstr "Наприклад, org.mpris.MediaPlayer2.* для керування програвачем."
+
+#: src/window.py:256
+msgid "System D-Bus: talk to…"
+msgstr "Системна шина D-Bus: розмовляти з…"
+
+#: src/window.py:256
+msgid "The system bus is closed by default."
+msgstr "За промовчанням системну шину закрито."
+
+#: src/window.py:301 src/window.py:462
+msgid "All AppImages"
+msgstr "Усі AppImage"
+
+#: src/window.py:301
+msgid "Default shared settings"
+msgstr "Спільні налаштування за промовчанням"
+
+#: src/window.py:306
+msgid "Applications"
+msgstr "Застосунки"
+
+#: src/window.py:312
+msgid "No AppImages found"
+msgstr "AppImage не знайдено"
+
+#: src/window.py:312
+msgid "Put files in ~/AppImages"
+msgstr "Покладіть файли в ~/AppImages"
+
+#: src/window.py:338
+#, python-brace-format
+msgid ""
+"Protected automatically: {protected}; regular menu entries hidden: {hidden}"
+msgstr ""
+"Захищено автоматично: {protected}; приховано звичайних записів меню: {hidden}"
+
+#: src/window.py:341
+#, python-brace-format
+msgid "Protected automatically: {protected}"
+msgstr "Захищено автоматично: {protected}"
+
+#: src/window.py:343
+#, python-brace-format
+msgid "Regular menu entries hidden: {hidden}"
+msgstr "Приховано звичайних записів меню: {hidden}"
+
+#: src/window.py:360
+msgid ""
+"Auto-protection is off: new AppImages will not appear in the menu on their "
+"own"
+msgstr "Автозахист вимкнено: нові AppImage самі в меню не з’являться"
+
+#: src/window.py:369
+msgid "Restart Appseal to change the language"
+msgstr "Перезапустіть Appseal, щоб змінити мову"
+
+#: src/window.py:381
+msgid "Runs in the sandbox from the menu"
+msgstr "Запускається в пісочниці з меню"
+
+#: src/window.py:387
+#, python-brace-format
+msgid "(copy: {path})"
+msgstr "(копія: {path})"
+
+#: src/window.py:488
+#, python-brace-format
+msgid "(+ {count} more)"
+msgstr "(+ ще {count})"
+
+#: src/window.py:497
+msgid "Checking…"
+msgstr "Перевірка…"
+
+#: src/window.py:506
+msgid "Already the default"
+msgstr "Уже типовий"
+
+#: src/window.py:525
+#, python-brace-format
+msgid "Installed: {path}"
+msgstr "Встановлено: {path}"
+
+#: src/window.py:526
+msgid ""
+"Turned off by you: no menu entry is created, and none will be created "
+"automatically"
+msgstr "Вимкнено вами: запис у меню не створюється й не створиться сам"
+
+#: src/window.py:598
+#, python-brace-format
+msgid "Could not save: {error}"
+msgstr "Не вдалося зберегти: {error}"
+
+#: src/window.py:611
+#, python-brace-format
+msgid "{name}: exited with code {code}"
+msgstr "{name}: завершилося з кодом {code}"
+
+#: src/window.py:613
+msgid "Open log"
+msgstr "Відкрити журнал"
+
+#: src/window.py:624
+msgid "No log yet: the app has not been launched from here"
+msgstr "Журналу ще немає: застосунок не запускали звідси"
+
+#: src/window.py:632
+msgid "Appears after launching with the “Run” button"
+msgstr "З’явиться після запуску кнопкою «Запустити»"
+
+#: src/window.py:637
+msgid "No saved data"
+msgstr "Немає збережених даних"
+
+#: src/window.py:638
+#, python-brace-format
+msgid "Using {size} in {path}"
+msgstr "Зайнято {size} у {path}"
+
+#: src/window.py:646
+msgid "Delete application data?"
+msgstr "Видалити дані застосунку?"
+
+#: src/window.py:647
+msgid ""
+"The settings and files the app saved in the sandbox’s private home folder "
+"will be deleted. Your own files are not affected. This cannot be undone."
+msgstr ""
+"Буде видалено налаштування та файли, які застосунок зберіг в особистій "
+"домашній теці пісочниці. Ваші власні файли не зачіпаються. Це неможливо "
+"скасувати."
+
+#: src/window.py:649 src/window.py:758
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: src/window.py:650
+msgid "Delete"
+msgstr "Видалити"
+
+#: src/window.py:659
+msgid "Application data deleted"
+msgstr "Дані застосунку видалено"
+
+#: src/window.py:661
+#, python-brace-format
+msgid "Could not delete: {error}"
+msgstr "Не вдалося видалити: {error}"
+
+#: src/window.py:682 src/window.py:705
+msgid "No permission to execute, and it could not be set"
+msgstr "Немає права на виконання, і виставити його не вдалося"
+
+#: src/window.py:690
+#, python-brace-format
+msgid "Menu entry created: {name}"
+msgstr "Запис у меню створено: {name}"
+
+#: src/window.py:694
+msgid "Sandbox turned off: the app runs as usual again"
+msgstr "Пісочницю вимкнено: застосунок знову запускається як зазвичай"
+
+#: src/window.py:697
+#, python-brace-format
+msgid "Error: {error}"
+msgstr "Помилка: {error}"
+
+#: src/window.py:713
+#, python-brace-format
+msgid "Could not launch: {error}"
+msgstr "Не вдалося запустити: {error}"
+
+#: src/window.py:715
+msgid "Launched in the sandbox"
+msgstr "Запущено в пісочниці"
+
+#: src/window.py:732
+msgid "Appseal is now the handler for AppImage files"
+msgstr "Appseal призначено обробником AppImage"
+
+#: src/window.py:732
+msgid "Could not set the handler"
+msgstr "Не вдалося призначити обробник"
+
+#: src/window.py:737
+msgid "Choose a folder"
+msgstr "Виберіть теку"
+
+#: src/window.py:754
+msgid "Reset settings?"
+msgstr "Скинути налаштування?"
+
+#: src/window.py:755
+msgid "Shared settings will return to their defaults."
+msgstr "Спільні налаштування повернуться до значень за промовчанням."
+
+#: src/window.py:756
+msgid ""
+"This app’s settings will return to the shared values. The menu entry and app "
+"data will remain."
+msgstr ""
+"Налаштування цього застосунку повернуться до спільних значень. Запис у меню "
+"та дані застосунку залишаться."
+
+#: src/window.py:759
+msgid "Reset"
+msgstr "Скинути"
+
+#: src/window.py:771
+msgid "Settings reset"
+msgstr "Налаштування скинуто"

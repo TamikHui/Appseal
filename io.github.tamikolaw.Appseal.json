@@ -1,0 +1,44 @@
+{
+    "app-id": "io.github.tamikolaw.Appseal",
+    "runtime": "org.gnome.Platform",
+    "runtime-version": "51",
+    "sdk": "org.gnome.Sdk",
+    "command": "appseal",
+    "separate-locales": false,
+    "finish-args": [
+        "--socket=wayland",
+        "--socket=fallback-x11",
+        "--socket=pulseaudio",
+        "--filesystem=home",
+        "--talk-name=org.freedesktop.Flatpak",
+        "--talk-name=org.freedesktop.portal.FileChooser",
+        "--device=dri"
+    ],
+    "cleanup": [
+        "*.la",
+        "*.a"
+    ],
+    "modules": [
+        {
+            "name": "appseal",
+            "buildsystem": "meson",
+            "sources": [
+                {
+                    "type": "dir",
+                    "path": ".",
+                    "skip": [
+                        ".git",
+                        ".flatpak-builder",
+                        "build",
+                        "build-dir",
+                        "build-flatpak",
+                        "dist",
+                        "_build",
+                        "__pycache__",
+                        ".pytest_cache"
+                    ]
+                }
+            ]
+        }
+    ]
+}

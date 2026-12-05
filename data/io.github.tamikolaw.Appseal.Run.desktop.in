@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Appseal (run in sandbox)
+Comment=Run an AppImage inside its Appseal sandbox
+Exec=appseal --run %f
+Icon=io.github.tamikolaw.Appseal
+Terminal=false
+Type=Application
+NoDisplay=true
+MimeType=application/vnd.appimage;application/x-iso9660-appimage;

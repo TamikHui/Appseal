@@ -1,0 +1,741 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: appseal 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 03:42+0000\n"
+"PO-Revision-Date: 2026-12-01 12:00+0000\n"
+"Last-Translator: Appseal contributors\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: data/io.github.tamikolaw.Appseal.desktop.in:3
+msgid "Appseal"
+msgstr "Appseal"
+
+#: data/io.github.tamikolaw.Appseal.desktop.in:4
+msgid "Sandbox permissions for AppImages, like Flatseal"
+msgstr "AppImage のサンドボックス権限を管理（Flatseal のように）"
+
+#: data/io.github.tamikolaw.Appseal.desktop.in:10
+msgid "appimage;sandbox;bwrap;bubblewrap;permissions;"
+msgstr "appimage;sandbox;サンドボックス;bwrap;bubblewrap;権限;パーミッション;"
+
+#: data/io.github.tamikolaw.Appseal.Run.desktop.in:3
+msgid "Appseal (run in sandbox)"
+msgstr "Appseal（サンドボックスで実行）"
+
+#: data/io.github.tamikolaw.Appseal.Run.desktop.in:4
+msgid "Run an AppImage inside its Appseal sandbox"
+msgstr "AppImage を Appseal のサンドボックス内で実行します"
+
+#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:7
+msgid "Manage AppImage sandbox permissions like Flatseal"
+msgstr "Flatseal のように AppImage のサンドボックス権限を管理"
+
+#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:10
+msgid ""
+"Appseal is a graphical tool for managing the sandbox permissions of AppImage "
+"applications, in the spirit of Flatseal. Each AppImage is launched through "
+"bubblewrap with exactly the access you allow: home folder or selected user "
+"folders, network, display and audio sockets, GPU, KVM, USB and cameras, plus "
+"filtered access to desktop portals."
+msgstr ""
+"Appseal は、Flatseal の考え方に沿って AppImage アプリケーションのサンドボック"
+"ス権限を管理するグラフィカルなツールです。各 AppImage は bubblewrap を通し"
+"て、あなたが許可したアクセスだけで起動されます。ホームフォルダーまたは選択し"
+"たユーザーフォルダー、ネットワーク、ディスプレイとオーディオのソケット、GPU、"
+"KVM、USB、カメラ、さらにデスクトップポータルへのフィルター付きアクセスが対象"
+"です。"
+
+#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:17
+msgid ""
+"Permissions are stored per application, with global defaults for all "
+"AppImages, and changes are applied instantly: Appseal keeps a launcher "
+"script and a menu entry up to date. Moving an AppImage to another folder "
+"keeps its settings."
+msgstr ""
+"権限はアプリごとに保存され、すべての AppImage に対する全体の既定値もありま"
+"す。変更はすぐに反映され、Appseal は起動スクリプトとメニュー項目を最新の状態"
+"に保ちます。AppImage を別のフォルダーに移動しても、設定は保持されます。"
+
+#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:34
+msgid "Initial release."
+msgstr "初回リリース。"
+
+#: src/appseal.py:30
+msgid "Usage: appseal --run FILE.AppImage [ARGUMENTS…]"
+msgstr "使い方: appseal --run ファイル.AppImage [引数…]"
+
+#: src/appseal.py:34
+#, python-brace-format
+msgid "Appseal: file not found: {path}"
+msgstr "Appseal: ファイルが見つかりません: {path}"
+
+#: src/appseal.py:39
+#, python-brace-format
+msgid "Appseal: no permission to execute: {path}"
+msgstr "Appseal: 実行権限がありません: {path}"
+
+#: src/appseal.py:60
+#, python-brace-format
+msgid ""
+"Protected: {protected}; menu entries hidden: {hidden}; skipped (no "
+"permission to execute): {skipped}"
+msgstr ""
+"保護: {protected} 件、メニュー項目を非表示: {hidden} 件、スキップ（実行権限な"
+"し）: {skipped} 件"
+
+#: src/appseal.py:71
+#, python-brace-format
+msgid "GTK 4 / libadwaita not found: {error}"
+msgstr "GTK 4 / libadwaita が見つかりません: {error}"
+
+#: src/editors.py:77
+msgid "Choose folder…"
+msgstr "フォルダーを選択…"
+
+#: src/editors.py:100
+msgid "from global settings"
+msgstr "共通設定から"
+
+#: src/editors.py:110
+msgid "Allow writing"
+msgstr "書き込みを許可"
+
+#: src/editors.py:114
+msgid "Remove"
+msgstr "削除"
+
+#: src/editors.py:153
+msgid "Custom folders"
+msgstr "カスタムフォルダー"
+
+#: src/editors.py:153
+msgid ""
+"Extra access to folders. ~ is the home folder; the pencil allows writing."
+msgstr ""
+"フォルダーへの追加アクセス。~ はホームフォルダーで、鉛筆は書き込みを許可しま"
+"す。"
+
+#: src/editors.py:154
+msgid "Path, e.g. ~/Music"
+msgstr "パス（例: ~/ミュージック）"
+
+#: src/editors.py:155
+msgid "read and write"
+msgstr "読み取りと書き込み"
+
+#: src/editors.py:155
+msgid "read only"
+msgstr "読み取り専用"
+
+#: src/editors.py:166
+msgid "AppImage search folders"
+msgstr "AppImage の検索フォルダー"
+
+#: src/editors.py:167
+#, python-brace-format
+msgid "In addition to {dirs}. ~ is the home folder."
+msgstr "{dirs} に加えて。~ はホームフォルダーです。"
+
+#: src/editors.py:168
+msgid "Path, e.g. ~/Games"
+msgstr "パス（例: ~/ゲーム）"
+
+#: src/editors.py:173
+msgid "Environment variables"
+msgstr "環境変数"
+
+#: src/editors.py:173
+msgid "NAME=value"
+msgstr "名前=値"
+
+#: src/editors.py:178
+msgid "Name, e.g. org.freedesktop.Notifications"
+msgstr "名前（例: org.freedesktop.Notifications）"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "B"
+msgstr "B"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "KB"
+msgstr "KB"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "MB"
+msgstr "MB"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "GB"
+msgstr "GB"
+
+#: src/window.py:60
+msgid "Home folder"
+msgstr "ホームフォルダー"
+
+#: src/window.py:60
+msgid ""
+"The whole ~. Off (default): the app gets its own private HOME and receives "
+"files through the file chooser dialog"
+msgstr ""
+"~ 全体。オフ（既定）: アプリは専用のプライベートな HOME を持ち、ファイルは選"
+"択ダイアログ経由で受け取ります"
+
+#: src/window.py:61
+msgid "Downloads"
+msgstr "ダウンロード"
+
+#: src/window.py:61
+msgid "XDG downloads folder (follows the system language)"
+msgstr "XDG のダウンロードフォルダー（システムの言語に従います）"
+
+#: src/window.py:62
+msgid "Pictures"
+msgstr "ピクチャ"
+
+#: src/window.py:62
+msgid "XDG pictures folder"
+msgstr "XDG のピクチャフォルダー"
+
+#: src/window.py:63
+msgid "Videos"
+msgstr "ビデオ"
+
+#: src/window.py:63
+msgid ""
+"XDG videos folder. Needed if the app saves its result next to the source "
+"file (then it is better to turn off “Portal: file chooser”)"
+msgstr ""
+"XDG のビデオフォルダー。アプリが元のファイルの隣に結果を保存する場合に必要で"
+"す（その場合は「ポータル: ファイル選択」をオフにするのがおすすめです）"
+
+#: src/window.py:64
+msgid "Music"
+msgstr "ミュージック"
+
+#: src/window.py:64
+msgid "XDG music folder"
+msgstr "XDG のミュージックフォルダー"
+
+#: src/window.py:65
+msgid "Documents"
+msgstr "ドキュメント"
+
+#: src/window.py:65
+msgid "XDG documents folder"
+msgstr "XDG のドキュメントフォルダー"
+
+#: src/window.py:66 src/window.py:87
+msgid "Network"
+msgstr "ネットワーク"
+
+#: src/window.py:66
+msgid "Allow network access"
+msgstr "ネットワークアクセスを許可"
+
+#: src/window.py:67
+msgid "Wayland socket"
+msgstr "Wayland ソケット"
+
+#: src/window.py:68
+msgid "Gives access to all windows of the X server — Wayland is safer"
+msgstr ""
+"X サーバーのすべてのウィンドウにアクセスできます — Wayland のほうが安全です"
+
+#: src/window.py:69
+msgid "Sound"
+msgstr "サウンド"
+
+#: src/window.py:70
+msgid "Screen recording and modern audio"
+msgstr "画面録画と最新のオーディオ"
+
+#: src/window.py:74
+msgid "Cameras"
+msgstr "カメラ"
+
+#: src/window.py:75
+msgid "Portal: appearance"
+msgstr "ポータル: 外観"
+
+#: src/window.py:75
+msgid "The system’s light/dark scheme and fonts"
+msgstr "システムのライト/ダーク配色とフォント"
+
+#: src/window.py:76
+msgid "Portal: notifications"
+msgstr "ポータル: 通知"
+
+#: src/window.py:76
+msgid "Showing notifications"
+msgstr "通知の表示"
+
+#: src/window.py:77
+msgid "Portal: open link"
+msgstr "ポータル: リンクを開く"
+
+#: src/window.py:77
+msgid "Opening links in the host browser"
+msgstr "ホストのブラウザーでリンクを開く"
+
+#: src/window.py:78
+msgid "Portal: file chooser"
+msgstr "ポータル: ファイル選択"
+
+#: src/window.py:78
+msgid ""
+"The system shows the “Open” and “Save” dialogs; the app only receives the "
+"files you pick. New files cannot be created next to the chosen one — for "
+"such apps, turn this off and grant access to the needed folder"
+msgstr ""
+"「開く」と「保存」のダイアログはシステムが表示し、アプリは選んだファイルだけ"
+"を受け取ります。選んだファイルの隣に新しいファイルは作成できません — そのよう"
+"なアプリではこれをオフにし、必要なフォルダーへのアクセスを許可してください"
+
+#: src/window.py:79
+msgid "File manager: show in folder"
+msgstr "ファイルマネージャー: フォルダーで表示"
+
+#: src/window.py:79
+msgid ""
+"The “Show in folder” button: the app can ask the system file manager to "
+"highlight a file. It cannot read or open files this way"
+msgstr "「フォルダーで表示」ボタン: アプリはシステムのファイルマネージャーにファイルを強調表示するよう依頼できます。この方法でファイルを読み取ったり開いたりすることはできません"
+
+#: src/window.py:80
+msgid "System call filter"
+msgstr "システムコールフィルター"
+
+#: src/window.py:80
+msgid "seccomp: blocks dangerous kernel calls"
+msgstr "seccomp: 危険なカーネル呼び出しをブロックします"
+
+#: src/window.py:81
+msgid "Nested sandboxes"
+msgstr "入れ子のサンドボックス"
+
+#: src/window.py:81
+msgid ""
+"Needed by Chromium/Electron; turn off for stricter isolation if the app "
+"works without them"
+msgstr ""
+"Chromium/Electron に必要です。なくても動作するアプリでは、より厳格な分離のた"
+"めにオフにしてください"
+
+#: src/window.py:82
+msgid "Strict /etc"
+msgstr "厳格な /etc"
+
+#: src/window.py:82
+msgid "Only the needed files are visible, not the whole /etc"
+msgstr "/etc 全体ではなく、必要なファイルだけが見えます"
+
+#: src/window.py:83
+msgid "Temporary files on disk"
+msgstr "ディスク上の一時ファイル"
+
+#: src/window.py:83
+msgid ""
+"AppImage extraction and /var/tmp go to ~/.cache/appseal/tmp instead of RAM"
+msgstr ""
+"AppImage の展開と /var/tmp は RAM ではなく ~/.cache/appseal/tmp に置かれます"
+
+#: src/window.py:86
+msgid "File system"
+msgstr "ファイルシステム"
+
+#: src/window.py:86
+msgid "Access to files"
+msgstr "ファイルへのアクセス"
+
+#: src/window.py:87
+msgid "Internet access"
+msgstr "インターネットアクセス"
+
+#: src/window.py:88
+msgid "Sockets"
+msgstr "ソケット"
+
+#: src/window.py:89
+msgid "Devices"
+msgstr "デバイス"
+
+#: src/window.py:90
+msgid "Portals"
+msgstr "ポータル"
+
+#: src/window.py:90
+msgid ""
+"D-Bus buses are closed; portals are let through a filter, interface by "
+"interface"
+msgstr ""
+"D-Bus バスは閉じられており、ポータルはインターフェースごとにフィルターを通し"
+"て許可されます"
+
+#: src/window.py:91
+msgid "Features"
+msgstr "機能"
+
+#: src/window.py:135
+msgid "Refresh list"
+msgstr "一覧を更新"
+
+#: src/window.py:139
+msgid "Search"
+msgstr "検索"
+
+#: src/window.py:151
+msgid "Permissions"
+msgstr "権限"
+
+#: src/window.py:154
+msgid "Reset settings"
+msgstr "設定をリセット"
+
+#: src/window.py:161
+msgid "Choose an AppImage"
+msgstr "AppImage を選択"
+
+#: src/window.py:162
+msgid ""
+"Choose an app on the left, or “All AppImages” for shared settings. Changes "
+"are saved immediately."
+msgstr ""
+"左でアプリを選ぶか、共通設定には「すべての AppImage」を選んでください。変更は"
+"すぐに保存されます。"
+
+#: src/window.py:177
+msgid "Application"
+msgstr "アプリケーション"
+
+#: src/window.py:178
+msgid "File"
+msgstr "ファイル"
+
+#: src/window.py:179
+msgid "Sandbox in the applications menu"
+msgstr "アプリケーションメニューのサンドボックス"
+
+#: src/window.py:181
+msgid "Run now"
+msgstr "今すぐ実行"
+
+#: src/window.py:181
+msgid "With the current settings; output is written to the log"
+msgstr "現在の設定で実行し、出力はログに書き込まれます"
+
+#: src/window.py:183
+msgid "Run"
+msgstr "実行"
+
+#: src/window.py:186
+msgid "Launch log"
+msgstr "起動ログ"
+
+#: src/window.py:187
+msgid "Open"
+msgstr "開く"
+
+#: src/window.py:190
+msgid "Application data"
+msgstr "アプリのデータ"
+
+#: src/window.py:191
+msgid "Private home folder, used when access to yours is off"
+msgstr ""
+"あなたのホームへのアクセスがオフのときに使われる、専用のホームフォルダー"
+
+#: src/window.py:192
+msgid "Delete…"
+msgstr "削除…"
+
+#: src/window.py:201
+msgid "Shared settings"
+msgstr "共通設定"
+
+#: src/window.py:202
+msgid "Apply to all AppImages; an app’s own settings override them."
+msgstr "すべての AppImage に適用されます。アプリ個別の設定が優先されます。"
+
+#: src/window.py:204
+msgid "Protect all AppImages automatically"
+msgstr "すべての AppImage を自動的に保護"
+
+#: src/window.py:205
+msgid ""
+"Every AppImage found gets a sandboxed menu entry, and the regular entries of "
+"the same app (AppImageLauncher, Gear Lever, etc.) are hidden. Can also be "
+"turned off for a single app."
+msgstr ""
+"見つかった AppImage ごとにサンドボックス付きのメニュー項目が作られ、同じアプ"
+"リの通常の項目（AppImageLauncher、Gear Lever など）は非表示になります。個別の"
+"アプリではオフにすることもできます。"
+
+#: src/window.py:211
+msgid "Open AppImages with Appseal"
+msgstr "Appseal で AppImage を開く"
+
+#: src/window.py:212
+msgid ""
+"Double-clicking in the file manager will run the file in the sandbox. File "
+"managers that execute the file directly bypass this."
+msgstr ""
+"ファイルマネージャーでダブルクリックすると、ファイルはサンドボックス内で実行"
+"されます。ファイルを直接実行するファイルマネージャーでは回避されます。"
+
+#: src/window.py:214 src/window.py:506
+msgid "Make default"
+msgstr "既定にする"
+
+#: src/window.py:220
+msgid "Language"
+msgstr "言語"
+
+#: src/window.py:220
+msgid "Takes effect after Appseal is restarted"
+msgstr "Appseal を再起動すると反映されます"
+
+#: src/window.py:221
+msgid "System default"
+msgstr "システムの設定に従う"
+
+#: src/window.py:238
+msgid "Restore the inherited value"
+msgstr "継承された値に戻す"
+
+#: src/window.py:249
+msgid "Session D-Bus: talk to…"
+msgstr "セッション D-Bus: 通信先…"
+
+#: src/window.py:249
+msgid "Names of services the app is allowed to access."
+msgstr "アプリがアクセスを許可されているサービスの名前。"
+
+#: src/window.py:252
+msgid "Session D-Bus: own names"
+msgstr "セッション D-Bus: 自分の名前"
+
+#: src/window.py:252
+msgid "For example, org.mpris.MediaPlayer2.* to control a media player."
+msgstr "例: メディアプレーヤーを操作するための org.mpris.MediaPlayer2.*。"
+
+#: src/window.py:256
+msgid "System D-Bus: talk to…"
+msgstr "システム D-Bus: 通信先…"
+
+#: src/window.py:256
+msgid "The system bus is closed by default."
+msgstr "システムバスは既定で閉じられています。"
+
+#: src/window.py:301 src/window.py:462
+msgid "All AppImages"
+msgstr "すべての AppImage"
+
+#: src/window.py:301
+msgid "Default shared settings"
+msgstr "既定の共通設定"
+
+#: src/window.py:306
+msgid "Applications"
+msgstr "アプリケーション"
+
+#: src/window.py:312
+msgid "No AppImages found"
+msgstr "AppImage が見つかりません"
+
+#: src/window.py:312
+msgid "Put files in ~/AppImages"
+msgstr "ファイルを ~/AppImages に置いてください"
+
+#: src/window.py:338
+#, python-brace-format
+msgid ""
+"Protected automatically: {protected}; regular menu entries hidden: {hidden}"
+msgstr "自動保護: {protected} 件、非表示にした通常のメニュー項目: {hidden} 件"
+
+#: src/window.py:341
+#, python-brace-format
+msgid "Protected automatically: {protected}"
+msgstr "自動保護: {protected} 件"
+
+#: src/window.py:343
+#, python-brace-format
+msgid "Regular menu entries hidden: {hidden}"
+msgstr "非表示にした通常のメニュー項目: {hidden} 件"
+
+#: src/window.py:360
+msgid ""
+"Auto-protection is off: new AppImages will not appear in the menu on their "
+"own"
+msgstr "自動保護がオフです。新しい AppImage は自動ではメニューに表示されません"
+
+#: src/window.py:369
+msgid "Restart Appseal to change the language"
+msgstr "言語を変更するには Appseal を再起動してください"
+
+#: src/window.py:381
+msgid "Runs in the sandbox from the menu"
+msgstr "メニューからサンドボックス内で実行されます"
+
+#: src/window.py:387
+#, python-brace-format
+msgid "(copy: {path})"
+msgstr "（コピー: {path}）"
+
+#: src/window.py:488
+#, python-brace-format
+msgid "(+ {count} more)"
+msgstr "（ほか {count} 件）"
+
+#: src/window.py:497
+msgid "Checking…"
+msgstr "確認中…"
+
+#: src/window.py:506
+msgid "Already the default"
+msgstr "すでに既定です"
+
+#: src/window.py:525
+#, python-brace-format
+msgid "Installed: {path}"
+msgstr "インストール済み: {path}"
+
+#: src/window.py:526
+msgid ""
+"Turned off by you: no menu entry is created, and none will be created "
+"automatically"
+msgstr ""
+"あなたがオフにしました。メニュー項目は作成されず、自動的にも作成されません"
+
+#: src/window.py:598
+#, python-brace-format
+msgid "Could not save: {error}"
+msgstr "保存できませんでした: {error}"
+
+#: src/window.py:611
+#, python-brace-format
+msgid "{name}: exited with code {code}"
+msgstr "{name}: コード {code} で終了しました"
+
+#: src/window.py:613
+msgid "Open log"
+msgstr "ログを開く"
+
+#: src/window.py:624
+msgid "No log yet: the app has not been launched from here"
+msgstr "まだログがありません。このアプリはここから起動されていません"
+
+#: src/window.py:632
+msgid "Appears after launching with the “Run” button"
+msgstr "「実行」ボタンで起動すると表示されます"
+
+#: src/window.py:637
+msgid "No saved data"
+msgstr "保存されたデータはありません"
+
+#: src/window.py:638
+#, python-brace-format
+msgid "Using {size} in {path}"
+msgstr "{path} で {size} を使用"
+
+#: src/window.py:646
+msgid "Delete application data?"
+msgstr "アプリのデータを削除しますか？"
+
+#: src/window.py:647
+msgid ""
+"The settings and files the app saved in the sandbox’s private home folder "
+"will be deleted. Your own files are not affected. This cannot be undone."
+msgstr ""
+"アプリがサンドボックスの専用ホームフォルダーに保存した設定とファイルが削除さ"
+"れます。あなた自身のファイルには影響しません。この操作は元に戻せません。"
+
+#: src/window.py:649 src/window.py:758
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: src/window.py:650
+msgid "Delete"
+msgstr "削除"
+
+#: src/window.py:659
+msgid "Application data deleted"
+msgstr "アプリのデータを削除しました"
+
+#: src/window.py:661
+#, python-brace-format
+msgid "Could not delete: {error}"
+msgstr "削除できませんでした: {error}"
+
+#: src/window.py:682 src/window.py:705
+msgid "No permission to execute, and it could not be set"
+msgstr "実行権限がなく、設定もできませんでした"
+
+#: src/window.py:690
+#, python-brace-format
+msgid "Menu entry created: {name}"
+msgstr "メニュー項目を作成しました: {name}"
+
+#: src/window.py:694
+msgid "Sandbox turned off: the app runs as usual again"
+msgstr "サンドボックスをオフにしました。アプリは通常どおり実行されます"
+
+#: src/window.py:697
+#, python-brace-format
+msgid "Error: {error}"
+msgstr "エラー: {error}"
+
+#: src/window.py:713
+#, python-brace-format
+msgid "Could not launch: {error}"
+msgstr "起動できませんでした: {error}"
+
+#: src/window.py:715
+msgid "Launched in the sandbox"
+msgstr "サンドボックス内で起動しました"
+
+#: src/window.py:732
+msgid "Appseal is now the handler for AppImage files"
+msgstr "Appseal が AppImage ファイルのハンドラーになりました"
+
+#: src/window.py:732
+msgid "Could not set the handler"
+msgstr "ハンドラーを設定できませんでした"
+
+#: src/window.py:737
+msgid "Choose a folder"
+msgstr "フォルダーを選択"
+
+#: src/window.py:754
+msgid "Reset settings?"
+msgstr "設定をリセットしますか？"
+
+#: src/window.py:755
+msgid "Shared settings will return to their defaults."
+msgstr "共通設定が既定値に戻ります。"
+
+#: src/window.py:756
+msgid ""
+"This app’s settings will return to the shared values. The menu entry and app "
+"data will remain."
+msgstr ""
+"このアプリの設定が共通の値に戻ります。メニュー項目とアプリのデータは残りま"
+"す。"
+
+#: src/window.py:759
+msgid "Reset"
+msgstr "リセット"
+
+#: src/window.py:771
+msgid "Settings reset"
+msgstr "設定をリセットしました"

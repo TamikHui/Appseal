@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Appseal
+Comment=Sandbox permissions for AppImages, like Flatseal
+Exec=appseal
+Icon=io.github.tamikolaw.Appseal
+Terminal=false
+Type=Application
+Categories=Utility;
+Keywords=appimage;sandbox;bwrap;bubblewrap;permissions;
+StartupNotify=true
+X-Purism-FormFactor=Workstation;Mobile;
