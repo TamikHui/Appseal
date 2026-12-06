@@ -38,11 +38,7 @@
   </developer>
   <!-- TODO перед публикацией на Flathub: добавьте <screenshots> со ссылками на изображения в репозитории -->
   <releases>
-    <release version="1.0.1" date="2026-12-06">
-      <description>
-        <p>Updated the application ID and developer identity to TamikHui. Includes adaptive layout improvements and updated application metadata.</p>
-      </description>
-    </release>
+    <release version="1.0.1" date="2026-12-06"/>
     <release version="1.0.0" date="2026-12-02">
       <description>
         <p>Initial release.</p>
