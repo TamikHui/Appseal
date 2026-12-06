@@ -1,6 +1,6 @@
-data/io.github.tamikolaw.Appseal.desktop.in
-data/io.github.tamikolaw.Appseal.Run.desktop.in
-data/io.github.tamikolaw.Appseal.metainfo.xml.in
+data/io.github.tamikhui.Appseal.desktop.in
+data/io.github.tamikhui.Appseal.Run.desktop.in
+data/io.github.tamikhui.Appseal.metainfo.xml.in
 src/appseal.py
 src/editors.py
 src/window.py

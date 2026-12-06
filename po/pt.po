@@ -13,31 +13,31 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: data/io.github.tamikolaw.Appseal.desktop.in:3
+#: data/io.github.tamikhui.Appseal.desktop.in:3
 msgid "Appseal"
 msgstr "Appseal"
 
-#: data/io.github.tamikolaw.Appseal.desktop.in:4
+#: data/io.github.tamikhui.Appseal.desktop.in:4
 msgid "Sandbox permissions for AppImages, like Flatseal"
 msgstr "Permissões de sandbox para AppImages, como o Flatseal"
 
-#: data/io.github.tamikolaw.Appseal.desktop.in:10
+#: data/io.github.tamikhui.Appseal.desktop.in:10
 msgid "appimage;sandbox;bwrap;bubblewrap;permissions;"
 msgstr "appimage;sandbox;bwrap;bubblewrap;permissões;"
 
-#: data/io.github.tamikolaw.Appseal.Run.desktop.in:3
+#: data/io.github.tamikhui.Appseal.Run.desktop.in:3
 msgid "Appseal (run in sandbox)"
 msgstr "Appseal (executar na sandbox)"
 
-#: data/io.github.tamikolaw.Appseal.Run.desktop.in:4
+#: data/io.github.tamikhui.Appseal.Run.desktop.in:4
 msgid "Run an AppImage inside its Appseal sandbox"
 msgstr "Executa um AppImage dentro de sua sandbox do Appseal"
 
-#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:7
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:7
 msgid "Manage AppImage sandbox permissions like Flatseal"
 msgstr "Gerencie as permissões de sandbox dos AppImages como no Flatseal"
 
-#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:10
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:10
 msgid ""
 "Appseal is a graphical tool for managing the sandbox permissions of AppImage "
 "applications, in the spirit of Flatseal. Each AppImage is launched through "
@@ -51,7 +51,7 @@ msgstr ""
 "pastas selecionadas, rede, sockets de vídeo e áudio, GPU, KVM, USB e "
 "câmeras, além de acesso filtrado aos portais da área de trabalho."
 
-#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:17
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:17
 msgid ""
 "Permissions are stored per application, with global defaults for all "
 "AppImages, and changes are applied instantly: Appseal keeps a launcher "
@@ -63,7 +63,7 @@ msgstr ""
 "atualizados um script de inicialização e uma entrada de menu. Mover um "
 "AppImage para outra pasta mantém as configurações dele."
 
-#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:34
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:34
 msgid "Initial release."
 msgstr "Versão inicial."
 

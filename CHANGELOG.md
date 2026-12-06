@@ -106,7 +106,7 @@
 
 #### Охват запусков
 - `appseal --run ФАЙЛ [АРГУМЕНТЫ…]` — запуск в песочнице по профилю.
-- `io.github.tamikolaw.Appseal.Run.desktop` — обработчик MIME‑типов AppImage; кнопка «Открывать AppImage через Appseal» назначает его по умолчанию. Прямой запуск файла из файлового менеджера, минуя Appseal, перехватить нельзя.
+- `io.github.tamikhui.Appseal.Run.desktop` — обработчик MIME‑типов AppImage; кнопка «Открывать AppImage через Appseal» назначает его по умолчанию. Прямой запуск файла из файлового менеджера, минуя Appseal, перехватить нельзя.
 
 #### Изоляция
 - **seccomp**‑фильтр (собирается без libseccomp): всегда блокируются `keyctl`, `bpf`, `perf_event_open`, `kexec_*`, загрузка модулей и т. п.; при выключенной вложенной песочнице — ещё `unshare`, `setns`, `mount*`, `chroot`, `pivot_root`, `clone` с флагами пространств имён.

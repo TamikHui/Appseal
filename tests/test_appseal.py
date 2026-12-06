@@ -1052,7 +1052,7 @@ class DbusProxyTests(FakeHome):
         r = self.call(Permissions(dbus_filemanager=True), "org.test.Service", "/org/test", "org.test.Iface.Ping")
         self.assertNotIn(":ok", r.stdout, r.stdout)
 
-    APP_ID = "io.github.tamikolaw.Appseal.Apph"       # хэш «h» в тестовых обёртках
+    APP_ID = "io.github.tamikhui.Appseal.Apph"       # хэш «h» в тестовых обёртках
 
     def _fake_document_portal(self):
         d = self.run_dir / "doc" / "by-app" / self.APP_ID

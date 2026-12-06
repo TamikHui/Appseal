@@ -13,31 +13,31 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: data/io.github.tamikolaw.Appseal.desktop.in:3
+#: data/io.github.tamikhui.Appseal.desktop.in:3
 msgid "Appseal"
 msgstr "Appseal"
 
-#: data/io.github.tamikolaw.Appseal.desktop.in:4
+#: data/io.github.tamikhui.Appseal.desktop.in:4
 msgid "Sandbox permissions for AppImages, like Flatseal"
 msgstr "管理 AppImage 的沙箱權限，類似 Flatseal"
 
-#: data/io.github.tamikolaw.Appseal.desktop.in:10
+#: data/io.github.tamikhui.Appseal.desktop.in:10
 msgid "appimage;sandbox;bwrap;bubblewrap;permissions;"
 msgstr "appimage;sandbox;沙箱;bwrap;bubblewrap;權限;"
 
-#: data/io.github.tamikolaw.Appseal.Run.desktop.in:3
+#: data/io.github.tamikhui.Appseal.Run.desktop.in:3
 msgid "Appseal (run in sandbox)"
 msgstr "Appseal（在沙箱中執行）"
 
-#: data/io.github.tamikolaw.Appseal.Run.desktop.in:4
+#: data/io.github.tamikhui.Appseal.Run.desktop.in:4
 msgid "Run an AppImage inside its Appseal sandbox"
 msgstr "在 Appseal 沙箱中執行 AppImage"
 
-#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:7
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:7
 msgid "Manage AppImage sandbox permissions like Flatseal"
 msgstr "像 Flatseal 一樣管理 AppImage 的沙箱權限"
 
-#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:10
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:10
 msgid ""
 "Appseal is a graphical tool for managing the sandbox permissions of AppImage "
 "applications, in the spirit of Flatseal. Each AppImage is launched through "
@@ -50,7 +50,7 @@ msgstr ""
 "錄或所選的使用者資料夾、網路、顯示與音訊通訊端、GPU、KVM、USB 和相機，以及經"
 "過過濾的桌面入口存取。"
 
-#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:17
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:17
 msgid ""
 "Permissions are stored per application, with global defaults for all "
 "AppImages, and changes are applied instantly: Appseal keeps a launcher "
@@ -61,7 +61,7 @@ msgstr ""
 "Appseal 會讓啟動指令碼與選單項目隨時保持最新。把 AppImage 移到其他資料夾後，"
 "它的設定依然保留。"
 
-#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:34
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:34
 msgid "Initial release."
 msgstr "首個版本。"
 

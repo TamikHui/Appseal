@@ -8,7 +8,7 @@ import subprocess
 
 import appseal_paths as paths
 
-HANDLER_DESKTOP = "io.github.tamikolaw.Appseal.Run.desktop"
+HANDLER_DESKTOP = "io.github.tamikhui.Appseal.Run.desktop"
 MIME_TYPES = ("application/vnd.appimage", "application/x-iso9660-appimage")
 
 

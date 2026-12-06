@@ -8,7 +8,7 @@
 # Запускайте в системном терминале, а не внутри Flatpak‑версии VS Code.
 set -euo pipefail
 
-APP_ID="io.github.tamikolaw.Appseal"
+APP_ID="io.github.tamikhui.Appseal"
 cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
 
 need() {

@@ -44,14 +44,14 @@ cd Appseal
 rm -rf build-dir .flatpak-builder
 
 # Соберите и установите
-flatpak-builder --user --install --force-clean build-dir io.github.tamikolaw.Appseal.json
+flatpak-builder --user --install --force-clean build-dir io.github.tamikhui.Appseal.json
 ```
 
 Сборка займет 2-5 минут при первом запуске (качает зависимости).
 
 ### 4. Запустите приложение
 ```bash
-flatpak run io.github.tamikolaw.Appseal
+flatpak run io.github.tamikhui.Appseal
 ```
 
 ### 5. Проверьте результат
@@ -160,7 +160,7 @@ ls ~/.local/share/applications/appseal-*.desktop
 rm ~/.local/share/applications/appseal-*.desktop
 
 # Перезапустите Appseal — он создаст новые записи с правильными ID
-flatpak run io.github.tamikolaw.Appseal
+flatpak run io.github.tamikhui.Appseal
 ```
 
 ### Приложение не видит AppImage после перемещения

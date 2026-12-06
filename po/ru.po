@@ -14,31 +14,31 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: data/io.github.tamikolaw.Appseal.desktop.in:3
+#: data/io.github.tamikhui.Appseal.desktop.in:3
 msgid "Appseal"
 msgstr "Appseal"
 
-#: data/io.github.tamikolaw.Appseal.desktop.in:4
+#: data/io.github.tamikhui.Appseal.desktop.in:4
 msgid "Sandbox permissions for AppImages, like Flatseal"
 msgstr "Управление правами AppImage в песочнице, как Flatseal"
 
-#: data/io.github.tamikolaw.Appseal.desktop.in:10
+#: data/io.github.tamikhui.Appseal.desktop.in:10
 msgid "appimage;sandbox;bwrap;bubblewrap;permissions;"
 msgstr "appimage;песочница;bwrap;bubblewrap;права;разрешения;"
 
-#: data/io.github.tamikolaw.Appseal.Run.desktop.in:3
+#: data/io.github.tamikhui.Appseal.Run.desktop.in:3
 msgid "Appseal (run in sandbox)"
 msgstr "Appseal (запуск в песочнице)"
 
-#: data/io.github.tamikolaw.Appseal.Run.desktop.in:4
+#: data/io.github.tamikhui.Appseal.Run.desktop.in:4
 msgid "Run an AppImage inside its Appseal sandbox"
 msgstr "Запускает AppImage в песочнице по его настройкам Appseal"
 
-#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:7
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:7
 msgid "Manage AppImage sandbox permissions like Flatseal"
 msgstr "Управление правами AppImage в песочнице, как в Flatseal"
 
-#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:10
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:10
 msgid ""
 "Appseal is a graphical tool for managing the sandbox permissions of AppImage "
 "applications, in the spirit of Flatseal. Each AppImage is launched through "
@@ -52,7 +52,7 @@ msgstr ""
 "сеть, сокеты дисплея и звука, GPU, KVM, USB и камеры, а также фильтрованный "
 "доступ к порталам рабочего стола."
 
-#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:17
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:17
 msgid ""
 "Permissions are stored per application, with global defaults for all "
 "AppImages, and changes are applied instantly: Appseal keeps a launcher "
@@ -64,7 +64,7 @@ msgstr ""
 "поддерживает актуальными скрипт запуска и запись в меню. Если переместить "
 "AppImage в другую папку, его настройки сохранятся."
 
-#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:34
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:34
 msgid "Initial release."
 msgstr "Первый выпуск."
 

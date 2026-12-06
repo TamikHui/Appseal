@@ -14,31 +14,31 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
 
-#: data/io.github.tamikolaw.Appseal.desktop.in:3
+#: data/io.github.tamikhui.Appseal.desktop.in:3
 msgid "Appseal"
 msgstr "Appseal"
 
-#: data/io.github.tamikolaw.Appseal.desktop.in:4
+#: data/io.github.tamikhui.Appseal.desktop.in:4
 msgid "Sandbox permissions for AppImages, like Flatseal"
 msgstr "Uprawnienia piaskownicy dla AppImage, jak w Flatseal"
 
-#: data/io.github.tamikolaw.Appseal.desktop.in:10
+#: data/io.github.tamikhui.Appseal.desktop.in:10
 msgid "appimage;sandbox;bwrap;bubblewrap;permissions;"
 msgstr "appimage;sandbox;piaskownica;bwrap;bubblewrap;uprawnienia;"
 
-#: data/io.github.tamikolaw.Appseal.Run.desktop.in:3
+#: data/io.github.tamikhui.Appseal.Run.desktop.in:3
 msgid "Appseal (run in sandbox)"
 msgstr "Appseal (uruchom w piaskownicy)"
 
-#: data/io.github.tamikolaw.Appseal.Run.desktop.in:4
+#: data/io.github.tamikhui.Appseal.Run.desktop.in:4
 msgid "Run an AppImage inside its Appseal sandbox"
 msgstr "Uruchamia AppImage w jego piaskownicy Appseal"
 
-#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:7
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:7
 msgid "Manage AppImage sandbox permissions like Flatseal"
 msgstr "Zarządzaj uprawnieniami piaskownicy AppImage jak we Flatseal"
 
-#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:10
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:10
 msgid ""
 "Appseal is a graphical tool for managing the sandbox permissions of AppImage "
 "applications, in the spirit of Flatseal. Each AppImage is launched through "
@@ -52,7 +52,7 @@ msgstr ""
 "wybrane foldery, sieć, gniazda ekranu i dźwięku, GPU, KVM, USB i kamery, a "
 "także filtrowany dostęp do portali pulpitu."
 
-#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:17
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:17
 msgid ""
 "Permissions are stored per application, with global defaults for all "
 "AppImages, and changes are applied instantly: Appseal keeps a launcher "
@@ -64,7 +64,7 @@ msgstr ""
 "natychmiast: Appseal utrzymuje aktualny skrypt uruchamiający i wpis w menu. "
 "Przeniesienie AppImage do innego folderu zachowuje jego ustawienia."
 
-#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:34
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:34
 msgid "Initial release."
 msgstr "Pierwsze wydanie."
 

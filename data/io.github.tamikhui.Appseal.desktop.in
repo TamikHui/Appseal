@@ -2,7 +2,7 @@
 Name=Appseal
 Comment=Sandbox permissions for AppImages, like Flatseal
 Exec=appseal
-Icon=io.github.tamikolaw.Appseal
+Icon=io.github.tamikhui.Appseal
 Terminal=false
 Type=Application
 Categories=Utility;

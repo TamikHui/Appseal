@@ -6,7 +6,7 @@
 # Обычно проще выпускать через GitHub Actions (.github/workflows/release.yml): он собирает обе архитектуры сам.
 set -euo pipefail
 
-APP_ID="io.github.tamikolaw.Appseal"
+APP_ID="io.github.tamikhui.Appseal"
 cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.."
 
 for cmd in flatpak flatpak-builder; do

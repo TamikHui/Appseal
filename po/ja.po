@@ -13,31 +13,31 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: data/io.github.tamikolaw.Appseal.desktop.in:3
+#: data/io.github.tamikhui.Appseal.desktop.in:3
 msgid "Appseal"
 msgstr "Appseal"
 
-#: data/io.github.tamikolaw.Appseal.desktop.in:4
+#: data/io.github.tamikhui.Appseal.desktop.in:4
 msgid "Sandbox permissions for AppImages, like Flatseal"
 msgstr "AppImage のサンドボックス権限を管理（Flatseal のように）"
 
-#: data/io.github.tamikolaw.Appseal.desktop.in:10
+#: data/io.github.tamikhui.Appseal.desktop.in:10
 msgid "appimage;sandbox;bwrap;bubblewrap;permissions;"
 msgstr "appimage;sandbox;サンドボックス;bwrap;bubblewrap;権限;パーミッション;"
 
-#: data/io.github.tamikolaw.Appseal.Run.desktop.in:3
+#: data/io.github.tamikhui.Appseal.Run.desktop.in:3
 msgid "Appseal (run in sandbox)"
 msgstr "Appseal（サンドボックスで実行）"
 
-#: data/io.github.tamikolaw.Appseal.Run.desktop.in:4
+#: data/io.github.tamikhui.Appseal.Run.desktop.in:4
 msgid "Run an AppImage inside its Appseal sandbox"
 msgstr "AppImage を Appseal のサンドボックス内で実行します"
 
-#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:7
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:7
 msgid "Manage AppImage sandbox permissions like Flatseal"
 msgstr "Flatseal のように AppImage のサンドボックス権限を管理"
 
-#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:10
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:10
 msgid ""
 "Appseal is a graphical tool for managing the sandbox permissions of AppImage "
 "applications, in the spirit of Flatseal. Each AppImage is launched through "
@@ -52,7 +52,7 @@ msgstr ""
 "KVM、USB、カメラ、さらにデスクトップポータルへのフィルター付きアクセスが対象"
 "です。"
 
-#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:17
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:17
 msgid ""
 "Permissions are stored per application, with global defaults for all "
 "AppImages, and changes are applied instantly: Appseal keeps a launcher "
@@ -63,7 +63,7 @@ msgstr ""
 "す。変更はすぐに反映され、Appseal は起動スクリプトとメニュー項目を最新の状態"
 "に保ちます。AppImage を別のフォルダーに移動しても、設定は保持されます。"
 
-#: data/io.github.tamikolaw.Appseal.metainfo.xml.in:34
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:34
 msgid "Initial release."
 msgstr "初回リリース。"
 

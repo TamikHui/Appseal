@@ -68,7 +68,7 @@ def get_app():
     """Приложение GTK регистрируется один раз на процесс."""
     global _APP
     if _APP is None:
-        _APP = Adw.Application(application_id="io.github.tamikolaw.AppsealTest")
+        _APP = Adw.Application(application_id="io.github.tamikhui.AppsealTest")
         _APP.register(None)
     return _APP
 

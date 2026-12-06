@@ -415,7 +415,7 @@ def render_wrapper(appimage: str, perms: Permissions, app_hash: str, command=Non
             L.append(f'    proxy_args+=("unix:path=/run/dbus/system_bus_socket" "$pdir/system" --filter {" ".join(system_policy)})')
         L.append("    pcmd=(xdg-dbus-proxy)")
         if fc:
-            app_id = "io.github.tamikolaw.Appseal.App" + (re.sub("[^A-Za-z0-9]", "", app_hash) or "x")
+            app_id = "io.github.tamikhui.Appseal.App" + (re.sub("[^A-Za-z0-9]", "", app_hash) or "x")
             shared = "shared=network;ipc;\\n" if perms.network else ""
             L += [
                 "    if [ \"$fc_ok\" = 1 ]; then",

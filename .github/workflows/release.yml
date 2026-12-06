@@ -20,7 +20,7 @@ permissions:
   contents: read
 
 env:
-  APP_ID: io.github.tamikolaw.Appseal
+  APP_ID: io.github.tamikhui.Appseal
   TAG: ${{ inputs.tag || github.ref_name }}
 
 jobs:
@@ -57,7 +57,7 @@ jobs:
       - name: Среда выполнения GNOME (версия берётся из манифеста)
         run: |
           flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-          runtime_version="$(python3 -c 'import json; print(json.load(open("io.github.tamikolaw.Appseal.json"))["runtime-version"])')"
+          runtime_version="$(python3 -c 'import json; print(json.load(open("io.github.tamikhui.Appseal.json"))["runtime-version"])')"
           flatpak install --user -y --noninteractive flathub \
             "org.gnome.Platform//${runtime_version}" "org.gnome.Sdk//${runtime_version}"
 

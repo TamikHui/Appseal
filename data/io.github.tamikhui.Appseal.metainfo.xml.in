@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.tamikolaw.Appseal</id>
+  <id>io.github.tamikhui.Appseal</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <name translate="no">Appseal</name>
   <summary>Manage AppImage sandbox permissions like Flatseal</summary>
-  <launchable type="desktop-id">io.github.tamikolaw.Appseal.desktop</launchable>
+  <launchable type="desktop-id">io.github.tamikhui.Appseal.desktop</launchable>
   <description>
     <p>
       Appseal is a graphical tool for managing the sandbox permissions of
@@ -33,8 +33,8 @@
   </recommends>
   <url type="homepage">https://github.com/TamikHui/Appseal</url>
   <url type="bugtracker">https://github.com/TamikHui/Appseal/issues</url>
-  <developer id="io.github.tamikolaw">
-    <name translate="no">tamikolaw</name>
+  <developer id="io.github.tamikhui">
+    <name translate="no">TamikHui</name>
   </developer>
   <!-- TODO перед публикацией на Flathub: добавьте <screenshots> со ссылками на изображения в репозитории -->
   <releases>

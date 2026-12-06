@@ -292,7 +292,7 @@ class SourceHygieneTests(unittest.TestCase):
         # Без этого flatpak-builder выносит *.mo в отдельное расширение .Locale (только языки системы,
         # другой путь монтирования), и выбранный в окне язык не применяется после перезапуска.
         import json
-        manifest = json.loads((ROOT / "io.github.tamikolaw.Appseal.json").read_text(encoding="utf-8"))
+        manifest = json.loads((ROOT / "io.github.tamikhui.Appseal.json").read_text(encoding="utf-8"))
         self.assertIs(manifest.get("separate-locales"), False)
 
     def test_localedir_is_found_for_any_language(self):
