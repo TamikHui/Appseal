@@ -1,0 +1,66 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: тесты (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Зависимости
+        run: |
+          sudo apt-get update
+          # appstream: правила metainfo.its для xgettext (тест актуальности po/appseal.pot)
+          sudo apt-get install -y gettext appstream bubblewrap xdg-dbus-proxy python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 xvfb
+      - name: Разрешить непривилегированные пользовательские пространства имён (нужно bwrap)
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - name: Тесты
+        run: ./build.sh test
+
+  flatpak:
+    name: Flatpak (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Установить flatpak и flatpak-builder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+      - name: Среда выполнения GNOME (версия берётся из манифеста)
+        run: |
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          version="$(python3 -c 'import json; print(json.load(open("io.github.tamikolaw.Appseal.json"))["runtime-version"])')"
+          flatpak install --user -y --noninteractive flathub "org.gnome.Platform//${version}" "org.gnome.Sdk//${version}"
+      - name: Сборка
+        # репозиторий вне дерева проекта: иначе он попадёт в исходники сборки
+        run: flatpak-builder --user --disable-rofiles-fuse --force-clean --repo=/tmp/appseal-repo build-dir io.github.tamikolaw.Appseal.json
+      - name: Пакет .flatpak
+        run: flatpak build-bundle /tmp/appseal-repo "appseal-${{ matrix.arch }}.flatpak" io.github.tamikolaw.Appseal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: appseal-flatpak-${{ matrix.arch }}
+          path: appseal-${{ matrix.arch }}.flatpak
+          if-no-files-found: error
