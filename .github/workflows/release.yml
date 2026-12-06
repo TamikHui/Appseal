@@ -1,6 +1,6 @@
 name: release
 
-# Выпуск: поставьте тег вида v1.0.0 (git tag v1.0.0 && git push origin v1.0.0).
+# Выпуск: поставьте тег вида v1.0.1 (git tag v1.0.1 && git push origin v1.0.1).
 # Workflow соберёт пакеты .flatpak для x86_64 и aarch64 на «родных» раннерах
 # и выложит их во вкладку Releases вместе с SHA256SUMS.
 # Запустить вручную для уже существующего тега можно во вкладке Actions → release → Run workflow.
@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Существующий тег, например v1.0.0"
+        description: "Существующий тег, например v1.0.1"
         required: true
         type: string
 
@@ -24,7 +24,12 @@ env:
   TAG: ${{ inputs.tag || github.ref_name }}
 
 jobs:
+  test:
+    name: Test suite
+    uses: ./.github/workflows/tests.yml
+
   bundle:
+    needs: test
     name: Пакет .flatpak (${{ matrix.arch }})
     runs-on: ${{ matrix.runner }}
     strategy:
@@ -46,7 +51,8 @@ jobs:
           echo "VERSION=${version}" >> "$GITHUB_ENV"
           meson_version="$(sed -n "s/^project('appseal', version: '\([^']*\)'.*/\1/p" meson.build)"
           if [ "$meson_version" != "$version" ]; then
-            echo "::warning::Версия в meson.build ($meson_version) не совпадает с тегом ($version)"
+            echo "::error::Версия в meson.build ($meson_version) не совпадает с тегом ($version)"
+            exit 1
           fi
 
       - name: Установить flatpak и flatpak-builder

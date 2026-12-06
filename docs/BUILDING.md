@@ -87,19 +87,19 @@ python3 -m unittest discover -s tests -v
 Пакеты `.flatpak` для обеих архитектур собирает GitHub Actions (`.github/workflows/release.yml`) на «родных» раннерах, без эмуляции:
 
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
+git tag v1.0.1
+git push origin v1.0.1
 ```
 
 Через несколько минут во вкладке Releases появятся:
 
-- `appseal-1.0.0-x86_64.flatpak` — обычные ПК и ноутбуки;
-- `appseal-1.0.0-aarch64.flatpak` — ARM64 (Raspberry Pi, телефоны, ноутбуки на ARM);
+- `appseal-1.0.1-x86_64.flatpak` — обычные ПК и ноутбуки;
+- `appseal-1.0.1-aarch64.flatpak` — ARM64 (Raspberry Pi, телефоны, ноутбуки на ARM);
 - `SHA256SUMS` — контрольные суммы.
 
 Описание релиза берётся из раздела `## [1.0.0]` файла `CHANGELOG.md`. Версия в теге должна совпадать с `version` в `meson.build` (иначе в логе будет предупреждение). Повторный запуск для готового тега: Actions → release → Run workflow.
 
-Установка пакета: `flatpak install --user ./appseal-1.0.0-x86_64.flatpak`. Пакет собирается с `--runtime-repo`, поэтому Flatpak сам предложит добавить Flathub и скачать среду GNOME.
+Установка пакета: `flatpak install --user ./appseal-1.0.1-x86_64.flatpak`. Пакет собирается с `--runtime-repo`, поэтому Flatpak сам предложит добавить Flathub и скачать среду GNOME.
 
 Локально (под архитектуру своего компьютера): `tools/make-bundle.sh`, результат лежит в `dist/`. Для другой архитектуры: `tools/make-bundle.sh aarch64` (нужны `qemu-user-static` и среда GNOME для этой архитектуры, сборка медленная).
 

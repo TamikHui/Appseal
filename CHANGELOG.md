@@ -2,7 +2,10 @@
 
 Формат — [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/), версии — [SemVer](https://semver.org/lang/ru/).
 
-## [Unreleased]
+## [1.0.1] — 2026-12-06
+
+### Изменено
+- Идентификатор приложения обновлён до `io.github.tamikhui.Appseal`; обновлены desktop-обработчики, значки, внутренние идентификаторы портала и метаданные разработчика (`TamikHui`).
 
 ### Добавлено
 - Выпуск через GitHub Actions (`release.yml`): по тегу `v*` собираются пакеты `.flatpak` для x86_64 и aarch64 и публикуются в Releases вместе с `SHA256SUMS`. Для локальной сборки добавлен `tools/make-bundle.sh`.
