@@ -1,9 +1,13 @@
 name: release
 
 # Выпуск: поставьте тег вида v1.0.1 (git tag v1.0.1 && git push origin v1.0.1).
-# Workflow соберёт пакеты .flatpak для x86_64 и aarch64 на «родных» раннерах
+# Workflow соберёт на «родных» раннерах для x86_64 и aarch64:
+#   - пакеты .flatpak (для установки через flatpak install);
+#   - архивы .tar.gz с установленным деревом (для сторонних репозиториев вроде FlatPark,
+#     которые берут готовый релиз, а не собирают из исходников);
 # и выложит их во вкладку Releases вместе с SHA256SUMS.
 # Запустить вручную для уже существующего тега можно во вкладке Actions → release → Run workflow.
+# Файлы релиза с тем же именем при этом перезаписываются.
 
 on:
   push:
@@ -30,7 +34,7 @@ jobs:
 
   bundle:
     needs: test
-    name: Пакет .flatpak (${{ matrix.arch }})
+    name: Пакеты .flatpak и .tar.gz (${{ matrix.arch }})
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: true
@@ -55,10 +59,12 @@ jobs:
             exit 1
           fi
 
-      - name: Установить flatpak и flatpak-builder
+      - name: Установить flatpak, flatpak-builder и инструменты сборки архива
+        # meson, ninja, gettext и appstream нужны для обычной (не Flatpak) установки через meson:
+        # она собирает .mo, .desktop и metainfo из переводов в po/
         run: |
           sudo apt-get update
-          sudo apt-get install -y flatpak flatpak-builder
+          sudo apt-get install -y flatpak flatpak-builder meson ninja-build gettext appstream desktop-file-utils
 
       - name: Среда выполнения GNOME (версия берётся из манифеста)
         run: |
@@ -80,10 +86,32 @@ jobs:
             /tmp/appseal-repo "dist/appseal-${VERSION}-${{ matrix.arch }}.flatpak" "$APP_ID"
           ls -lh dist
 
+      - name: Архив .tar.gz (установленное дерево)
+        # Те же исходники и тот же meson, что и во Flatpak-сборке, но без Flatpak.
+        # Внутри одна папка appseal/ (bin/ и share/): её можно распаковать куда угодно,
+        # потому что src/appseal.py ищет модули (../share/appseal) и переводы (../share/locale)
+        # рядом с собой. Версии в пути нет: сторонний пакет не должен зависеть от неё.
+        # Архив воспроизводимый: порядок файлов, владелец и время изменения заданы явно.
+        run: |
+          meson setup build-tar --prefix=/appseal
+          DESTDIR="$PWD/stage" meson install -C build-tar
+          tree="stage/appseal"
+          test -x "$tree/bin/appseal" || { echo "::error::В дереве нет bin/appseal"; exit 1; }
+          test -f "$tree/share/appseal/window.py" || { echo "::error::В дереве нет share/appseal/window.py"; exit 1; }
+          find "$tree/share/locale" -name appseal.mo | grep -q . || { echo "::error::В дереве нет переводов (appseal.mo)"; exit 1; }
+          mkdir -p dist
+          SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          tar --sort=name --owner=0 --group=0 --numeric-owner --mtime="@${SOURCE_DATE_EPOCH}" \
+              -C stage -cf - appseal | gzip -n > "dist/appseal-${VERSION}-${{ matrix.arch }}.tar.gz"
+          tar -tzf "dist/appseal-${VERSION}-${{ matrix.arch }}.tar.gz" | head -n 20
+          ls -lh dist
+
       - uses: actions/upload-artifact@v4
         with:
-          name: appseal-flatpak-${{ matrix.arch }}
-          path: dist/appseal-*.flatpak
+          name: appseal-dist-${{ matrix.arch }}
+          path: |
+            dist/appseal-*.flatpak
+            dist/appseal-*.tar.gz
           if-no-files-found: error
 
   publish:
@@ -99,14 +127,14 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          pattern: appseal-flatpak-*
+          pattern: appseal-dist-*
           path: dist
           merge-multiple: true
 
       - name: Контрольные суммы
         working-directory: dist
         run: |
-          sha256sum appseal-*.flatpak | tee SHA256SUMS
+          sha256sum appseal-*.flatpak appseal-*.tar.gz | tee SHA256SUMS
 
       - name: Описание релиза
         run: |
@@ -128,6 +156,8 @@ jobs:
             echo
             echo "Узнать архитектуру: \`uname -m\` (\`x86_64\` или \`aarch64\`). Среду GNOME Flatpak скачает сам из Flathub."
             echo "Проверка файлов: \`sha256sum -c SHA256SUMS --ignore-missing\`."
+            echo
+            echo "Файлы \`appseal-${version}-<архитектура>.tar.gz\` — установленное дерево (\`bin/\`, \`share/\`) для сторонних репозиториев, например FlatPark. Для обычной установки нужен пакет .flatpak."
             if [ -s changes.md ]; then
               echo
               echo "## Что нового"
