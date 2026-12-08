@@ -22,7 +22,6 @@
     </p>
   </description>
   <content_rating type="oars-1.1"/>
-  <!-- Адаптивность: окно работает от 360 px, поэтому магазины приложений могут показывать его на телефонах -->
   <requires>
     <display_length compare="ge">360</display_length>
   </requires>
@@ -36,7 +35,16 @@
   <developer id="io.github.tamikhui">
     <name translate="no">TamikHui</name>
   </developer>
-  <!-- TODO перед публикацией на Flathub: добавьте <screenshots> со ссылками на изображения в репозитории -->
+  <screenshots>
+    <screenshot type="default">
+      <image type="source">https://raw.githubusercontent.com/TamikHui/Appseal/main/screen2.png</image>
+      <caption>Per-application file system permissions</caption>
+    </screenshot>
+    <screenshot>
+      <image type="source">https://raw.githubusercontent.com/TamikHui/Appseal/main/screen3.png</image>
+      <caption>Shared settings that apply to all AppImages</caption>
+    </screenshot>
+  </screenshots>
   <releases>
     <release version="1.0.1" date="2026-12-06"/>
     <release version="1.0.0" date="2026-12-02">
