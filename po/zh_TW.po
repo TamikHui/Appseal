@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: appseal 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 03:42+0000\n"
+"POT-Creation-Date: 2026-12-08 04:20+0000\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: Appseal contributors\n"
 "Language-Team: Chinese (Traditional)\n"
@@ -61,7 +61,16 @@ msgstr ""
 "Appseal 會讓啟動指令碼與選單項目隨時保持最新。把 AppImage 移到其他資料夾後，"
 "它的設定依然保留。"
 
-#: data/io.github.tamikhui.Appseal.metainfo.xml.in:34
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:41
+msgid "Per-application file system permissions"
+msgstr "每個應用程式的檔案系統權限"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:45
+msgid "Shared settings that apply to all AppImages"
+msgstr "適用於所有 AppImage 的共用設定"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:52
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:57
 msgid "Initial release."
 msgstr "首個版本。"
 
@@ -304,7 +313,9 @@ msgstr "檔案管理員：在資料夾中顯示"
 msgid ""
 "The “Show in folder” button: the app can ask the system file manager to "
 "highlight a file. It cannot read or open files this way"
-msgstr "「在資料夾中顯示」按鈕：應用程式可以請系統檔案管理員醒目標示某個檔案，但無法藉此讀取或開啟檔案"
+msgstr ""
+"「在資料夾中顯示」按鈕：應用程式可以請系統檔案管理員醒目標示某個檔案，但無法"
+"藉此讀取或開啟檔案"
 
 #: src/window.py:80
 msgid "System call filter"
@@ -378,27 +389,27 @@ msgstr "D-Bus 匯流排已關閉；入口會逐個介面經過過濾器放行"
 msgid "Features"
 msgstr "功能"
 
-#: src/window.py:135
+#: src/window.py:144
 msgid "Refresh list"
 msgstr "重新整理清單"
 
-#: src/window.py:139
+#: src/window.py:148
 msgid "Search"
 msgstr "搜尋"
 
-#: src/window.py:151
+#: src/window.py:163
 msgid "Permissions"
 msgstr "權限"
 
-#: src/window.py:154
+#: src/window.py:166
 msgid "Reset settings"
 msgstr "重設設定"
 
-#: src/window.py:161
+#: src/window.py:173
 msgid "Choose an AppImage"
 msgstr "選擇 AppImage"
 
-#: src/window.py:162
+#: src/window.py:174
 msgid ""
 "Choose an app on the left, or “All AppImages” for shared settings. Changes "
 "are saved immediately."
@@ -406,63 +417,63 @@ msgstr ""
 "在左側選擇一個應用程式，或選擇「所有 AppImage」以使用共用設定。變更會立即儲"
 "存。"
 
-#: src/window.py:177
+#: src/window.py:193
 msgid "Application"
 msgstr "應用程式"
 
-#: src/window.py:178
+#: src/window.py:194
 msgid "File"
 msgstr "檔案"
 
-#: src/window.py:179
+#: src/window.py:195
 msgid "Sandbox in the applications menu"
 msgstr "應用程式選單中的沙箱"
 
-#: src/window.py:181
+#: src/window.py:197
 msgid "Run now"
 msgstr "立即執行"
 
-#: src/window.py:181
+#: src/window.py:197
 msgid "With the current settings; output is written to the log"
 msgstr "使用目前的設定；輸出會寫入日誌"
 
-#: src/window.py:183
+#: src/window.py:199
 msgid "Run"
 msgstr "執行"
 
-#: src/window.py:186
+#: src/window.py:202
 msgid "Launch log"
 msgstr "啟動日誌"
 
-#: src/window.py:187
+#: src/window.py:203
 msgid "Open"
 msgstr "開啟"
 
-#: src/window.py:190
+#: src/window.py:206
 msgid "Application data"
 msgstr "應用程式資料"
 
-#: src/window.py:191
+#: src/window.py:207
 msgid "Private home folder, used when access to yours is off"
 msgstr "私有家目錄，在對您家目錄的存取關閉時使用"
 
-#: src/window.py:192
+#: src/window.py:208
 msgid "Delete…"
 msgstr "刪除…"
 
-#: src/window.py:201
+#: src/window.py:217
 msgid "Shared settings"
 msgstr "共用設定"
 
-#: src/window.py:202
+#: src/window.py:218
 msgid "Apply to all AppImages; an app’s own settings override them."
 msgstr "適用於所有 AppImage；應用程式自己的設定會覆寫它們。"
 
-#: src/window.py:204
+#: src/window.py:220
 msgid "Protect all AppImages automatically"
 msgstr "自動保護所有 AppImage"
 
-#: src/window.py:205
+#: src/window.py:221
 msgid ""
 "Every AppImage found gets a sandboxed menu entry, and the regular entries of "
 "the same app (AppImageLauncher, Gear Lever, etc.) are hidden. Can also be "
@@ -471,11 +482,11 @@ msgstr ""
 "每個找到的 AppImage 都會取得一個具沙箱的選單項目，同一應用程式的一般選單項目"
 "（AppImageLauncher、Gear Lever 等）會被隱藏。也可以只為某個應用程式關閉。"
 
-#: src/window.py:211
+#: src/window.py:227
 msgid "Open AppImages with Appseal"
 msgstr "使用 Appseal 開啟 AppImage"
 
-#: src/window.py:212
+#: src/window.py:228
 msgid ""
 "Double-clicking in the file manager will run the file in the sandbox. File "
 "managers that execute the file directly bypass this."
@@ -483,165 +494,165 @@ msgstr ""
 "在檔案管理員中按兩下會在沙箱中執行該檔案。直接執行檔案的檔案管理員會繞過此設"
 "定。"
 
-#: src/window.py:214 src/window.py:506
+#: src/window.py:230 src/window.py:526
 msgid "Make default"
 msgstr "設為預設"
 
-#: src/window.py:220
+#: src/window.py:236
 msgid "Language"
 msgstr "語言"
 
-#: src/window.py:220
+#: src/window.py:236
 msgid "Takes effect after Appseal is restarted"
 msgstr "重新啟動 Appseal 後生效"
 
-#: src/window.py:221
+#: src/window.py:237
 msgid "System default"
 msgstr "跟隨系統"
 
-#: src/window.py:238
+#: src/window.py:254
 msgid "Restore the inherited value"
 msgstr "還原繼承的值"
 
-#: src/window.py:249
+#: src/window.py:265
 msgid "Session D-Bus: talk to…"
 msgstr "工作階段 D-Bus：允許通訊的對象…"
 
-#: src/window.py:249
+#: src/window.py:265
 msgid "Names of services the app is allowed to access."
 msgstr "允許應用程式存取的服務名稱。"
 
-#: src/window.py:252
+#: src/window.py:268
 msgid "Session D-Bus: own names"
 msgstr "工作階段 D-Bus：自有名稱"
 
-#: src/window.py:252
+#: src/window.py:268
 msgid "For example, org.mpris.MediaPlayer2.* to control a media player."
 msgstr "例如，用 org.mpris.MediaPlayer2.* 來控制媒體播放器。"
 
-#: src/window.py:256
+#: src/window.py:272
 msgid "System D-Bus: talk to…"
 msgstr "系統 D-Bus：允許通訊的對象…"
 
-#: src/window.py:256
+#: src/window.py:272
 msgid "The system bus is closed by default."
 msgstr "系統匯流排預設為關閉。"
 
-#: src/window.py:301 src/window.py:462
+#: src/window.py:317 src/window.py:482
 msgid "All AppImages"
 msgstr "所有 AppImage"
 
-#: src/window.py:301
+#: src/window.py:317
 msgid "Default shared settings"
 msgstr "預設共用設定"
 
-#: src/window.py:306
+#: src/window.py:322
 msgid "Applications"
 msgstr "應用程式"
 
-#: src/window.py:312
+#: src/window.py:328
 msgid "No AppImages found"
 msgstr "找不到 AppImage"
 
-#: src/window.py:312
+#: src/window.py:328
 msgid "Put files in ~/AppImages"
 msgstr "請把檔案放進 ~/AppImages"
 
-#: src/window.py:338
+#: src/window.py:357
 #, python-brace-format
 msgid ""
 "Protected automatically: {protected}; regular menu entries hidden: {hidden}"
 msgstr "已自動保護：{protected}；已隱藏的一般選單項目：{hidden}"
 
-#: src/window.py:341
+#: src/window.py:360
 #, python-brace-format
 msgid "Protected automatically: {protected}"
 msgstr "已自動保護：{protected}"
 
-#: src/window.py:343
+#: src/window.py:362
 #, python-brace-format
 msgid "Regular menu entries hidden: {hidden}"
 msgstr "已隱藏的一般選單項目：{hidden}"
 
-#: src/window.py:360
+#: src/window.py:379
 msgid ""
 "Auto-protection is off: new AppImages will not appear in the menu on their "
 "own"
 msgstr "自動保護已關閉：新的 AppImage 不會自動出現在選單中"
 
-#: src/window.py:369
+#: src/window.py:388
 msgid "Restart Appseal to change the language"
 msgstr "請重新啟動 Appseal 以變更語言"
 
-#: src/window.py:381
+#: src/window.py:401
 msgid "Runs in the sandbox from the menu"
 msgstr "從選單中在沙箱內執行"
 
-#: src/window.py:387
+#: src/window.py:407
 #, python-brace-format
 msgid "(copy: {path})"
 msgstr "（副本：{path}）"
 
-#: src/window.py:488
+#: src/window.py:508
 #, python-brace-format
 msgid "(+ {count} more)"
 msgstr "（另有 {count} 個）"
 
-#: src/window.py:497
+#: src/window.py:517
 msgid "Checking…"
 msgstr "正在檢查…"
 
-#: src/window.py:506
+#: src/window.py:526
 msgid "Already the default"
 msgstr "已是預設"
 
-#: src/window.py:525
+#: src/window.py:545
 #, python-brace-format
 msgid "Installed: {path}"
 msgstr "已安裝：{path}"
 
-#: src/window.py:526
+#: src/window.py:546
 msgid ""
 "Turned off by you: no menu entry is created, and none will be created "
 "automatically"
 msgstr "已被您關閉：不會建立選單項目，也不會自動建立"
 
-#: src/window.py:598
+#: src/window.py:618
 #, python-brace-format
 msgid "Could not save: {error}"
 msgstr "無法儲存：{error}"
 
-#: src/window.py:611
+#: src/window.py:631
 #, python-brace-format
 msgid "{name}: exited with code {code}"
 msgstr "{name}：已結束，代碼 {code}"
 
-#: src/window.py:613
+#: src/window.py:633
 msgid "Open log"
 msgstr "開啟日誌"
 
-#: src/window.py:624
+#: src/window.py:644
 msgid "No log yet: the app has not been launched from here"
 msgstr "還沒有日誌：應用程式尚未從這裡啟動過"
 
-#: src/window.py:632
+#: src/window.py:652
 msgid "Appears after launching with the “Run” button"
 msgstr "使用「執行」按鈕啟動後會出現"
 
-#: src/window.py:637
+#: src/window.py:657
 msgid "No saved data"
 msgstr "沒有已儲存的資料"
 
-#: src/window.py:638
+#: src/window.py:658
 #, python-brace-format
 msgid "Using {size} in {path}"
 msgstr "在 {path} 中佔用 {size}"
 
-#: src/window.py:646
+#: src/window.py:666
 msgid "Delete application data?"
 msgstr "刪除應用程式資料？"
 
-#: src/window.py:647
+#: src/window.py:667
 msgid ""
 "The settings and files the app saved in the sandbox’s private home folder "
 "will be deleted. Your own files are not affected. This cannot be undone."
@@ -649,80 +660,80 @@ msgstr ""
 "應用程式儲存在沙箱私有家目錄中的設定與檔案將被刪除。您自己的檔案不受影響。此"
 "操作無法復原。"
 
-#: src/window.py:649 src/window.py:758
+#: src/window.py:669 src/window.py:778
 msgid "Cancel"
 msgstr "取消"
 
-#: src/window.py:650
+#: src/window.py:670
 msgid "Delete"
 msgstr "刪除"
 
-#: src/window.py:659
+#: src/window.py:679
 msgid "Application data deleted"
 msgstr "應用程式資料已刪除"
 
-#: src/window.py:661
+#: src/window.py:681
 #, python-brace-format
 msgid "Could not delete: {error}"
 msgstr "無法刪除：{error}"
 
-#: src/window.py:682 src/window.py:705
+#: src/window.py:702 src/window.py:725
 msgid "No permission to execute, and it could not be set"
 msgstr "沒有執行權限，且無法設定"
 
-#: src/window.py:690
+#: src/window.py:710
 #, python-brace-format
 msgid "Menu entry created: {name}"
 msgstr "已建立選單項目：{name}"
 
-#: src/window.py:694
+#: src/window.py:714
 msgid "Sandbox turned off: the app runs as usual again"
 msgstr "沙箱已關閉：應用程式將恢復正常執行"
 
-#: src/window.py:697
+#: src/window.py:717
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "錯誤：{error}"
 
-#: src/window.py:713
+#: src/window.py:733
 #, python-brace-format
 msgid "Could not launch: {error}"
 msgstr "無法啟動：{error}"
 
-#: src/window.py:715
+#: src/window.py:735
 msgid "Launched in the sandbox"
 msgstr "已在沙箱中啟動"
 
-#: src/window.py:732
+#: src/window.py:752
 msgid "Appseal is now the handler for AppImage files"
 msgstr "Appseal 現在是 AppImage 檔案的處理程式"
 
-#: src/window.py:732
+#: src/window.py:752
 msgid "Could not set the handler"
 msgstr "無法設定處理程式"
 
-#: src/window.py:737
+#: src/window.py:757
 msgid "Choose a folder"
 msgstr "選擇資料夾"
 
-#: src/window.py:754
+#: src/window.py:774
 msgid "Reset settings?"
 msgstr "重設設定？"
 
-#: src/window.py:755
+#: src/window.py:775
 msgid "Shared settings will return to their defaults."
 msgstr "共用設定將恢復為預設值。"
 
-#: src/window.py:756
+#: src/window.py:776
 msgid ""
 "This app’s settings will return to the shared values. The menu entry and app "
 "data will remain."
 msgstr "此應用程式的設定將恢復為共用值。選單項目與應用程式資料會保留。"
 
-#: src/window.py:759
+#: src/window.py:779
 msgid "Reset"
 msgstr "重設"
 
-#: src/window.py:771
+#: src/window.py:791
 msgid "Settings reset"
 msgstr "設定已重設"

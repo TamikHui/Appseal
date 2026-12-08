@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: appseal 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 03:42+0000\n"
+"POT-Creation-Date: 2026-12-08 04:20+0000\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: Appseal contributors\n"
 "Language-Team: German\n"
@@ -64,7 +64,16 @@ msgstr ""
 "Startskript und einen Menüeintrag aktuell. Wird ein AppImage in einen "
 "anderen Ordner verschoben, bleiben seine Einstellungen erhalten."
 
-#: data/io.github.tamikhui.Appseal.metainfo.xml.in:34
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:41
+msgid "Per-application file system permissions"
+msgstr "Dateisystem-Berechtigungen pro Anwendung"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:45
+msgid "Shared settings that apply to all AppImages"
+msgstr "Gemeinsame Einstellungen für alle AppImages"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:52
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:57
 msgid "Initial release."
 msgstr "Erstveröffentlichung."
 
@@ -311,7 +320,10 @@ msgstr "Dateimanager: im Ordner anzeigen"
 msgid ""
 "The “Show in folder” button: the app can ask the system file manager to "
 "highlight a file. It cannot read or open files this way"
-msgstr "Die Schaltfläche „Im Ordner anzeigen“: Die App kann den System-Dateimanager bitten, eine Datei hervorzuheben. Dateien lesen oder öffnen kann sie auf diesem Weg nicht"
+msgstr ""
+"Die Schaltfläche „Im Ordner anzeigen“: Die App kann den System-Dateimanager "
+"bitten, eine Datei hervorzuheben. Dateien lesen oder öffnen kann sie auf "
+"diesem Weg nicht"
 
 #: src/window.py:80
 msgid "System call filter"
@@ -388,27 +400,27 @@ msgstr ""
 msgid "Features"
 msgstr "Funktionen"
 
-#: src/window.py:135
+#: src/window.py:144
 msgid "Refresh list"
 msgstr "Liste aktualisieren"
 
-#: src/window.py:139
+#: src/window.py:148
 msgid "Search"
 msgstr "Suchen"
 
-#: src/window.py:151
+#: src/window.py:163
 msgid "Permissions"
 msgstr "Berechtigungen"
 
-#: src/window.py:154
+#: src/window.py:166
 msgid "Reset settings"
 msgstr "Einstellungen zurücksetzen"
 
-#: src/window.py:161
+#: src/window.py:173
 msgid "Choose an AppImage"
 msgstr "AppImage auswählen"
 
-#: src/window.py:162
+#: src/window.py:174
 msgid ""
 "Choose an app on the left, or “All AppImages” for shared settings. Changes "
 "are saved immediately."
@@ -416,66 +428,66 @@ msgstr ""
 "Wählen Sie links eine App oder „Alle AppImages“ für die gemeinsamen "
 "Einstellungen. Änderungen werden sofort gespeichert."
 
-#: src/window.py:177
+#: src/window.py:193
 msgid "Application"
 msgstr "Anwendung"
 
-#: src/window.py:178
+#: src/window.py:194
 msgid "File"
 msgstr "Datei"
 
-#: src/window.py:179
+#: src/window.py:195
 msgid "Sandbox in the applications menu"
 msgstr "Sandbox im Anwendungsmenü"
 
-#: src/window.py:181
+#: src/window.py:197
 msgid "Run now"
 msgstr "Jetzt starten"
 
-#: src/window.py:181
+#: src/window.py:197
 msgid "With the current settings; output is written to the log"
 msgstr ""
 "Mit den aktuellen Einstellungen; die Ausgabe wird ins Protokoll geschrieben"
 
-#: src/window.py:183
+#: src/window.py:199
 msgid "Run"
 msgstr "Starten"
 
-#: src/window.py:186
+#: src/window.py:202
 msgid "Launch log"
 msgstr "Startprotokoll"
 
-#: src/window.py:187
+#: src/window.py:203
 msgid "Open"
 msgstr "Öffnen"
 
-#: src/window.py:190
+#: src/window.py:206
 msgid "Application data"
 msgstr "Anwendungsdaten"
 
-#: src/window.py:191
+#: src/window.py:207
 msgid "Private home folder, used when access to yours is off"
 msgstr ""
 "Privater persönlicher Ordner, wenn der Zugriff auf Ihren ausgeschaltet ist"
 
-#: src/window.py:192
+#: src/window.py:208
 msgid "Delete…"
 msgstr "Löschen…"
 
-#: src/window.py:201
+#: src/window.py:217
 msgid "Shared settings"
 msgstr "Gemeinsame Einstellungen"
 
-#: src/window.py:202
+#: src/window.py:218
 msgid "Apply to all AppImages; an app’s own settings override them."
 msgstr ""
 "Gelten für alle AppImages; die Einstellungen einer App überschreiben sie."
 
-#: src/window.py:204
+#: src/window.py:220
 msgid "Protect all AppImages automatically"
 msgstr "Alle AppImages automatisch schützen"
 
-#: src/window.py:205
+#: src/window.py:221
 msgid ""
 "Every AppImage found gets a sandboxed menu entry, and the regular entries of "
 "the same app (AppImageLauncher, Gear Lever, etc.) are hidden. Can also be "
@@ -485,11 +497,11 @@ msgstr ""
 "normalen Einträge derselben App (AppImageLauncher, Gear Lever usw.) werden "
 "ausgeblendet. Lässt sich auch für einzelne Apps ausschalten."
 
-#: src/window.py:211
+#: src/window.py:227
 msgid "Open AppImages with Appseal"
 msgstr "AppImages mit Appseal öffnen"
 
-#: src/window.py:212
+#: src/window.py:228
 msgid ""
 "Double-clicking in the file manager will run the file in the sandbox. File "
 "managers that execute the file directly bypass this."
@@ -497,72 +509,72 @@ msgstr ""
 "Ein Doppelklick im Dateimanager startet die Datei in der Sandbox. "
 "Dateimanager, die die Datei direkt ausführen, umgehen das."
 
-#: src/window.py:214 src/window.py:506
+#: src/window.py:230 src/window.py:526
 msgid "Make default"
 msgstr "Als Standard festlegen"
 
-#: src/window.py:220
+#: src/window.py:236
 msgid "Language"
 msgstr "Sprache"
 
-#: src/window.py:220
+#: src/window.py:236
 msgid "Takes effect after Appseal is restarted"
 msgstr "Wird nach einem Neustart von Appseal wirksam"
 
-#: src/window.py:221
+#: src/window.py:237
 msgid "System default"
 msgstr "Systemstandard"
 
-#: src/window.py:238
+#: src/window.py:254
 msgid "Restore the inherited value"
 msgstr "Geerbten Wert wiederherstellen"
 
-#: src/window.py:249
+#: src/window.py:265
 msgid "Session D-Bus: talk to…"
 msgstr "Sitzungs-D-Bus: sprechen mit…"
 
-#: src/window.py:249
+#: src/window.py:265
 msgid "Names of services the app is allowed to access."
 msgstr "Namen von Diensten, auf die die App zugreifen darf."
 
-#: src/window.py:252
+#: src/window.py:268
 msgid "Session D-Bus: own names"
 msgstr "Sitzungs-D-Bus: Namen besitzen"
 
-#: src/window.py:252
+#: src/window.py:268
 msgid "For example, org.mpris.MediaPlayer2.* to control a media player."
 msgstr ""
 "Zum Beispiel org.mpris.MediaPlayer2.* zur Steuerung eines Mediaplayers."
 
-#: src/window.py:256
+#: src/window.py:272
 msgid "System D-Bus: talk to…"
 msgstr "System-D-Bus: sprechen mit…"
 
-#: src/window.py:256
+#: src/window.py:272
 msgid "The system bus is closed by default."
 msgstr "Der Systembus ist standardmäßig gesperrt."
 
-#: src/window.py:301 src/window.py:462
+#: src/window.py:317 src/window.py:482
 msgid "All AppImages"
 msgstr "Alle AppImages"
 
-#: src/window.py:301
+#: src/window.py:317
 msgid "Default shared settings"
 msgstr "Gemeinsame Standardeinstellungen"
 
-#: src/window.py:306
+#: src/window.py:322
 msgid "Applications"
 msgstr "Anwendungen"
 
-#: src/window.py:312
+#: src/window.py:328
 msgid "No AppImages found"
 msgstr "Keine AppImages gefunden"
 
-#: src/window.py:312
+#: src/window.py:328
 msgid "Put files in ~/AppImages"
 msgstr "Legen Sie Dateien in ~/AppImages ab"
 
-#: src/window.py:338
+#: src/window.py:357
 #, python-brace-format
 msgid ""
 "Protected automatically: {protected}; regular menu entries hidden: {hidden}"
@@ -570,17 +582,17 @@ msgstr ""
 "Automatisch geschützt: {protected}; normale Menüeinträge ausgeblendet: "
 "{hidden}"
 
-#: src/window.py:341
+#: src/window.py:360
 #, python-brace-format
 msgid "Protected automatically: {protected}"
 msgstr "Automatisch geschützt: {protected}"
 
-#: src/window.py:343
+#: src/window.py:362
 #, python-brace-format
 msgid "Regular menu entries hidden: {hidden}"
 msgstr "Normale Menüeinträge ausgeblendet: {hidden}"
 
-#: src/window.py:360
+#: src/window.py:379
 msgid ""
 "Auto-protection is off: new AppImages will not appear in the menu on their "
 "own"
@@ -588,38 +600,38 @@ msgstr ""
 "Automatischer Schutz ist aus: Neue AppImages erscheinen nicht von selbst im "
 "Menü"
 
-#: src/window.py:369
+#: src/window.py:388
 msgid "Restart Appseal to change the language"
 msgstr "Starten Sie Appseal neu, um die Sprache zu ändern"
 
-#: src/window.py:381
+#: src/window.py:401
 msgid "Runs in the sandbox from the menu"
 msgstr "Wird aus dem Menü in der Sandbox gestartet"
 
-#: src/window.py:387
+#: src/window.py:407
 #, python-brace-format
 msgid "(copy: {path})"
 msgstr "(Kopie: {path})"
 
-#: src/window.py:488
+#: src/window.py:508
 #, python-brace-format
 msgid "(+ {count} more)"
 msgstr "(+ {count} weitere)"
 
-#: src/window.py:497
+#: src/window.py:517
 msgid "Checking…"
 msgstr "Wird geprüft…"
 
-#: src/window.py:506
+#: src/window.py:526
 msgid "Already the default"
 msgstr "Bereits Standard"
 
-#: src/window.py:525
+#: src/window.py:545
 #, python-brace-format
 msgid "Installed: {path}"
 msgstr "Installiert: {path}"
 
-#: src/window.py:526
+#: src/window.py:546
 msgid ""
 "Turned off by you: no menu entry is created, and none will be created "
 "automatically"
@@ -627,42 +639,42 @@ msgstr ""
 "Von Ihnen ausgeschaltet: Es wird kein Menüeintrag angelegt, und es wird auch "
 "nicht automatisch einer angelegt"
 
-#: src/window.py:598
+#: src/window.py:618
 #, python-brace-format
 msgid "Could not save: {error}"
 msgstr "Speichern fehlgeschlagen: {error}"
 
-#: src/window.py:611
+#: src/window.py:631
 #, python-brace-format
 msgid "{name}: exited with code {code}"
 msgstr "{name}: beendet mit Code {code}"
 
-#: src/window.py:613
+#: src/window.py:633
 msgid "Open log"
 msgstr "Protokoll öffnen"
 
-#: src/window.py:624
+#: src/window.py:644
 msgid "No log yet: the app has not been launched from here"
 msgstr "Noch kein Protokoll: Die App wurde von hier aus noch nicht gestartet"
 
-#: src/window.py:632
+#: src/window.py:652
 msgid "Appears after launching with the “Run” button"
 msgstr "Erscheint nach dem Start über die Schaltfläche „Starten“"
 
-#: src/window.py:637
+#: src/window.py:657
 msgid "No saved data"
 msgstr "Keine gespeicherten Daten"
 
-#: src/window.py:638
+#: src/window.py:658
 #, python-brace-format
 msgid "Using {size} in {path}"
 msgstr "Belegt {size} in {path}"
 
-#: src/window.py:646
+#: src/window.py:666
 msgid "Delete application data?"
 msgstr "Anwendungsdaten löschen?"
 
-#: src/window.py:647
+#: src/window.py:667
 msgid ""
 "The settings and files the app saved in the sandbox’s private home folder "
 "will be deleted. Your own files are not affected. This cannot be undone."
@@ -671,72 +683,72 @@ msgstr ""
 "der Sandbox gespeichert hat, werden gelöscht. Ihre eigenen Dateien sind "
 "nicht betroffen. Das lässt sich nicht rückgängig machen."
 
-#: src/window.py:649 src/window.py:758
+#: src/window.py:669 src/window.py:778
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: src/window.py:650
+#: src/window.py:670
 msgid "Delete"
 msgstr "Löschen"
 
-#: src/window.py:659
+#: src/window.py:679
 msgid "Application data deleted"
 msgstr "Anwendungsdaten gelöscht"
 
-#: src/window.py:661
+#: src/window.py:681
 #, python-brace-format
 msgid "Could not delete: {error}"
 msgstr "Löschen fehlgeschlagen: {error}"
 
-#: src/window.py:682 src/window.py:705
+#: src/window.py:702 src/window.py:725
 msgid "No permission to execute, and it could not be set"
 msgstr "Keine Ausführungsberechtigung, und sie ließ sich nicht setzen"
 
-#: src/window.py:690
+#: src/window.py:710
 #, python-brace-format
 msgid "Menu entry created: {name}"
 msgstr "Menüeintrag erstellt: {name}"
 
-#: src/window.py:694
+#: src/window.py:714
 msgid "Sandbox turned off: the app runs as usual again"
 msgstr "Sandbox ausgeschaltet: Die App wird wieder normal gestartet"
 
-#: src/window.py:697
+#: src/window.py:717
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Fehler: {error}"
 
-#: src/window.py:713
+#: src/window.py:733
 #, python-brace-format
 msgid "Could not launch: {error}"
 msgstr "Start fehlgeschlagen: {error}"
 
-#: src/window.py:715
+#: src/window.py:735
 msgid "Launched in the sandbox"
 msgstr "In der Sandbox gestartet"
 
-#: src/window.py:732
+#: src/window.py:752
 msgid "Appseal is now the handler for AppImage files"
 msgstr "Appseal ist jetzt der Standardhandler für AppImage-Dateien"
 
-#: src/window.py:732
+#: src/window.py:752
 msgid "Could not set the handler"
 msgstr "Handler konnte nicht festgelegt werden"
 
-#: src/window.py:737
+#: src/window.py:757
 msgid "Choose a folder"
 msgstr "Ordner auswählen"
 
-#: src/window.py:754
+#: src/window.py:774
 msgid "Reset settings?"
 msgstr "Einstellungen zurücksetzen?"
 
-#: src/window.py:755
+#: src/window.py:775
 msgid "Shared settings will return to their defaults."
 msgstr ""
 "Die gemeinsamen Einstellungen werden auf die Standardwerte zurückgesetzt."
 
-#: src/window.py:756
+#: src/window.py:776
 msgid ""
 "This app’s settings will return to the shared values. The menu entry and app "
 "data will remain."
@@ -744,10 +756,10 @@ msgstr ""
 "Die Einstellungen dieser App werden auf die gemeinsamen Werte zurückgesetzt. "
 "Menüeintrag und Anwendungsdaten bleiben erhalten."
 
-#: src/window.py:759
+#: src/window.py:779
 msgid "Reset"
 msgstr "Zurücksetzen"
 
-#: src/window.py:771
+#: src/window.py:791
 msgid "Settings reset"
 msgstr "Einstellungen zurückgesetzt"

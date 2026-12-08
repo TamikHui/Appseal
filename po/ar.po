@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: appseal 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 03:42+0000\n"
+"POT-Creation-Date: 2026-12-08 04:20+0000\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: Appseal contributors\n"
 "Language-Team: Arabic\n"
@@ -62,7 +62,16 @@ msgstr ""
 "وتُطبَّق التغييرات فورًا: يُبقي Appseal سكربت التشغيل وعنصر القائمة محدّثين. نقل "
 "AppImage إلى مجلد آخر يُبقي إعداداته."
 
-#: data/io.github.tamikhui.Appseal.metainfo.xml.in:34
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:41
+msgid "Per-application file system permissions"
+msgstr "أذونات نظام الملفات لكل تطبيق على حدة"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:45
+msgid "Shared settings that apply to all AppImages"
+msgstr "الإعدادات المشتركة التي تُطبَّق على جميع تطبيقات AppImage"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:52
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:57
 msgid "Initial release."
 msgstr "الإصدار الأول."
 
@@ -306,7 +315,9 @@ msgstr "مدير الملفات: إظهار في المجلد"
 msgid ""
 "The “Show in folder” button: the app can ask the system file manager to "
 "highlight a file. It cannot read or open files this way"
-msgstr "زر «إظهار في المجلد»: يمكن للتطبيق أن يطلب من مدير ملفات النظام تمييز ملف ما. ولا يستطيع بهذه الطريقة قراءة الملفات أو فتحها"
+msgstr ""
+"زر «إظهار في المجلد»: يمكن للتطبيق أن يطلب من مدير ملفات النظام تمييز ملف "
+"ما. ولا يستطيع بهذه الطريقة قراءة الملفات أو فتحها"
 
 #: src/window.py:80
 msgid "System call filter"
@@ -378,27 +389,27 @@ msgstr "ناقلات D-Bus مغلقة؛ وتُمرَّر البوابات عبر
 msgid "Features"
 msgstr "الميزات"
 
-#: src/window.py:135
+#: src/window.py:144
 msgid "Refresh list"
 msgstr "تحديث القائمة"
 
-#: src/window.py:139
+#: src/window.py:148
 msgid "Search"
 msgstr "بحث"
 
-#: src/window.py:151
+#: src/window.py:163
 msgid "Permissions"
 msgstr "الأذونات"
 
-#: src/window.py:154
+#: src/window.py:166
 msgid "Reset settings"
 msgstr "إعادة ضبط الإعدادات"
 
-#: src/window.py:161
+#: src/window.py:173
 msgid "Choose an AppImage"
 msgstr "اختر AppImage"
 
-#: src/window.py:162
+#: src/window.py:174
 msgid ""
 "Choose an app on the left, or “All AppImages” for shared settings. Changes "
 "are saved immediately."
@@ -406,63 +417,63 @@ msgstr ""
 "اختر تطبيقًا من الشريط الجانبي، أو «كل AppImage» للإعدادات المشتركة. تُحفظ "
 "التغييرات فورًا."
 
-#: src/window.py:177
+#: src/window.py:193
 msgid "Application"
 msgstr "التطبيق"
 
-#: src/window.py:178
+#: src/window.py:194
 msgid "File"
 msgstr "الملف"
 
-#: src/window.py:179
+#: src/window.py:195
 msgid "Sandbox in the applications menu"
 msgstr "صندوق الرمل في قائمة التطبيقات"
 
-#: src/window.py:181
+#: src/window.py:197
 msgid "Run now"
 msgstr "تشغيل الآن"
 
-#: src/window.py:181
+#: src/window.py:197
 msgid "With the current settings; output is written to the log"
 msgstr "بالإعدادات الحالية؛ يُكتب الإخراج في السجل"
 
-#: src/window.py:183
+#: src/window.py:199
 msgid "Run"
 msgstr "تشغيل"
 
-#: src/window.py:186
+#: src/window.py:202
 msgid "Launch log"
 msgstr "سجل التشغيل"
 
-#: src/window.py:187
+#: src/window.py:203
 msgid "Open"
 msgstr "فتح"
 
-#: src/window.py:190
+#: src/window.py:206
 msgid "Application data"
 msgstr "بيانات التطبيق"
 
-#: src/window.py:191
+#: src/window.py:207
 msgid "Private home folder, used when access to yours is off"
 msgstr "مجلد شخصي خاص، يُستخدم عند تعطيل الوصول إلى مجلدك"
 
-#: src/window.py:192
+#: src/window.py:208
 msgid "Delete…"
 msgstr "حذف…"
 
-#: src/window.py:201
+#: src/window.py:217
 msgid "Shared settings"
 msgstr "الإعدادات المشتركة"
 
-#: src/window.py:202
+#: src/window.py:218
 msgid "Apply to all AppImages; an app’s own settings override them."
 msgstr "تنطبق على كل AppImage؛ وتتجاوزها إعدادات التطبيق نفسه."
 
-#: src/window.py:204
+#: src/window.py:220
 msgid "Protect all AppImages automatically"
 msgstr "حماية كل AppImage تلقائيًا"
 
-#: src/window.py:205
+#: src/window.py:221
 msgid ""
 "Every AppImage found gets a sandboxed menu entry, and the regular entries of "
 "the same app (AppImageLauncher, Gear Lever, etc.) are hidden. Can also be "
@@ -472,11 +483,11 @@ msgstr ""
 "لنفس التطبيق (AppImageLauncher وGear Lever وغيرهما). ويمكن تعطيل ذلك لتطبيق "
 "واحد أيضًا."
 
-#: src/window.py:211
+#: src/window.py:227
 msgid "Open AppImages with Appseal"
 msgstr "فتح AppImage باستخدام Appseal"
 
-#: src/window.py:212
+#: src/window.py:228
 msgid ""
 "Double-clicking in the file manager will run the file in the sandbox. File "
 "managers that execute the file directly bypass this."
@@ -484,87 +495,87 @@ msgstr ""
 "النقر المزدوج في مدير الملفات سيشغّل الملف داخل صندوق الرمل. أما مديرو "
 "الملفات التي تنفّذ الملف مباشرة فتتجاوز ذلك."
 
-#: src/window.py:214 src/window.py:506
+#: src/window.py:230 src/window.py:526
 msgid "Make default"
 msgstr "تعيين كافتراضي"
 
-#: src/window.py:220
+#: src/window.py:236
 msgid "Language"
 msgstr "اللغة"
 
-#: src/window.py:220
+#: src/window.py:236
 msgid "Takes effect after Appseal is restarted"
 msgstr "يسري بعد إعادة تشغيل Appseal"
 
-#: src/window.py:221
+#: src/window.py:237
 msgid "System default"
 msgstr "افتراضي النظام"
 
-#: src/window.py:238
+#: src/window.py:254
 msgid "Restore the inherited value"
 msgstr "استعادة القيمة الموروثة"
 
-#: src/window.py:249
+#: src/window.py:265
 msgid "Session D-Bus: talk to…"
 msgstr "D-Bus الجلسة: التحدث إلى…"
 
-#: src/window.py:249
+#: src/window.py:265
 msgid "Names of services the app is allowed to access."
 msgstr "أسماء الخدمات المسموح للتطبيق بالوصول إليها."
 
-#: src/window.py:252
+#: src/window.py:268
 msgid "Session D-Bus: own names"
 msgstr "D-Bus الجلسة: الأسماء الخاصة"
 
-#: src/window.py:252
+#: src/window.py:268
 msgid "For example, org.mpris.MediaPlayer2.* to control a media player."
 msgstr "مثلًا org.mpris.MediaPlayer2.* للتحكم في مشغّل وسائط."
 
-#: src/window.py:256
+#: src/window.py:272
 msgid "System D-Bus: talk to…"
 msgstr "D-Bus النظام: التحدث إلى…"
 
-#: src/window.py:256
+#: src/window.py:272
 msgid "The system bus is closed by default."
 msgstr "ناقل النظام مغلق افتراضيًا."
 
-#: src/window.py:301 src/window.py:462
+#: src/window.py:317 src/window.py:482
 msgid "All AppImages"
 msgstr "كل AppImage"
 
-#: src/window.py:301
+#: src/window.py:317
 msgid "Default shared settings"
 msgstr "الإعدادات المشتركة الافتراضية"
 
-#: src/window.py:306
+#: src/window.py:322
 msgid "Applications"
 msgstr "التطبيقات"
 
-#: src/window.py:312
+#: src/window.py:328
 msgid "No AppImages found"
 msgstr "لم يُعثر على أي AppImage"
 
-#: src/window.py:312
+#: src/window.py:328
 msgid "Put files in ~/AppImages"
 msgstr "ضع الملفات في ~/AppImages"
 
-#: src/window.py:338
+#: src/window.py:357
 #, python-brace-format
 msgid ""
 "Protected automatically: {protected}; regular menu entries hidden: {hidden}"
 msgstr "المحمي تلقائيًا: {protected}؛ عناصر القائمة العادية المخفية: {hidden}"
 
-#: src/window.py:341
+#: src/window.py:360
 #, python-brace-format
 msgid "Protected automatically: {protected}"
 msgstr "المحمي تلقائيًا: {protected}"
 
-#: src/window.py:343
+#: src/window.py:362
 #, python-brace-format
 msgid "Regular menu entries hidden: {hidden}"
 msgstr "عناصر القائمة العادية المخفية: {hidden}"
 
-#: src/window.py:360
+#: src/window.py:379
 msgid ""
 "Auto-protection is off: new AppImages will not appear in the menu on their "
 "own"
@@ -572,79 +583,79 @@ msgstr ""
 "الحماية التلقائية معطّلة: لن تظهر ملفات AppImage الجديدة في القائمة من تلقاء "
 "نفسها"
 
-#: src/window.py:369
+#: src/window.py:388
 msgid "Restart Appseal to change the language"
 msgstr "أعد تشغيل Appseal لتغيير اللغة"
 
-#: src/window.py:381
+#: src/window.py:401
 msgid "Runs in the sandbox from the menu"
 msgstr "يعمل داخل صندوق الرمل من القائمة"
 
-#: src/window.py:387
+#: src/window.py:407
 #, python-brace-format
 msgid "(copy: {path})"
 msgstr "(نسخة: {path})"
 
-#: src/window.py:488
+#: src/window.py:508
 #, python-brace-format
 msgid "(+ {count} more)"
 msgstr "(+ {count} أخرى)"
 
-#: src/window.py:497
+#: src/window.py:517
 msgid "Checking…"
 msgstr "جارٍ الفحص…"
 
-#: src/window.py:506
+#: src/window.py:526
 msgid "Already the default"
 msgstr "هو الافتراضي بالفعل"
 
-#: src/window.py:525
+#: src/window.py:545
 #, python-brace-format
 msgid "Installed: {path}"
 msgstr "المثبّت: {path}"
 
-#: src/window.py:526
+#: src/window.py:546
 msgid ""
 "Turned off by you: no menu entry is created, and none will be created "
 "automatically"
 msgstr "عطّلته أنت: لا يُنشأ عنصر قائمة، ولن يُنشأ تلقائيًا"
 
-#: src/window.py:598
+#: src/window.py:618
 #, python-brace-format
 msgid "Could not save: {error}"
 msgstr "تعذّر الحفظ: {error}"
 
-#: src/window.py:611
+#: src/window.py:631
 #, python-brace-format
 msgid "{name}: exited with code {code}"
 msgstr "{name}: انتهى بالرمز {code}"
 
-#: src/window.py:613
+#: src/window.py:633
 msgid "Open log"
 msgstr "فتح السجل"
 
-#: src/window.py:624
+#: src/window.py:644
 msgid "No log yet: the app has not been launched from here"
 msgstr "لا يوجد سجل بعد: لم يُشغَّل التطبيق من هنا"
 
-#: src/window.py:632
+#: src/window.py:652
 msgid "Appears after launching with the “Run” button"
 msgstr "يظهر بعد التشغيل بزر «تشغيل»"
 
-#: src/window.py:637
+#: src/window.py:657
 msgid "No saved data"
 msgstr "لا توجد بيانات محفوظة"
 
-#: src/window.py:638
+#: src/window.py:658
 #, python-brace-format
 msgid "Using {size} in {path}"
 msgstr "يشغل {size} في {path}"
 
-#: src/window.py:646
+#: src/window.py:666
 msgid "Delete application data?"
 msgstr "حذف بيانات التطبيق؟"
 
-#: src/window.py:647
+#: src/window.py:667
 msgid ""
 "The settings and files the app saved in the sandbox’s private home folder "
 "will be deleted. Your own files are not affected. This cannot be undone."
@@ -652,71 +663,71 @@ msgstr ""
 "ستُحذف الإعدادات والملفات التي حفظها التطبيق في المجلد الشخصي الخاص بصندوق "
 "الرمل. ملفاتك الخاصة لن تتأثر. لا يمكن التراجع عن هذا."
 
-#: src/window.py:649 src/window.py:758
+#: src/window.py:669 src/window.py:778
 msgid "Cancel"
 msgstr "إلغاء"
 
-#: src/window.py:650
+#: src/window.py:670
 msgid "Delete"
 msgstr "حذف"
 
-#: src/window.py:659
+#: src/window.py:679
 msgid "Application data deleted"
 msgstr "حُذفت بيانات التطبيق"
 
-#: src/window.py:661
+#: src/window.py:681
 #, python-brace-format
 msgid "Could not delete: {error}"
 msgstr "تعذّر الحذف: {error}"
 
-#: src/window.py:682 src/window.py:705
+#: src/window.py:702 src/window.py:725
 msgid "No permission to execute, and it could not be set"
 msgstr "لا يوجد إذن تنفيذ، وتعذّر ضبطه"
 
-#: src/window.py:690
+#: src/window.py:710
 #, python-brace-format
 msgid "Menu entry created: {name}"
 msgstr "أُنشئ عنصر القائمة: {name}"
 
-#: src/window.py:694
+#: src/window.py:714
 msgid "Sandbox turned off: the app runs as usual again"
 msgstr "عُطّل صندوق الرمل: يعمل التطبيق من جديد بشكل معتاد"
 
-#: src/window.py:697
+#: src/window.py:717
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "خطأ: {error}"
 
-#: src/window.py:713
+#: src/window.py:733
 #, python-brace-format
 msgid "Could not launch: {error}"
 msgstr "تعذّر التشغيل: {error}"
 
-#: src/window.py:715
+#: src/window.py:735
 msgid "Launched in the sandbox"
 msgstr "شُغّل داخل صندوق الرمل"
 
-#: src/window.py:732
+#: src/window.py:752
 msgid "Appseal is now the handler for AppImage files"
 msgstr "أصبح Appseal الآن المعالج لملفات AppImage"
 
-#: src/window.py:732
+#: src/window.py:752
 msgid "Could not set the handler"
 msgstr "تعذّر تعيين المعالج"
 
-#: src/window.py:737
+#: src/window.py:757
 msgid "Choose a folder"
 msgstr "اختر مجلدًا"
 
-#: src/window.py:754
+#: src/window.py:774
 msgid "Reset settings?"
 msgstr "إعادة ضبط الإعدادات؟"
 
-#: src/window.py:755
+#: src/window.py:775
 msgid "Shared settings will return to their defaults."
 msgstr "ستعود الإعدادات المشتركة إلى قيمها الافتراضية."
 
-#: src/window.py:756
+#: src/window.py:776
 msgid ""
 "This app’s settings will return to the shared values. The menu entry and app "
 "data will remain."
@@ -724,10 +735,10 @@ msgstr ""
 "ستعود إعدادات هذا التطبيق إلى القيم المشتركة. سيبقى عنصر القائمة وبيانات "
 "التطبيق."
 
-#: src/window.py:759
+#: src/window.py:779
 msgid "Reset"
 msgstr "إعادة ضبط"
 
-#: src/window.py:771
+#: src/window.py:791
 msgid "Settings reset"
 msgstr "أُعيد ضبط الإعدادات"

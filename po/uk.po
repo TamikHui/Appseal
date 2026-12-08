@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: appseal 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 03:42+0000\n"
+"POT-Creation-Date: 2026-12-08 04:20+0000\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: Appseal contributors\n"
 "Language-Team: Ukrainian\n"
@@ -64,7 +64,16 @@ msgstr ""
 "підтримує актуальними скрипт запуску й запис у меню. Якщо перемістити "
 "AppImage в іншу теку, його налаштування збережуться."
 
-#: data/io.github.tamikhui.Appseal.metainfo.xml.in:34
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:41
+msgid "Per-application file system permissions"
+msgstr "Права доступу до файлової системи для кожного застосунку"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:45
+msgid "Shared settings that apply to all AppImages"
+msgstr "Спільні налаштування для всіх AppImage"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:52
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:57
 msgid "Initial release."
 msgstr "Перший випуск."
 
@@ -308,7 +317,9 @@ msgstr "Файловий менеджер: показати в папці"
 msgid ""
 "The “Show in folder” button: the app can ask the system file manager to "
 "highlight a file. It cannot read or open files this way"
-msgstr "Кнопка «Показати в папці»: застосунок може попросити системний файловий менеджер виділити файл. Читати чи відкривати файли таким способом він не може"
+msgstr ""
+"Кнопка «Показати в папці»: застосунок може попросити системний файловий "
+"менеджер виділити файл. Читати чи відкривати файли таким способом він не може"
 
 #: src/window.py:80
 msgid "System call filter"
@@ -385,27 +396,27 @@ msgstr ""
 msgid "Features"
 msgstr "Можливості"
 
-#: src/window.py:135
+#: src/window.py:144
 msgid "Refresh list"
 msgstr "Оновити список"
 
-#: src/window.py:139
+#: src/window.py:148
 msgid "Search"
 msgstr "Пошук"
 
-#: src/window.py:151
+#: src/window.py:163
 msgid "Permissions"
 msgstr "Дозволи"
 
-#: src/window.py:154
+#: src/window.py:166
 msgid "Reset settings"
 msgstr "Скинути налаштування"
 
-#: src/window.py:161
+#: src/window.py:173
 msgid "Choose an AppImage"
 msgstr "Виберіть AppImage"
 
-#: src/window.py:162
+#: src/window.py:174
 msgid ""
 "Choose an app on the left, or “All AppImages” for shared settings. Changes "
 "are saved immediately."
@@ -413,63 +424,63 @@ msgstr ""
 "Виберіть застосунок ліворуч або «Усі AppImage» для спільних налаштувань. "
 "Зміни зберігаються одразу."
 
-#: src/window.py:177
+#: src/window.py:193
 msgid "Application"
 msgstr "Застосунок"
 
-#: src/window.py:178
+#: src/window.py:194
 msgid "File"
 msgstr "Файл"
 
-#: src/window.py:179
+#: src/window.py:195
 msgid "Sandbox in the applications menu"
 msgstr "Пісочниця в меню застосунків"
 
-#: src/window.py:181
+#: src/window.py:197
 msgid "Run now"
 msgstr "Запустити зараз"
 
-#: src/window.py:181
+#: src/window.py:197
 msgid "With the current settings; output is written to the log"
 msgstr "З поточними налаштуваннями; вивід записується в журнал"
 
-#: src/window.py:183
+#: src/window.py:199
 msgid "Run"
 msgstr "Запустити"
 
-#: src/window.py:186
+#: src/window.py:202
 msgid "Launch log"
 msgstr "Журнал запуску"
 
-#: src/window.py:187
+#: src/window.py:203
 msgid "Open"
 msgstr "Відкрити"
 
-#: src/window.py:190
+#: src/window.py:206
 msgid "Application data"
 msgstr "Дані застосунку"
 
-#: src/window.py:191
+#: src/window.py:207
 msgid "Private home folder, used when access to yours is off"
 msgstr "Особиста домашня тека, коли доступ до вашої вимкнено"
 
-#: src/window.py:192
+#: src/window.py:208
 msgid "Delete…"
 msgstr "Видалити…"
 
-#: src/window.py:201
+#: src/window.py:217
 msgid "Shared settings"
 msgstr "Спільні налаштування"
 
-#: src/window.py:202
+#: src/window.py:218
 msgid "Apply to all AppImages; an app’s own settings override them."
 msgstr "Діють для всіх AppImage; налаштування застосунку їх перевизначають."
 
-#: src/window.py:204
+#: src/window.py:220
 msgid "Protect all AppImages automatically"
 msgstr "Автоматично захищати всі AppImage"
 
-#: src/window.py:205
+#: src/window.py:221
 msgid ""
 "Every AppImage found gets a sandboxed menu entry, and the regular entries of "
 "the same app (AppImageLauncher, Gear Lever, etc.) are hidden. Can also be "
@@ -479,11 +490,11 @@ msgstr ""
 "записи того самого застосунку (AppImageLauncher, Gear Lever тощо) "
 "приховуються. Можна вимкнути й для окремого застосунку."
 
-#: src/window.py:211
+#: src/window.py:227
 msgid "Open AppImages with Appseal"
 msgstr "Відкривати AppImage через Appseal"
 
-#: src/window.py:212
+#: src/window.py:228
 msgid ""
 "Double-clicking in the file manager will run the file in the sandbox. File "
 "managers that execute the file directly bypass this."
@@ -491,166 +502,166 @@ msgstr ""
 "Подвійний клац у файловому менеджері запустить файл у пісочниці. Менеджери, "
 "що виконують файл напряму, це обходять."
 
-#: src/window.py:214 src/window.py:506
+#: src/window.py:230 src/window.py:526
 msgid "Make default"
 msgstr "Зробити типовим"
 
-#: src/window.py:220
+#: src/window.py:236
 msgid "Language"
 msgstr "Мова"
 
-#: src/window.py:220
+#: src/window.py:236
 msgid "Takes effect after Appseal is restarted"
 msgstr "Набуде чинності після перезапуску Appseal"
 
-#: src/window.py:221
+#: src/window.py:237
 msgid "System default"
 msgstr "Як у системі"
 
-#: src/window.py:238
+#: src/window.py:254
 msgid "Restore the inherited value"
 msgstr "Повернути успадковане значення"
 
-#: src/window.py:249
+#: src/window.py:265
 msgid "Session D-Bus: talk to…"
 msgstr "D-Bus сеансу: розмовляти з…"
 
-#: src/window.py:249
+#: src/window.py:265
 msgid "Names of services the app is allowed to access."
 msgstr "Імена служб, до яких застосунку дозволено доступ."
 
-#: src/window.py:252
+#: src/window.py:268
 msgid "Session D-Bus: own names"
 msgstr "D-Bus сеансу: займати імена"
 
-#: src/window.py:252
+#: src/window.py:268
 msgid "For example, org.mpris.MediaPlayer2.* to control a media player."
 msgstr "Наприклад, org.mpris.MediaPlayer2.* для керування програвачем."
 
-#: src/window.py:256
+#: src/window.py:272
 msgid "System D-Bus: talk to…"
 msgstr "Системна шина D-Bus: розмовляти з…"
 
-#: src/window.py:256
+#: src/window.py:272
 msgid "The system bus is closed by default."
 msgstr "За промовчанням системну шину закрито."
 
-#: src/window.py:301 src/window.py:462
+#: src/window.py:317 src/window.py:482
 msgid "All AppImages"
 msgstr "Усі AppImage"
 
-#: src/window.py:301
+#: src/window.py:317
 msgid "Default shared settings"
 msgstr "Спільні налаштування за промовчанням"
 
-#: src/window.py:306
+#: src/window.py:322
 msgid "Applications"
 msgstr "Застосунки"
 
-#: src/window.py:312
+#: src/window.py:328
 msgid "No AppImages found"
 msgstr "AppImage не знайдено"
 
-#: src/window.py:312
+#: src/window.py:328
 msgid "Put files in ~/AppImages"
 msgstr "Покладіть файли в ~/AppImages"
 
-#: src/window.py:338
+#: src/window.py:357
 #, python-brace-format
 msgid ""
 "Protected automatically: {protected}; regular menu entries hidden: {hidden}"
 msgstr ""
 "Захищено автоматично: {protected}; приховано звичайних записів меню: {hidden}"
 
-#: src/window.py:341
+#: src/window.py:360
 #, python-brace-format
 msgid "Protected automatically: {protected}"
 msgstr "Захищено автоматично: {protected}"
 
-#: src/window.py:343
+#: src/window.py:362
 #, python-brace-format
 msgid "Regular menu entries hidden: {hidden}"
 msgstr "Приховано звичайних записів меню: {hidden}"
 
-#: src/window.py:360
+#: src/window.py:379
 msgid ""
 "Auto-protection is off: new AppImages will not appear in the menu on their "
 "own"
 msgstr "Автозахист вимкнено: нові AppImage самі в меню не з’являться"
 
-#: src/window.py:369
+#: src/window.py:388
 msgid "Restart Appseal to change the language"
 msgstr "Перезапустіть Appseal, щоб змінити мову"
 
-#: src/window.py:381
+#: src/window.py:401
 msgid "Runs in the sandbox from the menu"
 msgstr "Запускається в пісочниці з меню"
 
-#: src/window.py:387
+#: src/window.py:407
 #, python-brace-format
 msgid "(copy: {path})"
 msgstr "(копія: {path})"
 
-#: src/window.py:488
+#: src/window.py:508
 #, python-brace-format
 msgid "(+ {count} more)"
 msgstr "(+ ще {count})"
 
-#: src/window.py:497
+#: src/window.py:517
 msgid "Checking…"
 msgstr "Перевірка…"
 
-#: src/window.py:506
+#: src/window.py:526
 msgid "Already the default"
 msgstr "Уже типовий"
 
-#: src/window.py:525
+#: src/window.py:545
 #, python-brace-format
 msgid "Installed: {path}"
 msgstr "Встановлено: {path}"
 
-#: src/window.py:526
+#: src/window.py:546
 msgid ""
 "Turned off by you: no menu entry is created, and none will be created "
 "automatically"
 msgstr "Вимкнено вами: запис у меню не створюється й не створиться сам"
 
-#: src/window.py:598
+#: src/window.py:618
 #, python-brace-format
 msgid "Could not save: {error}"
 msgstr "Не вдалося зберегти: {error}"
 
-#: src/window.py:611
+#: src/window.py:631
 #, python-brace-format
 msgid "{name}: exited with code {code}"
 msgstr "{name}: завершилося з кодом {code}"
 
-#: src/window.py:613
+#: src/window.py:633
 msgid "Open log"
 msgstr "Відкрити журнал"
 
-#: src/window.py:624
+#: src/window.py:644
 msgid "No log yet: the app has not been launched from here"
 msgstr "Журналу ще немає: застосунок не запускали звідси"
 
-#: src/window.py:632
+#: src/window.py:652
 msgid "Appears after launching with the “Run” button"
 msgstr "З’явиться після запуску кнопкою «Запустити»"
 
-#: src/window.py:637
+#: src/window.py:657
 msgid "No saved data"
 msgstr "Немає збережених даних"
 
-#: src/window.py:638
+#: src/window.py:658
 #, python-brace-format
 msgid "Using {size} in {path}"
 msgstr "Зайнято {size} у {path}"
 
-#: src/window.py:646
+#: src/window.py:666
 msgid "Delete application data?"
 msgstr "Видалити дані застосунку?"
 
-#: src/window.py:647
+#: src/window.py:667
 msgid ""
 "The settings and files the app saved in the sandbox’s private home folder "
 "will be deleted. Your own files are not affected. This cannot be undone."
@@ -659,71 +670,71 @@ msgstr ""
 "домашній теці пісочниці. Ваші власні файли не зачіпаються. Це неможливо "
 "скасувати."
 
-#: src/window.py:649 src/window.py:758
+#: src/window.py:669 src/window.py:778
 msgid "Cancel"
 msgstr "Скасувати"
 
-#: src/window.py:650
+#: src/window.py:670
 msgid "Delete"
 msgstr "Видалити"
 
-#: src/window.py:659
+#: src/window.py:679
 msgid "Application data deleted"
 msgstr "Дані застосунку видалено"
 
-#: src/window.py:661
+#: src/window.py:681
 #, python-brace-format
 msgid "Could not delete: {error}"
 msgstr "Не вдалося видалити: {error}"
 
-#: src/window.py:682 src/window.py:705
+#: src/window.py:702 src/window.py:725
 msgid "No permission to execute, and it could not be set"
 msgstr "Немає права на виконання, і виставити його не вдалося"
 
-#: src/window.py:690
+#: src/window.py:710
 #, python-brace-format
 msgid "Menu entry created: {name}"
 msgstr "Запис у меню створено: {name}"
 
-#: src/window.py:694
+#: src/window.py:714
 msgid "Sandbox turned off: the app runs as usual again"
 msgstr "Пісочницю вимкнено: застосунок знову запускається як зазвичай"
 
-#: src/window.py:697
+#: src/window.py:717
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Помилка: {error}"
 
-#: src/window.py:713
+#: src/window.py:733
 #, python-brace-format
 msgid "Could not launch: {error}"
 msgstr "Не вдалося запустити: {error}"
 
-#: src/window.py:715
+#: src/window.py:735
 msgid "Launched in the sandbox"
 msgstr "Запущено в пісочниці"
 
-#: src/window.py:732
+#: src/window.py:752
 msgid "Appseal is now the handler for AppImage files"
 msgstr "Appseal призначено обробником AppImage"
 
-#: src/window.py:732
+#: src/window.py:752
 msgid "Could not set the handler"
 msgstr "Не вдалося призначити обробник"
 
-#: src/window.py:737
+#: src/window.py:757
 msgid "Choose a folder"
 msgstr "Виберіть теку"
 
-#: src/window.py:754
+#: src/window.py:774
 msgid "Reset settings?"
 msgstr "Скинути налаштування?"
 
-#: src/window.py:755
+#: src/window.py:775
 msgid "Shared settings will return to their defaults."
 msgstr "Спільні налаштування повернуться до значень за промовчанням."
 
-#: src/window.py:756
+#: src/window.py:776
 msgid ""
 "This app’s settings will return to the shared values. The menu entry and app "
 "data will remain."
@@ -731,10 +742,10 @@ msgstr ""
 "Налаштування цього застосунку повернуться до спільних значень. Запис у меню "
 "та дані застосунку залишаться."
 
-#: src/window.py:759
+#: src/window.py:779
 msgid "Reset"
 msgstr "Скинути"
 
-#: src/window.py:771
+#: src/window.py:791
 msgid "Settings reset"
 msgstr "Налаштування скинуто"

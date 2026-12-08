@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: appseal 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 03:42+0000\n"
+"POT-Creation-Date: 2026-12-08 04:20+0000\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: Appseal contributors\n"
 "Language-Team: Russian\n"
@@ -64,7 +64,16 @@ msgstr ""
 "поддерживает актуальными скрипт запуска и запись в меню. Если переместить "
 "AppImage в другую папку, его настройки сохранятся."
 
-#: data/io.github.tamikhui.Appseal.metainfo.xml.in:34
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:41
+msgid "Per-application file system permissions"
+msgstr "Права доступа к файловой системе для каждого приложения"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:45
+msgid "Shared settings that apply to all AppImages"
+msgstr "Общие настройки для всех AppImage"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:52
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:57
 msgid "Initial release."
 msgstr "Первый выпуск."
 
@@ -310,7 +319,9 @@ msgstr "Файловый менеджер: показать в папке"
 msgid ""
 "The “Show in folder” button: the app can ask the system file manager to "
 "highlight a file. It cannot read or open files this way"
-msgstr "Кнопка «Показать в папке»: приложение может попросить системный файловый менеджер выделить файл. Читать и открывать файлы таким способом оно не может"
+msgstr ""
+"Кнопка «Показать в папке»: приложение может попросить системный файловый "
+"менеджер выделить файл. Читать и открывать файлы таким способом оно не может"
 
 #: src/window.py:80
 msgid "System call filter"
@@ -387,27 +398,27 @@ msgstr ""
 msgid "Features"
 msgstr "Возможности"
 
-#: src/window.py:135
+#: src/window.py:144
 msgid "Refresh list"
 msgstr "Обновить список"
 
-#: src/window.py:139
+#: src/window.py:148
 msgid "Search"
 msgstr "Поиск"
 
-#: src/window.py:151
+#: src/window.py:163
 msgid "Permissions"
 msgstr "Разрешения"
 
-#: src/window.py:154
+#: src/window.py:166
 msgid "Reset settings"
 msgstr "Сбросить настройки"
 
-#: src/window.py:161
+#: src/window.py:173
 msgid "Choose an AppImage"
 msgstr "Выберите AppImage"
 
-#: src/window.py:162
+#: src/window.py:174
 msgid ""
 "Choose an app on the left, or “All AppImages” for shared settings. Changes "
 "are saved immediately."
@@ -415,63 +426,63 @@ msgstr ""
 "Выберите приложение слева или «Все AppImage» для общих настроек. Изменения "
 "сохраняются сразу."
 
-#: src/window.py:177
+#: src/window.py:193
 msgid "Application"
 msgstr "Приложение"
 
-#: src/window.py:178
+#: src/window.py:194
 msgid "File"
 msgstr "Файл"
 
-#: src/window.py:179
+#: src/window.py:195
 msgid "Sandbox in the applications menu"
 msgstr "Песочница в меню приложений"
 
-#: src/window.py:181
+#: src/window.py:197
 msgid "Run now"
 msgstr "Запустить сейчас"
 
-#: src/window.py:181
+#: src/window.py:197
 msgid "With the current settings; output is written to the log"
 msgstr "С текущими настройками; вывод пишется в лог"
 
-#: src/window.py:183
+#: src/window.py:199
 msgid "Run"
 msgstr "Запустить"
 
-#: src/window.py:186
+#: src/window.py:202
 msgid "Launch log"
 msgstr "Журнал запуска"
 
-#: src/window.py:187
+#: src/window.py:203
 msgid "Open"
 msgstr "Открыть"
 
-#: src/window.py:190
+#: src/window.py:206
 msgid "Application data"
 msgstr "Данные приложения"
 
-#: src/window.py:191
+#: src/window.py:207
 msgid "Private home folder, used when access to yours is off"
 msgstr "Личная домашняя папка, когда доступ к вашей выключен"
 
-#: src/window.py:192
+#: src/window.py:208
 msgid "Delete…"
 msgstr "Удалить…"
 
-#: src/window.py:201
+#: src/window.py:217
 msgid "Shared settings"
 msgstr "Общие настройки"
 
-#: src/window.py:202
+#: src/window.py:218
 msgid "Apply to all AppImages; an app’s own settings override them."
 msgstr "Действуют для всех AppImage; настройки приложения их переопределяют."
 
-#: src/window.py:204
+#: src/window.py:220
 msgid "Protect all AppImages automatically"
 msgstr "Защищать все AppImage автоматически"
 
-#: src/window.py:205
+#: src/window.py:221
 msgid ""
 "Every AppImage found gets a sandboxed menu entry, and the regular entries of "
 "the same app (AppImageLauncher, Gear Lever, etc.) are hidden. Can also be "
@@ -481,11 +492,11 @@ msgstr ""
 "записи того же приложения (AppImageLauncher, Gear Lever и т. п.) скрываются. "
 "Выключается и для отдельного приложения."
 
-#: src/window.py:211
+#: src/window.py:227
 msgid "Open AppImages with Appseal"
 msgstr "Открывать AppImage через Appseal"
 
-#: src/window.py:212
+#: src/window.py:228
 msgid ""
 "Double-clicking in the file manager will run the file in the sandbox. File "
 "managers that execute the file directly bypass this."
@@ -493,166 +504,166 @@ msgstr ""
 "Двойной щелчок в файловом менеджере запустит файл в песочнице. Менеджеры, "
 "которые исполняют файл напрямую, это обходят."
 
-#: src/window.py:214 src/window.py:506
+#: src/window.py:230 src/window.py:526
 msgid "Make default"
 msgstr "Сделать по умолчанию"
 
-#: src/window.py:220
+#: src/window.py:236
 msgid "Language"
 msgstr "Язык"
 
-#: src/window.py:220
+#: src/window.py:236
 msgid "Takes effect after Appseal is restarted"
 msgstr "Вступает в силу после перезапуска Appseal"
 
-#: src/window.py:221
+#: src/window.py:237
 msgid "System default"
 msgstr "Как в системе"
 
-#: src/window.py:238
+#: src/window.py:254
 msgid "Restore the inherited value"
 msgstr "Вернуть унаследованное значение"
 
-#: src/window.py:249
+#: src/window.py:265
 msgid "Session D-Bus: talk to…"
 msgstr "D-Bus сессии: разговаривать с…"
 
-#: src/window.py:249
+#: src/window.py:265
 msgid "Names of services the app is allowed to access."
 msgstr "Имена служб, к которым приложению разрешён доступ."
 
-#: src/window.py:252
+#: src/window.py:268
 msgid "Session D-Bus: own names"
 msgstr "D-Bus сессии: занимать имена"
 
-#: src/window.py:252
+#: src/window.py:268
 msgid "For example, org.mpris.MediaPlayer2.* to control a media player."
 msgstr "Например, org.mpris.MediaPlayer2.* для управления плеером."
 
-#: src/window.py:256
+#: src/window.py:272
 msgid "System D-Bus: talk to…"
 msgstr "Системная шина D-Bus: разговаривать с…"
 
-#: src/window.py:256
+#: src/window.py:272
 msgid "The system bus is closed by default."
 msgstr "По умолчанию системная шина закрыта."
 
-#: src/window.py:301 src/window.py:462
+#: src/window.py:317 src/window.py:482
 msgid "All AppImages"
 msgstr "Все AppImage"
 
-#: src/window.py:301
+#: src/window.py:317
 msgid "Default shared settings"
 msgstr "Общие настройки по умолчанию"
 
-#: src/window.py:306
+#: src/window.py:322
 msgid "Applications"
 msgstr "Приложения"
 
-#: src/window.py:312
+#: src/window.py:328
 msgid "No AppImages found"
 msgstr "AppImage не найдены"
 
-#: src/window.py:312
+#: src/window.py:328
 msgid "Put files in ~/AppImages"
 msgstr "Положите файлы в ~/AppImages"
 
-#: src/window.py:338
+#: src/window.py:357
 #, python-brace-format
 msgid ""
 "Protected automatically: {protected}; regular menu entries hidden: {hidden}"
 msgstr ""
 "Защищено автоматически: {protected}; скрыто обычных записей меню: {hidden}"
 
-#: src/window.py:341
+#: src/window.py:360
 #, python-brace-format
 msgid "Protected automatically: {protected}"
 msgstr "Защищено автоматически: {protected}"
 
-#: src/window.py:343
+#: src/window.py:362
 #, python-brace-format
 msgid "Regular menu entries hidden: {hidden}"
 msgstr "Скрыто обычных записей меню: {hidden}"
 
-#: src/window.py:360
+#: src/window.py:379
 msgid ""
 "Auto-protection is off: new AppImages will not appear in the menu on their "
 "own"
 msgstr "Автозащита выключена: новые AppImage сами в меню не появятся"
 
-#: src/window.py:369
+#: src/window.py:388
 msgid "Restart Appseal to change the language"
 msgstr "Перезапустите Appseal, чтобы сменить язык"
 
-#: src/window.py:381
+#: src/window.py:401
 msgid "Runs in the sandbox from the menu"
 msgstr "Запускается в песочнице из меню"
 
-#: src/window.py:387
+#: src/window.py:407
 #, python-brace-format
 msgid "(copy: {path})"
 msgstr "(копия: {path})"
 
-#: src/window.py:488
+#: src/window.py:508
 #, python-brace-format
 msgid "(+ {count} more)"
 msgstr "(+ ещё {count})"
 
-#: src/window.py:497
+#: src/window.py:517
 msgid "Checking…"
 msgstr "Проверяю…"
 
-#: src/window.py:506
+#: src/window.py:526
 msgid "Already the default"
 msgstr "Уже по умолчанию"
 
-#: src/window.py:525
+#: src/window.py:545
 #, python-brace-format
 msgid "Installed: {path}"
 msgstr "Установлено: {path}"
 
-#: src/window.py:526
+#: src/window.py:546
 msgid ""
 "Turned off by you: no menu entry is created, and none will be created "
 "automatically"
 msgstr "Выключено вами: запись в меню не создаётся и не создастся сама"
 
-#: src/window.py:598
+#: src/window.py:618
 #, python-brace-format
 msgid "Could not save: {error}"
 msgstr "Не удалось сохранить: {error}"
 
-#: src/window.py:611
+#: src/window.py:631
 #, python-brace-format
 msgid "{name}: exited with code {code}"
 msgstr "{name}: завершилось с кодом {code}"
 
-#: src/window.py:613
+#: src/window.py:633
 msgid "Open log"
 msgstr "Открыть журнал"
 
-#: src/window.py:624
+#: src/window.py:644
 msgid "No log yet: the app has not been launched from here"
 msgstr "Журнала пока нет: приложение ещё не запускали отсюда"
 
-#: src/window.py:632
+#: src/window.py:652
 msgid "Appears after launching with the “Run” button"
 msgstr "Появится после запуска кнопкой «Запустить»"
 
-#: src/window.py:637
+#: src/window.py:657
 msgid "No saved data"
 msgstr "Нет сохранённых данных"
 
-#: src/window.py:638
+#: src/window.py:658
 #, python-brace-format
 msgid "Using {size} in {path}"
 msgstr "Занято {size} в {path}"
 
-#: src/window.py:646
+#: src/window.py:666
 msgid "Delete application data?"
 msgstr "Удалить данные приложения?"
 
-#: src/window.py:647
+#: src/window.py:667
 msgid ""
 "The settings and files the app saved in the sandbox’s private home folder "
 "will be deleted. Your own files are not affected. This cannot be undone."
@@ -661,71 +672,71 @@ msgstr ""
 "домашней папке песочницы. Ваши собственные файлы не затрагиваются. Это "
 "нельзя отменить."
 
-#: src/window.py:649 src/window.py:758
+#: src/window.py:669 src/window.py:778
 msgid "Cancel"
 msgstr "Отмена"
 
-#: src/window.py:650
+#: src/window.py:670
 msgid "Delete"
 msgstr "Удалить"
 
-#: src/window.py:659
+#: src/window.py:679
 msgid "Application data deleted"
 msgstr "Данные приложения удалены"
 
-#: src/window.py:661
+#: src/window.py:681
 #, python-brace-format
 msgid "Could not delete: {error}"
 msgstr "Не удалось удалить: {error}"
 
-#: src/window.py:682 src/window.py:705
+#: src/window.py:702 src/window.py:725
 msgid "No permission to execute, and it could not be set"
 msgstr "Нет права на выполнение, и выставить его не удалось"
 
-#: src/window.py:690
+#: src/window.py:710
 #, python-brace-format
 msgid "Menu entry created: {name}"
 msgstr "Запись в меню создана: {name}"
 
-#: src/window.py:694
+#: src/window.py:714
 msgid "Sandbox turned off: the app runs as usual again"
 msgstr "Песочница выключена: приложение снова запускается как обычно"
 
-#: src/window.py:697
+#: src/window.py:717
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Ошибка: {error}"
 
-#: src/window.py:713
+#: src/window.py:733
 #, python-brace-format
 msgid "Could not launch: {error}"
 msgstr "Не удалось запустить: {error}"
 
-#: src/window.py:715
+#: src/window.py:735
 msgid "Launched in the sandbox"
 msgstr "Запущено в песочнице"
 
-#: src/window.py:732
+#: src/window.py:752
 msgid "Appseal is now the handler for AppImage files"
 msgstr "Appseal назначен обработчиком AppImage"
 
-#: src/window.py:732
+#: src/window.py:752
 msgid "Could not set the handler"
 msgstr "Не удалось назначить обработчик"
 
-#: src/window.py:737
+#: src/window.py:757
 msgid "Choose a folder"
 msgstr "Выберите папку"
 
-#: src/window.py:754
+#: src/window.py:774
 msgid "Reset settings?"
 msgstr "Сбросить настройки?"
 
-#: src/window.py:755
+#: src/window.py:775
 msgid "Shared settings will return to their defaults."
 msgstr "Общие настройки вернутся к значениям по умолчанию."
 
-#: src/window.py:756
+#: src/window.py:776
 msgid ""
 "This app’s settings will return to the shared values. The menu entry and app "
 "data will remain."
@@ -733,10 +744,10 @@ msgstr ""
 "Настройки этого приложения вернутся к общим значениям. Запись в меню и "
 "данные приложения останутся."
 
-#: src/window.py:759
+#: src/window.py:779
 msgid "Reset"
 msgstr "Сбросить"
 
-#: src/window.py:771
+#: src/window.py:791
 msgid "Settings reset"
 msgstr "Настройки сброшены"
