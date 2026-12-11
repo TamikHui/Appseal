@@ -1,17 +1,17 @@
-"""Локализация Appseal (gettext).
+"""Appseal localization (gettext).
 
-Исходный язык интерфейса — английский: строки в коде пишутся по-английски и оборачиваются в `_()`.
-Переводы лежат в `po/*.po`; при установке они превращаются в
-`<prefix>/share/locale/<язык>/LC_MESSAGES/appseal.mo`.
+The source language of the interface is English: strings in the code are written in English and wrapped in `_()`.
+Translations live in `po/*.po`; on installation they are turned into
+`<prefix>/share/locale/<language>/LC_MESSAGES/appseal.mo`.
 
-По умолчанию язык берётся из системы (LANGUAGE, LC_ALL, LC_MESSAGES, LANG, как у GNU gettext).
-Пользователь может выбрать другой в настройках: ключ `language` в settings.json,
-пустая строка означает «как в системе».
+By default the language is taken from the system (LANGUAGE, LC_ALL, LC_MESSAGES, LANG, as in GNU gettext).
+The user can choose another one in the settings: the `language` key in settings.json,
+an empty string means "follow the system".
 
-    _("text")            — перевод в момент вызова (для всего, что строится при работе программы);
-    N_("text")           — только пометка для xgettext: перевод делается позже, в точке использования
-                           (для таблиц на уровне модуля);
-    C_("context", "text") — перевод с контекстом (msgctxt).
+    _("text")            — translation at call time (for everything built while the program runs);
+    N_("text")           — only a mark for xgettext: the translation is done later, at the point of use
+                           (for module-level tables);
+    C_("context", "text") — translation with a context (msgctxt).
 """
 import gettext
 import os
@@ -19,8 +19,8 @@ import pathlib
 
 DOMAIN = "appseal"
 
-# Код языка -> его название на нём самом. Порядок — как в списке выбора в окне.
-# "en" — язык исходных строк, отдельного .po у него нет.
+# Language code -> its name in that language. The order is the same as in the selection list in the window.
+# "en" is the language of the source strings; it has no separate .po file.
 LANGUAGES = {
     "ru": "Русский",
     "pt": "Português",
@@ -39,7 +39,7 @@ LANGUAGES = {
 SOURCE_LANGUAGE = "en"
 RTL_LANGUAGES = frozenset({"ar"})
 
-# Системная локаль -> наш код, когда точного совпадения нет.
+# System locale -> our code, when there is no exact match.
 _ALIASES = {
     "zh": "zh_CN",
     "zh_SG": "zh_CN",
@@ -51,24 +51,24 @@ _translation = gettext.NullTranslations()
 _current = SOURCE_LANGUAGE
 
 
-# ------------------------------------------------------------ функции перевода
+# ------------------------------------------------------------ translation functions
 
 def _(message):
-    """Перевод строки на текущий язык. Пустая строка остаётся пустой (а не заголовком каталога)."""
+    """Translates a string into the current language. An empty string stays empty (instead of becoming the catalog header)."""
     return _translation.gettext(message) if message else message
 
 
 def N_(message):
-    """Пометка для xgettext без перевода на месте."""
+    """A mark for xgettext, with no translation on the spot."""
     return message
 
 
 def C_(context, message):
-    """Перевод с контекстом."""
+    """Translation with a context."""
     return _translation.pgettext(context, message)
 
 
-# ----------------------------------------------------------- выбор языка
+# ----------------------------------------------------------- choosing the language
 
 def _normalize(name: str) -> str:
     """'ru_RU.UTF-8@euro' -> 'ru_RU'; 'pt-BR' -> 'pt_BR'."""
@@ -76,7 +76,7 @@ def _normalize(name: str) -> str:
 
 
 def _match(name: str):
-    """Наш код языка для одной локали ('pt_BR' -> 'pt', 'zh_HK' -> 'zh_TW') или None."""
+    """Our language code for one locale ('pt_BR' -> 'pt', 'zh_HK' -> 'zh_TW'), or None."""
     if name in LANGUAGES:
         return name
     if name in _ALIASES:
@@ -94,11 +94,11 @@ def _match(name: str):
 
 
 def resolve(candidates):
-    """Первый поддерживаемый язык из списка локалей по приоритету; None, если таких нет."""
+    """The first supported language from a priority list of locales; None if there is none."""
     for cand in candidates:
         name = _normalize(cand)
         if name in ("C", "POSIX"):
-            break                          # явный C — это английский, дальше не смотрим
+            break                          # an explicit C means English; we look no further
         code = _match(name) if name else None
         if code:
             return code
@@ -106,7 +106,7 @@ def resolve(candidates):
 
 
 def system_languages(env=None):
-    """Языки системы по приоритету. Как у GNU gettext: LANGUAGE действует, только если локаль не C."""
+    """The system's languages by priority. As in GNU gettext: LANGUAGE counts only if the locale is not C."""
     env = os.environ if env is None else env
     locale_name = next((env[v] for v in ("LC_ALL", "LC_MESSAGES", "LANG") if env.get(v)), "")
     if not locale_name or _normalize(locale_name) in ("C", "POSIX"):
@@ -116,17 +116,17 @@ def system_languages(env=None):
 
 
 def system_language():
-    """Поддерживаемый язык системы или None (тогда интерфейс английский)."""
+    """The system's supported language, or None (then the interface is English)."""
     return resolve(system_languages())
 
 
 def valid_language(code) -> bool:
-    """Допустимое значение настройки: пустая строка («как в системе») или известный код."""
+    """A valid setting value: an empty string ("follow the system") or a known code."""
     return code == "" or code in LANGUAGES
 
 
 def find_localedir():
-    """Каталог с <язык>/LC_MESSAGES/appseal.mo."""
+    """The directory with <language>/LC_MESSAGES/appseal.mo."""
     here = pathlib.Path(__file__).resolve().parent
     env = os.environ.get("APPSEAL_LOCALEDIR")
     candidates = [pathlib.Path(env)] if env else []
@@ -142,15 +142,15 @@ def _saved_language() -> str:
     try:
         import settings
         return settings.language()
-    except Exception:  # настройки недоступны — берём язык системы
+    except Exception:  # the settings are unavailable: use the system language
         return ""
 
 
 def setup(language=None, localedir=None) -> str:
-    """Включает язык интерфейса и возвращает его код.
+    """Turns on the interface language and returns its code.
 
-    language: код из LANGUAGES, "" — как в системе, None — взять из настроек (а там по умолчанию «как в системе»).
-    Если каталога перевода нет, остаются исходные английские строки.
+    language: a code from LANGUAGES, "" means follow the system, None means take it from the settings (where the default is "follow the system").
+    If there is no translation catalog, the original English strings stay.
     """
     global _translation, _current
     if language is None:
@@ -162,7 +162,7 @@ def setup(language=None, localedir=None) -> str:
         try:
             with open(mo, "rb") as fh:
                 translation = gettext.GNUTranslations(fh)
-        except (OSError, ValueError):  # ValueError/OSError: нет файла или он повреждён
+        except (OSError, ValueError):  # ValueError/OSError: the file is missing or damaged
             code = SOURCE_LANGUAGE
     _translation, _current = translation, code
     return code
@@ -173,5 +173,5 @@ def current_language() -> str:
 
 
 def is_rtl() -> bool:
-    """Пишется ли текущий язык справа налево (для направления интерфейса GTK)."""
+    """Whether the current language is written right to left (for the GTK interface direction)."""
     return _current in RTL_LANGUAGES
