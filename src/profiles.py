@@ -1,8 +1,8 @@
-"""Хранение настроек: общие (global) и по приложениям, миграция старых профилей.
+"""Storing the settings: shared (global) and per application, migrating old profiles.
 
-Формат файла (версия 2):  {"version": 2, "overrides": {<только изменённые поля>}}
-Формат версии 1 — полный словарь всех полей без ключа "version"; при чтении
-он превращается в переопределения относительно встроенных значений.
+File format (version 2):  {"version": 2, "overrides": {<only the changed fields>}}
+The version 1 format is a full dictionary of all fields without a "version" key; when read,
+it is turned into overrides relative to the built-in values.
 """
 import json
 import logging
@@ -23,7 +23,7 @@ VERSION = 2
 
 
 class Profile:
-    """Переопределения одного слоя (общего или конкретного приложения)."""
+    """The overrides of one layer (shared, or of a specific application)."""
 
     def __init__(self, overrides=None):
         self.overrides = sanitize_overrides(overrides or {})
@@ -37,7 +37,7 @@ class Profile:
     def effective(self, parent: Permissions) -> Permissions:
         return apply_overrides(parent, self.overrides)
 
-    # ----------------------------------------------------------- файлы
+    # ----------------------------------------------------------- files
 
     def save(self, path: pathlib.Path) -> None:
         text = json.dumps({"version": VERSION, "overrides": self.overrides},
@@ -51,12 +51,12 @@ class Profile:
         try:
             raw = json.loads(path.read_text(encoding="utf-8"))
             if not isinstance(raw, dict):
-                raise ValueError("ожидался JSON-объект")
+                raise ValueError("expected a JSON object")
         except (OSError, ValueError) as e:
-            # Не затираем молча: сохраняем испорченный файл рядом.
+            # Do not silently overwrite: keep the damaged file next to it.
             backup = path.with_name(f"{path.name}.corrupt-{int(time.time())}")
             n = 1
-            while backup.exists():          # не затирать прежнюю резервную копию
+            while backup.exists():          # do not overwrite an earlier backup
                 backup = path.with_name(f"{path.name}.corrupt-{int(time.time())}-{n}")
                 n += 1
             try:
@@ -68,7 +68,7 @@ class Profile:
         if raw.get("version") == VERSION and isinstance(raw.get("overrides"), dict):
             return cls(raw["overrides"])
         if "version" in raw:
-            # файл новее программы (или повреждён): сохраняем его, а не затираем при следующей записи
+            # the file is newer than the program (or damaged): keep it instead of overwriting it on the next write
             backup = path.with_name(f"{path.name}.unsupported-{int(time.time())}")
             try:
                 if not backup.exists():
@@ -78,11 +78,11 @@ class Profile:
             log.warning("Profile %s has an unsupported format (version=%r); copy: %s",
                         path, raw.get("version"), backup)
             return cls()
-        # версия 1: все поля заданы явно -> переопределения только там, где значение не встроенное
+        # version 1: all fields are set explicitly -> overrides only where the value is not the built-in one
         return cls(diff_from_defaults(Permissions.from_dict(raw)))
 
 
-# ------------------------------------------------------------ слои
+# ------------------------------------------------------------ layers
 
 def load_global() -> Profile:
     return Profile.load(paths.global_profile_path())
@@ -101,25 +101,25 @@ def save_app(app_hash: str, profile: Profile) -> None:
 
 
 def global_effective() -> Permissions:
-    """Встроенные значения + общие настройки."""
+    """Built-in values + shared settings."""
     return load_global().effective(Permissions())
 
 
 def app_effective(app_hash: str) -> Permissions:
-    """Встроенные значения + общие настройки + настройки приложения."""
+    """Built-in values + shared settings + the application's settings."""
     return load_app(app_hash).effective(global_effective())
 
 
-# ------------------------------------------------- интеграция (обёртка + меню)
+# ------------------------------------------------- integration (wrapper + menu)
 
 def apply(info: dict, hide_foreign: bool = True):
-    """Пишет обёртку и запись меню по итоговым правам; подхватывает имя и значок из кэша."""
+    """Writes the wrapper and the menu entry from the final permissions; picks up the name and icon from the cache."""
     meta = appimage_meta.cached(info["hash"], info["path"])
     icon = appimage_meta.icon_file(info["hash"], meta)
     result = sandbox.apply_profile(
         info["path"], info["name"], info["hash"], app_effective(info["hash"]),
         icon=str(icon) if icon else paths.APP_ID, title=(meta or {}).get("name") or info["name"])
-    if hide_foreign:         # чтобы в меню осталась одна запись — через песочницу
+    if hide_foreign:         # so that only one menu entry is left: the one through the sandbox
         try:
             menu_entries.hide_foreign([info])
         except Exception:
@@ -128,17 +128,17 @@ def apply(info: dict, hide_foreign: bool = True):
 
 
 def unprotect(info: dict) -> list:
-    """Убирает запись и обёртку Appseal и возвращает скрытые чужие записи меню."""
+    """Removes Appseal's entry and wrapper and restores the other tools' hidden menu entries."""
     removed = sandbox.remove_integration(info["name"], info["hash"])
     menu_entries.restore(info["hash"])
     return removed
 
 
 def sync(infos) -> dict:
-    """Автозащита: приложения без записи Appseal получают её (если включено и пользователь не отказался),
-    у защищённых заново скрываются чужие записи меню (их мог пересоздать менеджер AppImage).
+    """Auto-protection: applications without an Appseal entry get one (if enabled and the user has not opted out),
+    and for the protected ones, other tools' menu entries are hidden again (an AppImage manager may have recreated them).
 
-    Неисполняемые файлы не трогаем: chmod без спроса на чужие файлы — лишнее.
+    Non-executable files are left alone: a chmod on someone else's files without asking is unnecessary.
     """
     auto = settings.auto_protect()
     opted_out = set(settings.load()["opted_out"])
@@ -152,7 +152,7 @@ def sync(infos) -> dict:
             skipped.append(info["path"])
             continue
         try:
-            apply(info, hide_foreign=False)          # скрываем одним проходом ниже
+            apply(info, hide_foreign=False)          # we hide them in one pass below
             protected.append(info["name"])
         except OSError:
             log.exception("Auto-protection %s", info["path"])
@@ -162,7 +162,7 @@ def sync(infos) -> dict:
 
 
 def refresh_stale(info: dict) -> bool:
-    """Тихо пересоздаёт обёртку, если AppImage переехал или формат устарел."""
+    """Quietly recreates the wrapper if the AppImage has moved or the format is outdated."""
     w = sandbox.wrapper_path(info["hash"], info["name"])
     if w.exists() and sandbox.wrapper_is_stale(w, info["path"]):
         apply(info)
@@ -171,7 +171,7 @@ def refresh_stale(info: dict) -> bool:
 
 
 def refresh_integrated(infos) -> int:
-    """Пересоздаёт обёртки всех приложений с интеграцией (после смены общих настроек)."""
+    """Recreates the wrappers of all applications with integration (after the shared settings change)."""
     n = 0
     for info in infos:
         if sandbox.is_integrated(info["name"], info["hash"]):
@@ -181,20 +181,20 @@ def refresh_integrated(infos) -> int:
 
 
 def run_script(info: dict, perms: Permissions = None):
-    """Скрипт запуска по правам `perms` (по умолчанию — сохранённым)."""
+    """The launch script for the permissions `perms` (by default, the saved ones)."""
     return sandbox.write_run_script(info["path"], perms or app_effective(info["hash"]), info["hash"])
 
 
-# ------------------------------------------------------- миграция ID
+# ------------------------------------------------------- ID migration
 
 def migrate_legacy(info: dict) -> bool:
-    """Переносит профиль и интеграцию со старого ID (имя+размер) на новый (имя без версии).
+    """Moves the profile and integration from the old ID (name + size) to the new one (name without the version).
 
-    Старый профиль не удаляется, а переименовывается в `*.migrated`, чтобы его можно было
-    восстановить. Возвращает True, если что-то было перенесено.
+    The old profile is not deleted but renamed to `*.migrated`, so that it can be
+    restored. Returns True if anything was moved.
     """
     candidates = [(info.get("legacy_hash"), info.get("legacy_name"))]
-    for extra in info.get("copies", []):          # остальные копии/версии того же приложения
+    for extra in info.get("copies", []):          # the other copies/versions of the same application
         try:
             candidates.append((appimage_manager.legacy_hash(os.path.realpath(extra)),
                                pathlib.Path(extra).stem))
@@ -220,7 +220,7 @@ def _migrate_one(info: dict, old_hash: str, old_name: str) -> bool:
     if not (old_prof.exists() or old_w.exists() or old_d.exists() or old_data.exists()):
         return False
 
-    new_data = paths.appdata_dir(new_hash)       # личный HOME приложения не должен «потеряться»
+    new_data = paths.appdata_dir(new_hash)       # the application's private HOME must not be "lost"
     if old_data.exists() and not new_data.exists():
         try:
             os.replace(old_data, new_data)
