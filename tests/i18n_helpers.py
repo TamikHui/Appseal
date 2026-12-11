@@ -1,4 +1,4 @@
-"""Общее для тестов локализации: компиляция po/*.po во временный каталог и разбор .po без сторонних модулей."""
+"""Shared code for the localization tests: compiling po/*.po into a temporary directory and parsing .po files without third-party modules."""
 import atexit
 import pathlib
 import re
@@ -13,7 +13,7 @@ _cache = {}
 
 
 def compiled_localedir():
-    """Каталог <язык>/LC_MESSAGES/appseal.mo, собранный из po/*.po. None, если нет msgfmt."""
+    """A <language>/LC_MESSAGES/appseal.mo directory built from po/*.po. None if msgfmt is missing."""
     if "dir" in _cache:
         return _cache["dir"]
     msgfmt = shutil.which("msgfmt")
@@ -37,7 +37,7 @@ def _unquote(s):
 
 
 def parse_po(path):
-    """[(msgctxt|None, msgid, msgstr, flags)] без заголовка. Хватает для наших каталогов (без множественных форм)."""
+    """[(msgctxt|None, msgid, msgstr, flags)] without the header. Enough for our catalogs (no plural forms)."""
     entries, cur, field, flags = [], {}, None, set()
 
     def flush():
