@@ -1,6 +1,6 @@
 # Appseal build guide
 
-**English** · [Русский](BUILDING.ru.md)
+**English**
 
 Appseal is built as a Flatpak. `x86_64` and `aarch64` (ARM64) are supported: the package is built for the architecture of the machine that runs the build. GitHub Actions builds both variants on native runners and saves the `.flatpak` packages as run artifacts.
 
