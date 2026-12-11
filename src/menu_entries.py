@@ -1,10 +1,10 @@
-"""Скрытие «обходных» записей меню.
+"""Hiding "bypassing" menu entries.
 
-Менеджеры AppImage (AppImageLauncher, Gear Lever и т. п.) создают в ~/.local/share/applications
-свои записи, которые запускают файл напрямую, минуя песочницу. Когда у приложения есть запись
-Appseal, такие записи помечаются `NoDisplay=true` (исчезают из меню), а исходный файл
-сохраняется в ~/.local/share/appseal/hidden-entries/<id>/ и возвращается при выключении защиты.
-Файлы не удаляются; чужие записи вне ~/.local/share/applications не трогаются.
+AppImage managers (AppImageLauncher, Gear Lever, etc.) create their own entries in
+~/.local/share/applications that launch the file directly, bypassing the sandbox. When an application
+has an Appseal entry, such entries are marked `NoDisplay=true` (they disappear from the menu), and the
+original file is saved in ~/.local/share/appseal/hidden-entries/<id>/ and restored when protection is turned off.
+Files are not deleted; other tools' entries outside ~/.local/share/applications are not touched.
 """
 import json
 import logging
@@ -20,7 +20,7 @@ OWN_PREFIXES = ("appseal-", paths.APP_ID)
 MAX_SIZE = 256 * 1024
 
 
-# --------------------------------------------------------------- разбор .desktop
+# --------------------------------------------------------------- parsing .desktop
 
 def _main_section_value(text: str, key: str):
     in_main = False
@@ -36,7 +36,7 @@ def _main_section_value(text: str, key: str):
 
 
 def exec_targets(text: str) -> list:
-    """Реальные пути, на которые указывают Exec/TryExec основной секции."""
+    """The real paths that Exec/TryExec of the main section point to."""
     found = []
     for key in ("Exec", "TryExec"):
         value = _main_section_value(text, key)
@@ -56,7 +56,7 @@ def exec_targets(text: str) -> list:
 
 
 def _with_key(text: str, key: str, value: str) -> str:
-    """Текст записи, где в [Desktop Entry] задано key=value (остальное без изменений)."""
+    """The entry text with key=value set in [Desktop Entry] (everything else unchanged)."""
     lines = text.splitlines(keepends=True)
     out, in_main, done, header = [], False, False, None
     for line in lines:
@@ -82,7 +82,7 @@ def _hidden_text(original: str) -> str:
     return _with_key(original, "NoDisplay", "true")
 
 
-# ------------------------------------------------------------------- манифест
+# ------------------------------------------------------------------- manifest
 
 def _manifest_path(app_hash: str) -> pathlib.Path:
     return paths.hidden_entries_dir(app_hash) / "manifest.json"
@@ -100,10 +100,10 @@ def _backup_path(app_hash: str, filename: str) -> pathlib.Path:
     return paths.hidden_entries_dir(app_hash) / (filename + ".orig")
 
 
-# ----------------------------------------------------------------- действия
+# ----------------------------------------------------------------- actions
 
 def find_foreign(infos) -> dict:
-    """{hash приложения: [пути чужих записей]} для записей, чей Exec ведёт на файл приложения."""
+    """{application hash: [paths of other tools' entries]} for entries whose Exec leads to the application's file."""
     wanted = {}
     for info in infos:
         for p in [info["path"], *info.get("copies", [])]:
@@ -130,7 +130,7 @@ def find_foreign(infos) -> dict:
 
 
 def hide_foreign(infos) -> list:
-    """Скрывает чужие записи для переданных приложений. Возвращает список скрытых (новых) записей."""
+    """Hides other tools' entries for the given applications. Returns the list of (newly) hidden entries."""
     newly = []
     for app_hash, entries in find_foreign(infos).items():
         manifest = _load_manifest(app_hash)
@@ -140,10 +140,10 @@ def hide_foreign(infos) -> list:
                 backup = _backup_path(app_hash, entry.name)
                 known = entry.name in manifest and backup.exists()
                 if known and current == _hidden_text(backup.read_text(encoding="utf-8")):
-                    continue                              # уже скрыта нами
+                    continue                              # already hidden by us
                 if _main_section_value(current, "NoDisplay") == "true" and not known:
-                    continue                              # скрыта пользователем/программой — не наше дело
-                paths.atomic_write(backup, current)       # свежий оригинал (запись могли пересоздать)
+                    continue                              # hidden by the user or another program: not our business
+                paths.atomic_write(backup, current)       # a fresh original (the entry may have been recreated)
                 manifest[entry.name] = {"original": str(entry)}
                 paths.atomic_write(_manifest_path(app_hash), json.dumps(manifest, indent=2, ensure_ascii=False))
                 paths.atomic_write(entry, _hidden_text(current))
@@ -154,7 +154,7 @@ def hide_foreign(infos) -> list:
 
 
 def restore(app_hash: str) -> list:
-    """Возвращает скрытые записи приложения. Если запись с тех пор изменили или удалили — не трогает."""
+    """Restores an application's hidden entries. If an entry has been changed or deleted since, it is left alone."""
     restored = []
     for name in list(_load_manifest(app_hash)):
         entry = paths.desktop_dir() / name
