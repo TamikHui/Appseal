@@ -1,27 +1,29 @@
-# Инструкция по сборке Appseal
+# Appseal build guide
 
-Appseal собирается как Flatpak. Поддерживаются `x86_64` и `aarch64` (ARM64): пакет собирается под архитектуру машины, на которой запущена сборка. GitHub Actions собирает оба варианта на «родных» раннерах и сохраняет пакеты `.flatpak` как артефакты запуска.
+**English** · [Русский](BUILDING.ru.md)
 
-## Сборка в системном терминале
+Appseal is built as a Flatpak. `x86_64` and `aarch64` (ARM64) are supported: the package is built for the architecture of the machine that runs the build. GitHub Actions builds both variants on native runners and saves the `.flatpak` packages as run artifacts.
 
-Используйте обычный системный терминал, а не терминал внутри Flatpak-версии редактора (например, VS Code): в такой песочнице нет доступа к `flatpak-builder` и системным инструментам.
+## Building in a system terminal
 
-### 1. Откройте системный терминал
-Например:
+Use a regular system terminal, not the terminal inside a Flatpak build of an editor (for example, VS Code): that sandbox has no access to `flatpak-builder` or to system tools.
+
+### 1. Open a system terminal
+For example:
 - GNOME Terminal
 - Konsole
-- или нажмите `Ctrl+Alt+T`
+- or press `Ctrl+Alt+T`
 
-### 2. Установите flatpak-builder (если еще не установлен)
+### 2. Install flatpak-builder (if it is not installed yet)
 
 #### Fedora / Fedora Silverblue
 ```bash
-# Обычная Fedora
+# Regular Fedora
 sudo dnf install flatpak-builder
 
 # Fedora Silverblue/Kinoite (immutable)
 rpm-ostree install flatpak-builder
-# После установки перезагрузитесь
+# Reboot after the installation
 ```
 
 #### Ubuntu / Debian
@@ -34,188 +36,187 @@ sudo apt install flatpak-builder
 sudo pacman -S flatpak-builder
 ```
 
-### 3. Соберите проект
+### 3. Build the project
 
-Короче: `./build.sh` (сборка и установка без тестов), `./build.sh run`, `./build.sh check` (сначала тесты, затем сборка), `./build.sh test`, `./build.sh clean`. То же вручную:
+In short: `./build.sh` (build and install without tests), `./build.sh run`, `./build.sh check` (tests first, then build), `./build.sh test`, `./build.sh clean`. The same by hand:
 ```bash
 cd Appseal
 
-# Удалите старую сборку
+# Remove the old build
 rm -rf build-dir .flatpak-builder
 
-# Соберите и установите
+# Build and install
 flatpak-builder --user --install --force-clean build-dir io.github.tamikhui.Appseal.json
 ```
 
-Сборка займет 2-5 минут при первом запуске (качает зависимости).
+The first build takes 2-5 minutes (it downloads dependencies).
 
-### 4. Запустите приложение
+### 4. Run the application
 ```bash
 flatpak run io.github.tamikhui.Appseal
 ```
 
-### 5. Проверьте результат
+### 5. Check the result
 
-#### Тест 1: Проверка текущих .desktop файлов
+#### Test 1: Check the current .desktop files
 ```bash
 cd Appseal
 python3 tools/cleanup_entries.py
 ```
 
-#### Тест 2: Проверка поведения при перемещении
-1. Добавьте любой AppImage через Appseal
-2. Настройте для него права доступа (например, включите доступ к `/home`)
-3. **Переместите** этот AppImage в другую папку:
+#### Test 2: Check the behavior when an AppImage is moved
+1. Add any AppImage through Appseal
+2. Set its permissions (for example, enable access to `/home`)
+3. **Move** this AppImage to another folder:
    ```bash
-   # Пример
+   # Example
    mv ~/Downloads/MyApp.AppImage ~/Applications/
    ```
-4. Перезапустите Appseal
-5. **Ожидаемый результат**:
-   - ✅ Приложение отображается с **теми же настройками**
-   - ✅ Новый путь показывается правильно
-   - ✅ **Нет дубликата** в списке
+4. Restart Appseal
+5. **Expected result**:
+   - ✅ The application appears with the **same settings**
+   - ✅ The new path is shown correctly
+   - ✅ **No duplicate** in the list
 
-#### Тест 3: Проверка логики хеширования
+#### Test 3: Check the hashing logic
 ```bash
 cd Appseal
 python3 -m unittest discover -s tests -v
 ```
 
-## Выпуск для вкладки Releases
+## Publishing a release (Releases tab)
 
-Пакеты `.flatpak` для обеих архитектур собирает GitHub Actions (`.github/workflows/release.yml`) на «родных» раннерах, без эмуляции:
+The `.flatpak` packages for both architectures are built by GitHub Actions (`.github/workflows/release.yml`) on native runners, without emulation:
 
 ```bash
 git tag v1.0.1
 git push origin v1.0.1
 ```
 
-Через несколько минут во вкладке Releases появятся:
+A few minutes later the Releases tab will contain:
 
-- `appseal-1.0.1-x86_64.flatpak` — обычные ПК и ноутбуки;
-- `appseal-1.0.1-aarch64.flatpak` — ARM64 (Raspberry Pi, телефоны, ноутбуки на ARM);
-- `SHA256SUMS` — контрольные суммы.
+- `appseal-1.0.1-x86_64.flatpak` — regular PCs and laptops;
+- `appseal-1.0.1-aarch64.flatpak` — ARM64 (Raspberry Pi, phones, ARM laptops);
+- `SHA256SUMS` — checksums.
 
-Описание релиза берётся из раздела `## [1.0.0]` файла `CHANGELOG.md`. Версия в теге должна совпадать с `version` в `meson.build` (иначе в логе будет предупреждение). Повторный запуск для готового тега: Actions → release → Run workflow.
+The release description is taken from the `## [1.0.0]` section of `CHANGELOG.md`. The version in the tag must match `version` in `meson.build` (otherwise the log shows a warning). To run the workflow again for an existing tag: Actions → release → Run workflow.
 
-Установка пакета: `flatpak install --user ./appseal-1.0.1-x86_64.flatpak`. Пакет собирается с `--runtime-repo`, поэтому Flatpak сам предложит добавить Flathub и скачать среду GNOME.
+Installing a package: `flatpak install --user ./appseal-1.0.1-x86_64.flatpak`. The package is built with `--runtime-repo`, so Flatpak offers to add Flathub and download the GNOME runtime by itself.
 
-Локально (под архитектуру своего компьютера): `tools/make-bundle.sh`, результат лежит в `dist/`. Для другой архитектуры: `tools/make-bundle.sh aarch64` (нужны `qemu-user-static` и среда GNOME для этой архитектуры, сборка медленная).
+Locally (for your computer's architecture): `tools/make-bundle.sh`, the result is placed in `dist/`. For another architecture: `tools/make-bundle.sh aarch64` (needs `qemu-user-static` and the GNOME runtime for that architecture; the build is slow).
 
-## Альтернатива: сборка через Meson (для разработки)
+## Alternative: building with Meson (for development)
 
-Если нужна быстрая итерация без Flatpak:
+If you need fast iteration without Flatpak:
 
 ```bash
-# Установите зависимости
+# Install the dependencies
 sudo dnf install meson ninja-build gettext python3-gobject gtk4 libadwaita
 
-# Соберите
+# Build
 cd Appseal
 meson setup builddir
 meson compile -C builddir
 
-# Установите локально
+# Install locally
 meson install -C builddir --destdir=/tmp/appseal-test
 
-# Запустите
+# Run
 APPSEAL_LOCALEDIR=builddir/po python3 src/appseal.py
 ```
 
-Без `APPSEAL_LOCALEDIR` запуск из исходников идёт на английском: каталоги переводов (`.mo`) собираются Meson и лежат в `builddir/po/<язык>/LC_MESSAGES/`. Язык можно задать и на один запуск, например `LANGUAGE=ja LANG=ja_JP.UTF-8`. Для сборки нужен GNU gettext (`msgfmt`, `xgettext`) и, для метаданных, правила `metainfo.its` из пакета `appstream`.
+Without `APPSEAL_LOCALEDIR`, running from source uses English: the translation catalogs (`.mo`) are built by Meson and live in `builddir/po/<language>/LC_MESSAGES/`. You can also set the language for a single run, for example `LANGUAGE=ja LANG=ja_JP.UTF-8`. The build needs GNU gettext (`msgfmt`, `xgettext`) and, for the metadata, the `metainfo.its` rules from the `appstream` package.
 
-**Внимание**: При запуске через Python напрямую могут не работать некоторые функции (иконки, интеграция с системой).
+**Note**: When run directly through Python, some features may not work (icons, system integration).
 
-## Как определяется приложение (актуально)
+## How an application is identified (current)
 
-Идентификатор не зависит ни от пути, ни от версии, ни от размера файла. Из имени файла
-убираются версия, архитектура и служебные слова (`Obsidian-1.5.3-x86_64.AppImage` → `obsidian`),
-и от получившегося имени берётся `sha256("v2:" + имя)[:16]`. Поэтому:
+The identifier does not depend on the path, the version or the file size. The version, architecture and service words are stripped from the file name
+(`Obsidian-1.5.3-x86_64.AppImage` → `obsidian`), and the identifier is `sha256("v2:" + name)[:16]` of the resulting name. Therefore:
 
-- перемещение файла не создаёт дубликат записи в меню, настройки сохраняются;
-- обновление до новой версии сохраняет настройки, обёртка и запись меню обновляются сами;
-- копии одного приложения в разных папках показываются одной записью.
+- moving a file does not create a duplicate menu entry, and the settings are kept;
+- updating to a new version keeps the settings, and the wrapper and the menu entry are updated automatically;
+- copies of the same application in different folders are shown as one entry.
 
-Старые профили (по имени и размеру) переносятся автоматически, исходный файл сохраняется как `*.migrated`,
-личная домашняя папка приложения переезжает на новый идентификатор.
+Old profiles (by name and size) are migrated automatically, the original file is kept as `*.migrated`,
+and the application's private home folder moves to the new identifier.
 
-Ограничение: идентичность определяется именем файла, а не содержимым — любой файл с тем же именем
-без версии наследует профиль и личные данные этого приложения.
+Limitation: the identity is determined by the file name, not by the content — any file with the same name
+without a version inherits the profile and the private data of that application.
 
-## Устранение проблем
+## Troubleshooting
 
 ### flatpak-builder: command not found
-Установите через пакетный менеджер (см. раздел 2)
+Install it with your package manager (see step 2).
 
-### Permission denied при сборке
-Добавьте `--user` флаг (уже есть в команде выше)
+### Permission denied during the build
+Add the `--user` flag (it is already in the command above).
 
-### Старые дубликаты остались
+### Old duplicates are still there
 ```bash
-# Посмотрите список
+# See the list
 ls ~/.local/share/applications/appseal-*.desktop
 
-# Удалите все старые записи
+# Remove all old entries
 rm ~/.local/share/applications/appseal-*.desktop
 
-# Перезапустите Appseal — он создаст новые записи с правильными ID
+# Restart Appseal — it will create new entries with the correct IDs
 flatpak run io.github.tamikhui.Appseal
 ```
 
-### Приложение не видит AppImage после перемещения
-Убедитесь, что новая папка входит в список поиска:
+### The application does not see an AppImage after it was moved
+Make sure the new folder is in the search list:
 - `~/AppImages`
 - `~/Applications`
-- `~/Downloads` (или локализованная папка загрузок)
+- `~/Downloads` (or the localized downloads folder)
 - `~/.local/bin`
 
-Другие папки добавляются в окне Appseal: «Все AppImage» → «Папки поиска AppImage».
+Other folders are added in the Appseal window: "All AppImages" → "AppImage search folders".
 
-## Статус изменений (историческая заметка)
+## Change status (historical note)
 
-✅ **Код изменен**: `src/appimage_manager.py`  
-✅ **Тесты созданы**: `tests/test_appseal.py`, `tools/cleanup_entries.py`  
-✅ **Документация**: `history/PERSISTENCE_FIX.md`, `BUILDING.md`  
-⏳ **Требуется**: Пересборка в системном терминале  
-⏳ **Требуется**: Тестирование на реальных AppImage
+✅ **Code changed**: `src/appimage_manager.py`  
+✅ **Tests created**: `tests/test_appseal.py`, `tools/cleanup_entries.py`  
+✅ **Documentation**: `history/PERSISTENCE_FIX.md`, `BUILDING.md`  
+⏳ **Required**: Rebuild in a system terminal  
+⏳ **Required**: Testing on real AppImages
 
-## Зависимости и тесты
+## Dependencies and tests
 
-- Обязательно на **хосте**: `bubblewrap`, `bash`. Для запуска из Flatpak — `flatpak-spawn` (есть в песочнице).
-- Необязательно, но нужно для фильтрации D-Bus: `xdg-dbus-proxy` (`dnf install xdg-dbus-proxy` / `apt install xdg-dbus-proxy`). Без него разделы D-Bus в окне отключены, а шины пробрасываются целиком или не пробрасываются вовсе.
-- Для назначения Appseal обработчиком AppImage: `xdg-utils` (`xdg-mime`).
+- Required on the **host**: `bubblewrap`, `bash`. To run from Flatpak: `flatpak-spawn` (available in the sandbox).
+- Optional, but needed for D-Bus filtering: `xdg-dbus-proxy` (`dnf install xdg-dbus-proxy` / `apt install xdg-dbus-proxy`). Without it, the D-Bus sections in the window are disabled, and buses are passed through entirely or not at all.
+- To make Appseal the AppImage handler: `xdg-utils` (`xdg-mime`).
 
 ```bash
-python3 -m unittest discover -s tests -v                    # бэкенд
-xvfb-run -a python3 -m unittest tests/test_gui.py -v        # окно (нужны GTK 4, libadwaita, PyGObject)
+python3 -m unittest discover -s tests -v                    # backend
+xvfb-run -a python3 -m unittest tests/test_gui.py -v        # window (needs GTK 4, libadwaita, PyGObject)
 meson setup _build && meson test -C _build
 ```
 
-## Известные ограничения
+## Known limitations
 
-- Прямой запуск `./App.AppImage` из терминала или файлового менеджера обходит Appseal; песочница действует только при запуске через меню, `appseal --run` или назначенный обработчик MIME.
-- seccomp не блокирует `ptrace` и `io_uring`; фильтр дополняет, но не заменяет изоляцию пространств имён.
-- При включённой сети абстрактные unix‑сокеты хоста доступны (общий сетевой namespace).
-- Доступ к X11 даёт приложению возможность читать ввод других X11‑клиентов; для изоляции используйте Wayland.
-- Значения по умолчанию строгие в главном: у приложения **приватный HOME** (`~/.local/share/appseal/appdata/<id>`), доступна только папка «Загрузки», шина D-Bus закрыта, открыть файл можно через портал выбора файлов или передав его приложению (двойной щелчок, «Открыть с помощью», перетаскивание на ярлык). Мягкими остаются сеть, X11/Wayland, звук, GPU и полный `/etc` (иначе многие приложения не запустятся); «Строгий /etc» включается вручную.
-- Портал выбора файлов работает только при запущенном документном портале (`xdg-document-portal`, есть в GNOME/KDE с `xdg-desktop-portal`) и установленном `xdg-dbus-proxy`. Приложение должно само использовать портал: GTK и часть Electron делают это по `GTK_USE_PORTAL=1` (Appseal его выставляет); программы, показывающие собственный диалог файлов, увидят только приватный HOME — для них включите «Домашняя папка» или добавьте папку вручную. Работа портала проверена на сборке `/.flatpak-info` и `bwrapinfo.json` по исходникам `xdg-desktop-portal`, но не на настоящем рабочем столе.
-- Закрытый по умолчанию HOME означает: приложение, привыкшее к файлам в `~` (модели ComfyUI, настройки в `~/.config/<App>`), после обновления Appseal видит пустой профиль. Включите «Домашняя папка» для него или скопируйте нужное в `~/.local/share/appseal/appdata/<id>`.
-- Работа с GPU, камерой, USB, настоящими порталами и внутри настоящего Flatpak проверена только по построенным командам, не на реальном железе.
-- Идентичность приложения — имя файла без версии: любой файл с тем же именем (например, `obsidian-*.AppImage` из «Загрузок») получает профиль и личный HOME этого приложения. Проверка по содержимому не делается.
-- seccomp отвечает EPERM на все вызовы 32‑битного ABI (ia32) и блокирует `modify_ldt`, поэтому 32‑битные помощники внутри AppImage и сборки на Wine могут не работать.
-- Профиль с неизвестной версией формата сохраняется как `*.unsupported-<время>`, а приложение временно работает с настройками по умолчанию.
-- Скрываются только записи в `~/.local/share/applications`, чей `Exec` ведёт на тот же AppImage. Системные записи, записи Flatpak и запуск файла двойным щелчком (без назначенного обработчика) не затрагиваются. Оригинальный AppImage удалять нельзя: обёртка запускает именно его.
-- Временные файлы (`/var/tmp`, распаковка AppImage) лежат в `~/.cache/appseal/tmp/<PID>` на диске; `/tmp` остаётся в памяти. Если приложение игнорирует `TMPDIR` и пишет прямо в `/tmp`, оно по-прежнему использует память. Свободное место нужно примерно по размеру распакованного образа на каждый запущенный экземпляр.
-- Автозащита срабатывает при запуске окна и по `appseal --sync`. Если AppImage положили, пока Appseal закрыт, запись появится при следующем запуске окна или `--sync` (его можно поставить в автозапуск сеанса).
+- Launching `./App.AppImage` directly from a terminal or a file manager bypasses Appseal; the sandbox applies only when launching through the menu, `appseal --run` or the assigned MIME handler.
+- seccomp does not block `ptrace` and `io_uring`; the filter complements namespace isolation but does not replace it.
+- While the network is enabled, the host's abstract unix sockets are reachable (shared network namespace).
+- X11 access lets an application read the input of other X11 clients; use Wayland for isolation.
+- The defaults are strict where it matters most: the application gets a **private HOME** (`~/.local/share/appseal/appdata/<id>`), only the Downloads folder is available, the D-Bus bus is closed, and a file can be opened through the file chooser portal or by passing it to the application (double click, "Open With", dragging onto the launcher). Network, X11/Wayland, audio, GPU and the full `/etc` stay permissive (many applications would not start otherwise); "Strict /etc" is enabled manually.
+- The file chooser portal works only when the document portal (`xdg-document-portal`, present in GNOME/KDE with `xdg-desktop-portal`) is running and `xdg-dbus-proxy` is installed. The application must use the portal itself: GTK and some Electron apps do so with `GTK_USE_PORTAL=1` (Appseal sets it); programs that show their own file dialog will see only the private HOME — enable "Home folder" for them or add a folder manually. The portal's operation was verified by building `/.flatpak-info` and `bwrapinfo.json` from the `xdg-desktop-portal` sources, but not on a real desktop.
+- A closed HOME by default means that an application used to keeping files in `~` (ComfyUI models, settings in `~/.config/<App>`) sees an empty profile after Appseal is updated. Enable "Home folder" for it or copy what you need to `~/.local/share/appseal/appdata/<id>`.
+- GPU, camera, USB, real portals and operation inside a real Flatpak were verified only against the generated commands, not on real hardware.
+- The application's identity is its file name without the version: any file with the same name (for example, `obsidian-*.AppImage` from Downloads) gets the profile and the private HOME of that application. The content is not checked.
+- seccomp answers EPERM to all calls of the 32-bit ABI (ia32) and blocks `modify_ldt`, so 32-bit helpers inside an AppImage and Wine-based builds may not work.
+- A profile with an unknown format version is kept as `*.unsupported-<time>`, and the application temporarily works with the default settings.
+- Only entries in `~/.local/share/applications` whose `Exec` leads to the same AppImage are hidden. System entries, Flatpak entries and launching a file by double click (without an assigned handler) are not affected. Do not delete the original AppImage: the wrapper launches exactly that file.
+- Temporary files (`/var/tmp`, AppImage extraction) are placed on disk in `~/.cache/appseal/tmp/<PID>`; `/tmp` stays in memory. If an application ignores `TMPDIR` and writes straight to `/tmp`, it still uses memory. You need free space of roughly the size of the unpacked image for each running instance.
+- Auto-protection runs when the window starts and with `appseal --sync`. If an AppImage is added while Appseal is closed, its entry appears the next time the window starts or `--sync` runs (it can be added to session autostart).
 
-## Диагностика «окно не открывается в песочнице»
+## Diagnostics: "the window does not open in the sandbox"
 
-В обычном терминале на хосте (не внутри Flatpak):
+In a regular terminal on the host (not inside Flatpak):
 
 ```bash
-python3 tools/diagnose.py                          # проба дисплея внутри песочницы
-python3 tools/diagnose.py ~/AppImages/App.AppImage # плюс запуск самого AppImage (окна могут мигнуть)
+python3 tools/diagnose.py                          # display probe inside the sandbox
+python3 tools/diagnose.py ~/AppImages/App.AppImage # plus launching the AppImage itself (windows may flash)
 ```
 
-Скрипт прогоняет 10 вариантов песочницы (без seccomp, только X11, только Wayland, без сети, без домашней папки, без `--unshare-ipc/pid`, без `--new-session`, всё выключено) и показывает, в каком из них дисплей и GTK работают. Ничего не устанавливает и не меняет.
+The script runs 10 sandbox variants (without seccomp, X11 only, Wayland only, without network, without the home folder, without `--unshare-ipc/pid`, without `--new-session`, everything off) and shows in which of them the display and GTK work. It installs and changes nothing.
