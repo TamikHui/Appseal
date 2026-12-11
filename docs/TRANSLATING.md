@@ -1,35 +1,33 @@
-# Переводы / Translating
+# Translating
 
-*English summary: strings in the code are English and wrapped in `_()`; translations live in `po/<lang>.po`. Edit the `.po` file for your language (keep `{placeholders}` unchanged, no `<`, `>` or `&`), run `meson compile -C builddir appseal-update-po`, and open a pull request.*
+The source language of the strings in the code is English; translations live in `po/`.
 
-Исходный язык строк в коде — английский, переводы лежат в `po/`.
+## What is where
 
-## Что где
+- `po/LINGUAS` — the list of languages (except English: it has no separate file).
+- `po/POTFILES.in` — the files the strings are extracted from (`src/*.py`, `data/*.in`).
+- `po/appseal.pot` — the template; `po/<language>.po` — the translations.
+- `src/i18n.py` — the list of languages with their names in their own language (`LANGUAGES`), choosing the language from the system settings, and the functions `_()`, `N_()`, `C_()`.
 
-- `po/LINGUAS` — список языков (кроме английского: у него нет отдельного файла).
-- `po/POTFILES.in` — файлы, из которых берутся строки (`src/*.py`, `data/*.in`).
-- `po/appseal.pot` — шаблон; `po/<язык>.po` — переводы.
-- `src/i18n.py` — список языков с названиями на них самих (`LANGUAGES`), выбор языка по системе, функции `_()`, `N_()`, `C_()`.
+## How to edit a translation
 
-## Как править перевод
+1. Open `po/<language>.po` and fix the `msgstr`. Keep placeholders such as `{path}`, `{count}`, `{error}` as they are: you may change their order, but not their names.
+2. Translations must not contain the characters `<`, `>` and `&`: toasts and labels are parsed as Pango markup.
+3. Strings with `msgctxt "size unit"` are size units (byte, KB, MB, GB).
+4. Check the file: `msgfmt -c --statistics -o /dev/null po/<language>.po`.
+5. Run `python3 -m unittest tests.test_i18n`: it checks that the catalog is complete and that the placeholders match.
 
-1. Откройте `po/<язык>.po` и исправьте `msgstr`. Подстановки вида `{path}`, `{count}`, `{error}` оставляйте как есть: можно менять их порядок, но не имена.
-2. В переводах не должно быть символов `<`, `>` и `&`: тосты и подписи разбирают разметку Pango.
-3. Строки с `msgctxt "size unit"` — единицы размера (байт, КБ, МБ, ГБ).
-4. Проверьте: `msgfmt -c --statistics -o /dev/null po/<язык>.po`.
-5. Запустите `python3 -m unittest tests.test_i18n`: он проверит полноту каталога и совпадение подстановок.
+## How to add a language
 
-## Как добавить язык
+1. Add the code to `po/LINGUAS` and to `LANGUAGES` in `src/i18n.py` (the language name is written in that language). For right-to-left scripts, also add the code to `RTL_LANGUAGES`.
+2. Run `msginit --no-translator -l <code> -i po/appseal.pot -o po/<code>.po` and translate all the strings.
+3. If the language has regional variants, add a mapping to `_ALIASES` when needed (like `zh_HK` → `zh_TW`).
+4. Update the list in `tests/test_i18n.py` (`test_every_requested_language_is_present`).
 
-1. Добавьте код в `po/LINGUAS` и в `LANGUAGES` в `src/i18n.py` (название языка — на нём самом). Для письма справа налево добавьте код в `RTL_LANGUAGES`.
-2. `msginit --no-translator -l <код> -i po/appseal.pot -o po/<код>.po` и переведите все строки.
-3. Если у языка есть региональные варианты, при необходимости добавьте соответствие в `_ALIASES` (как `zh_HK` → `zh_TW`).
-4. Обновите список в `tests/test_i18n.py` (`test_every_requested_language_is_present`).
+## How to add strings to the code
 
-## Как добавлять строки в код
-
-- Пишите по-английски и оборачивайте в `_("...")`. Подстановки — через `{имя}` и `.format(...)`, не через f-строки: f-строку перевести нельзя.
-- Для таблиц на уровне модуля (как `SWITCHES` и `GROUPS` в `window.py`) используйте `N_("...")`, а перевод делайте там, где строка попадает в виджет: `_(title)`.
-- Не присваивайте имя `_` (ни `for x, _ in …`, ни `_, y = …`): внутри такой функции `_()` перестаёт быть переводом. Берите `_unused` или `_rest`. Это проверяет `tests/test_i18n.py`.
-- После изменений обновите шаблон и каталоги: `meson compile -C builddir appseal-pot appseal-update-po`. Тест `test_pot_is_up_to_date_with_sources` напомнит, если шаблон устарел.
-- Отчёт `--diagnose`, журналы и тексты в скриптах-обёртках (`sandbox.py`) пока не переводятся.
+- Write them in English and wrap them in `_("...")`. Use `{name}` placeholders with `.format(...)`, not f-strings: an f-string cannot be translated.
+- For module-level tables (like `SWITCHES` and `GROUPS` in `window.py`), use `N_("...")` and translate where the string ends up in a widget: `_(title)`.
+- Never assign to the name `_` (neither `for x, _ in …` nor `_, y = …`): inside such a function, `_()` stops being the translation function. Use `_unused` or `_rest` instead. `tests/test_i18n.py` checks this.
+- After making changes, update the template and the catalogs: `meson compile -C builddir appseal-pot appseal-update-po`. The test `test_pot_is_up_to_date_with_sources` will remind you if the template is out of date.
+- The `--diagnose` report, the logs and the texts in the wrapper scripts (`sandbox.py`) are not translated yet.
