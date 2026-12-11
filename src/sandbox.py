@@ -44,7 +44,7 @@ PORTALS = (
     ("portal_filechooser", "org.freedesktop.portal.FileChooser"),
 )
 PORTAL_BUS_NAME = "org.freedesktop.portal.Desktop"
-# «Показать в папке»: файловый менеджер хоста (Nautilus, Dolphin…) сам владеет этим именем на сессионной шине.
+# "Show in folder": the host's file manager (Nautilus, Dolphin…) owns this name on the session bus itself.
 FILE_MANAGER_BUS_NAME = "org.freedesktop.FileManager1"
 NO_SESSION_BUS = "unix:path=/run/appseal-no-session-bus"
 
