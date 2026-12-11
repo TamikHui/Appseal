@@ -1,7 +1,7 @@
-"""Единое место для путей Appseal.
+"""A single place for Appseal's paths.
 
-HOME вычисляется в момент вызова (а не при импорте), поэтому модули
-легко тестировать с подменённым HOME.
+HOME is computed at call time (not at import time), so the modules
+are easy to test with a substituted HOME.
 """
 import os
 import pathlib
@@ -27,7 +27,7 @@ def global_profile_path() -> pathlib.Path:
 
 
 def meta_dir(app_hash: str) -> pathlib.Path:
-    """Кэш имени и значка, извлечённых из AppImage."""
+    """The cache of the name and icon extracted from an AppImage."""
     return cache_dir() / "meta" / app_hash
 
 
@@ -44,12 +44,12 @@ def run_script_path(app_hash: str) -> pathlib.Path:
 
 
 def appdata_dir(app_hash: str) -> pathlib.Path:
-    """Приватный HOME приложения, когда доступ к домашней папке выключен."""
+    """The application's private HOME, used when access to the home folder is off."""
     return home() / ".local/share/appseal/appdata" / app_hash
 
 
 def hidden_entries_dir(app_hash: str) -> pathlib.Path:
-    """Резервные копии чужих записей меню, которые Appseal скрыл (чтобы вернуть как было)."""
+    """Backups of other tools' menu entries that Appseal has hidden (so they can be restored as they were)."""
     return home() / ".local/share/appseal/hidden-entries" / app_hash
 
 
@@ -62,7 +62,7 @@ def wrapper_dir() -> pathlib.Path:
 
 
 def desktop_dir() -> pathlib.Path:
-    # Намеренно не XDG_DATA_HOME: внутри Flatpak он указывает на ~/.var/app/...
+    # Deliberately not XDG_DATA_HOME: inside Flatpak it points to ~/.var/app/...
     return home() / ".local/share/applications"
 
 
@@ -71,7 +71,7 @@ def is_flatpak() -> bool:
 
 
 def atomic_write(path: pathlib.Path, text: str, mode: int = None) -> None:
-    """Запись через временный файл + rename: при сбое старый файл остаётся целым."""
+    """Write through a temporary file + rename: if something fails, the old file stays intact."""
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=path.name + ".", suffix=".tmp")
     try:
