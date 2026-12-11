@@ -12,7 +12,7 @@ from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 try:
     gi.require_version("GdkPixbuf", "2.0")
     from gi.repository import GdkPixbuf
-except (ValueError, ImportError):  # без GdkPixbuf остаются стандартные значки
+except (ValueError, ImportError):  # without GdkPixbuf the standard icons remain
     GdkPixbuf = None
 
 import appimage_meta  # noqa: E402
@@ -31,7 +31,7 @@ log = logging.getLogger(__name__)
 
 
 def _dir_size(path, limit=200_000):
-    """Размер каталога в байтах (обход не дольше `limit` записей)."""
+    """The size of a directory in bytes (the walk stops after `limit` entries)."""
     total = seen = 0
     for root, dirs, files in os.walk(path):
         for name in files:
@@ -55,7 +55,7 @@ def _human_size(n):
 SAVE_DELAY_MS = 350
 DEFAULT_ICON = "application-x-executable-symbolic"
 
-# (поле, группа, заголовок, подзаголовок)
+# (field, group, title, subtitle)
 SWITCHES = [
     ("filesystem_home", "fs", N_("Home folder"), N_("The whole ~. Off (default): the app gets its own private HOME and receives files through the file chooser dialog")),
     ("filesystem_downloads", "fs", N_("Downloads"), N_("XDG downloads folder (follows the system language)")),
@@ -103,8 +103,8 @@ def _scaled_texture(path, size=64):
         return None
 
 
-# Адаптивность: ниже этой ширины боковая панель и настройки показываются по очереди (как на телефоне).
-# Минимальный размер окна — 360×294: столько у самых узких телефонов и по рекомендациям GNOME HIG.
+# Adaptivity: below this width the sidebar and the settings are shown one at a time (as on a phone).
+# The minimum window size is 360×294: that is the width of the narrowest phones and what the GNOME HIG recommends.
 COLLAPSE_CONDITION = "max-width: 550sp"
 MIN_WIDTH, MIN_HEIGHT = 360, 294
 
@@ -117,11 +117,11 @@ class AppsealWindow(Adw.ApplicationWindow):
         self.set_default_size(980, 680)
         self.set_size_request(MIN_WIDTH, MIN_HEIGHT)
         self.set_title("Appseal")
-        self._infos = []              # найденные AppImage
+        self._infos = []              # the AppImages found
         self._target = None           # None | ("global",) | ("app", info)
-        self._overrides = {}          # переопределения выбранного слоя (меняются на месте)
-        self._parent = Permissions()  # итоговые права слоя ниже (для отображения унаследованного)
-        self._loading = False         # true, пока виджеты заполняются из профиля
+        self._overrides = {}          # overrides of the selected layer (changed in place)
+        self._parent = Permissions()  # effective permissions of the layer below (to show inherited values)
+        self._loading = False         # true while the widgets are being filled from the profile
         self._save_timer = None
         self._meta_generation = 0
         self._switches, self._undo, self._lists = {}, {}, {}
@@ -133,11 +133,11 @@ class AppsealWindow(Adw.ApplicationWindow):
 
     def _build_ui(self):
         self.toasts = Adw.ToastOverlay()
-        # show_content=False: на узком экране сначала виден список; на широком параметр ни на что не влияет
+        # show_content=False: on a narrow screen the list is visible first; on a wide one the parameter has no effect
         self.split = split = Adw.NavigationSplitView(show_content=False, min_sidebar_width=260,
                                                      max_sidebar_width=360)
 
-        # боковая панель: поиск + список
+        # sidebar: search + list
         sidebar = Adw.NavigationPage(title="AppImage")
         stb = Adw.ToolbarView()
         sheader = Adw.HeaderBar()
@@ -150,8 +150,8 @@ class AppsealWindow(Adw.ApplicationWindow):
         self.app_list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE, css_classes=["navigation-sidebar"])
         self.app_list.set_filter_func(self._filter_row)
         self.app_list.connect("row-selected", self._on_row_selected)
-        # переход к настройкам — только по нажатию, а не при программном выборе строки; повторное нажатие
-        # на уже выбранную строку (после «Назад») тоже должно открывать настройки
+        # go to the settings only on a tap, not when a row is selected programmatically; tapping
+        # an already selected row (after "Back") must open the settings too
         self.app_list.connect("row-activated", lambda *_: self.split.set_show_content(True))
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         box.append(self.search)
@@ -159,7 +159,7 @@ class AppsealWindow(Adw.ApplicationWindow):
         stb.set_content(box)
         sidebar.set_child(stb)
 
-        # содержимое: заглушка или настройки
+        # content: a placeholder or the settings
         self.content_page = Adw.NavigationPage(title=_("Permissions"))
         ctb = Adw.ToolbarView()
         cheader = Adw.HeaderBar()
@@ -189,7 +189,7 @@ class AppsealWindow(Adw.ApplicationWindow):
     def _make_prefs_page(self):
         page = Adw.PreferencesPage()
 
-        # --- только для приложения: файл, интеграция, запуск ---
+        # --- application only: file, integration, launch ---
         self.g_app = Adw.PreferencesGroup(title=_("Application"))
         self.row_file = Adw.ActionRow(title=_("File"), subtitle_selectable=True, subtitle_lines=2)
         self.sw_integrate = Adw.SwitchRow(title=_("Sandbox in the applications menu"))
@@ -212,7 +212,7 @@ class AppsealWindow(Adw.ApplicationWindow):
             self.g_app.add(r)
         page.add(self.g_app)
 
-        # --- только для общих настроек: файловый менеджер ---
+        # --- shared settings only: auto-protection, file handler, language ---
         self.g_global = Adw.PreferencesGroup(
             title=_("Shared settings"),
             description=_("Apply to all AppImages; an app’s own settings override them."))
@@ -231,7 +231,7 @@ class AppsealWindow(Adw.ApplicationWindow):
         self.btn_mime.connect("clicked", self._on_set_mime)
         self.row_mime.add_suffix(self.btn_mime)
         self.g_global.add(self.row_mime)
-        # язык: «как в системе» + названия языков на них самих; применяется после перезапуска
+        # language: "System default" + the language names in their own language; applies after a restart
         self._lang_codes = [""] + list(i18n.LANGUAGES)
         self.row_lang = Adw.ComboRow(title=_("Language"), subtitle=_("Takes effect after Appseal is restarted"))
         self.row_lang.set_model(Gtk.StringList.new([_("System default")] + list(i18n.LANGUAGES.values())))
@@ -241,7 +241,7 @@ class AppsealWindow(Adw.ApplicationWindow):
         self.ed_search = editors.make_dir_editor(self._on_search_dirs, self._choose_folder)
         page.add(self.ed_search)
 
-        # --- переключатели и списки ---
+        # --- switches and lists ---
         groups = {}
         for gid, title, desc in GROUPS:
             g = Adw.PreferencesGroup(title=_(title))
@@ -286,7 +286,7 @@ class AppsealWindow(Adw.ApplicationWindow):
         page.add(ed["env_vars"])
         return page
 
-    # ------------------------------------------------------------ список
+    # ------------------------------------------------------------ list
 
     def _filter_row(self, row):
         if getattr(row, "_pinned", False):
@@ -330,7 +330,7 @@ class AppsealWindow(Adw.ApplicationWindow):
                                                selectable=False, activatable=False))
         to_select = g if keep == "global" else None
         for info in self._infos:
-            try:  # перенос профилей со старых ID и починка обёрток переехавших файлов
+            try:  # migrate profiles from old IDs and repair the wrappers of moved files
                 profiles.migrate_legacy(info)
                 profiles.refresh_stale(info)
             except Exception:
@@ -342,7 +342,7 @@ class AppsealWindow(Adw.ApplicationWindow):
         if to_select:
             self.app_list.select_row(to_select)
         else:
-            self.split.set_show_content(False)   # на узком экране не оставлять пустую заглушку
+            self.split.set_show_content(False)   # on a narrow screen, do not leave an empty placeholder
         self._auto_protect()
         self._start_meta_worker()
 
@@ -423,7 +423,7 @@ class AppsealWindow(Adw.ApplicationWindow):
             yield r
             i += 1
 
-    # ------------------------------------------------ имена и значки (фон)
+    # ------------------------------------------------ names and icons (background)
 
     def _start_meta_worker(self):
         self._meta_generation += 1
@@ -455,12 +455,12 @@ class AppsealWindow(Adw.ApplicationWindow):
                     self.content_page.set_title(row._raw_title)
         if meta and sandbox.is_integrated(info["name"], info["hash"]):
             try:
-                profiles.apply(info)      # подтянуть имя и значок в запись меню
+                profiles.apply(info)      # pull the name and icon into the menu entry
             except OSError:
                 log.exception("apply after metadata extraction")
         return False
 
-    # -------------------------------------------------------------- выбор
+    # -------------------------------------------------------------- selection
 
     def _target_key(self):
         if not self._target:
@@ -490,7 +490,7 @@ class AppsealWindow(Adw.ApplicationWindow):
         self.stack.set_visible_child_name("prefs")
 
     def _populate(self):
-        """Заполняет виджеты из self._overrides / self._parent, не вызывая сохранение."""
+        """Fills the widgets from self._overrides / self._parent without triggering a save."""
         is_app = self._target[0] == "app"
         self.g_app.set_visible(is_app)
         self.g_global.set_visible(not is_app)
@@ -552,14 +552,14 @@ class AppsealWindow(Adw.ApplicationWindow):
             self._switches[f].set_sensitive(not home_on)
         self._switches["feature_nested_sandbox"].set_sensitive(self._value("feature_seccomp"))
 
-    # --------------------------------------------------- изменения и сохранение
+    # --------------------------------------------------- changes and saving
 
     def _on_switch(self, row, _pspec, field):
         if self._loading or not self._target:
             return
         value = row.get_active()
         if value == getattr(self._parent, field):
-            # вернули исходное значение — переопределения больше нет, стрелка «сбросить» исчезает
+            # the original value is back: there is no override anymore, and the "reset" arrow disappears
             self._overrides.pop(field, None)
         else:
             self._overrides[field] = value
@@ -600,7 +600,7 @@ class AppsealWindow(Adw.ApplicationWindow):
             self._flush()
 
     def _flush(self):
-        """Записывает профиль и, если интеграция включена, сразу пересоздаёт обёртку."""
+        """Writes the profile and, if integration is on, regenerates the wrapper right away."""
         self._save_timer = None
         if not self._target:
             return False
@@ -622,7 +622,7 @@ class AppsealWindow(Adw.ApplicationWindow):
         self._flush_now()
         return False
 
-    # --------------------------------------------------------------- действия
+    # --------------------------------------------------------------- actions
 
     def _toast(self, text):
         self.toasts.add_toast(Adw.Toast(title=text, timeout=5))
@@ -709,7 +709,7 @@ class AppsealWindow(Adw.ApplicationWindow):
                 _entry, d = profiles.apply(info)
                 self._toast(_("Menu entry created: {name}").format(name=d.name))
             else:
-                settings.set_opted_out(info["hash"], True)       # автоматика больше не включит её сама
+                settings.set_opted_out(info["hash"], True)       # the automation will no longer turn it on by itself
                 profiles.unprotect(info)
                 self._toast(_("Sandbox turned off: the app runs as usual again"))
         except OSError as e:
@@ -793,5 +793,5 @@ class AppsealWindow(Adw.ApplicationWindow):
         dialog.choose(self, None, done)
 
 
-# Совместимость: список полей, которые окно считает логическими переключателями.
+# Compatibility: the list of fields the window treats as boolean switches.
 assert all(f in BOOL_FIELDS for f, *_rest in SWITCHES)
