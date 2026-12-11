@@ -1,9 +1,10 @@
-"""Настройки самой программы (не права приложений).
+"""The program's own settings (not the applications' permissions).
 
-auto_protect — по умолчанию включено: каждый найденный исполняемый AppImage сразу получает
-запись в меню с песочницей. opted_out — приложения, у которых пользователь сам выключил
-защиту; их автоматика больше не трогает. language — язык интерфейса: код из i18n.LANGUAGES
-или пустая строка («как в системе», по умолчанию).
+auto_protect: on by default; every executable AppImage found immediately gets
+a menu entry with a sandbox. opted_out: applications for which the user turned
+protection off themselves; the automation no longer touches them. language: the
+interface language, a code from i18n.LANGUAGES or an empty string ("follow the
+system", the default).
 """
 import json
 
@@ -14,7 +15,7 @@ DEFAULTS = {"auto_protect": True, "opted_out": [], "search_dirs": [], "language"
 
 
 def valid_dir(value) -> bool:
-    """Абсолютный путь или путь от домашней папки (~, ~/…), без переводов строки и NUL."""
+    """An absolute path or a path from the home folder (~, ~/…), without line breaks and NUL."""
     if not isinstance(value, str) or not value or "\n" in value or "\x00" in value:
         return False
     return value.startswith("/") or value == "~" or value.startswith("~/")
@@ -53,7 +54,7 @@ def set_auto_protect(value: bool) -> None:
 
 
 def search_dirs() -> list:
-    """Дополнительные папки, где Appseal ищет AppImage."""
+    """Extra folders where Appseal looks for AppImages."""
     return load()["search_dirs"]
 
 
@@ -64,7 +65,7 @@ def set_search_dirs(dirs) -> None:
 
 
 def language() -> str:
-    """Язык интерфейса: код из i18n.LANGUAGES или "" («как в системе»)."""
+    """The interface language: a code from i18n.LANGUAGES or "" ("follow the system")."""
     return load()["language"]
 
 
