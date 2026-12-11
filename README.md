@@ -1,4 +1,8 @@
-# Appseal
+<p align="center">
+  <img src="data/icons/hicolor/512x512/apps/io.github.tamikhui.Appseal.png" width="128" alt="Appseal icon">
+</p>
+
+<h1 align="center">Appseal</h1>
 
 [![tests](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml/badge.svg)](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml)
 
