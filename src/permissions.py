@@ -1,9 +1,9 @@
-"""Модель разрешений AppImage.
+"""The AppImage permission model.
 
-`Permissions` — итоговый («эффективный») набор прав, по которому строится
-обёртка. Хранятся же не итоговые значения, а только переопределения
-(`overrides`): встроенные значения -> общие настройки (global) -> настройки
-приложения. Хранение — в profiles.py, построение команды bwrap — в sandbox.py.
+`Permissions` is the final ("effective") set of rights from which the
+wrapper is built. What is stored is not the final values but only the overrides
+(`overrides`): built-in values -> shared settings (global) -> the application's
+settings. Storage is in profiles.py, building the bwrap command is in sandbox.py.
 """
 import copy
 import dataclasses
@@ -11,7 +11,7 @@ import re
 from dataclasses import dataclass, field
 
 ENV_NAME_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
-# Имя на шине D-Bus; допускается суффикс «.*» (как в xdg-dbus-proxy).
+# A name on the D-Bus bus; the ".*" suffix is allowed (as in xdg-dbus-proxy).
 DBUS_NAME_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_-]*(\.[A-Za-z0-9_-]+)+(\.\*)?$")
 
 NAME_LIST_FIELDS = ("dbus_session_talk", "dbus_session_own", "dbus_system_talk")
@@ -22,7 +22,7 @@ def valid_dbus_name(name) -> bool:
 
 
 def _clean_custom(value) -> list:
-    """[{"path": "/mnt/data", "mode": "rw"|"ro"}] — всё остальное отбрасываем."""
+    """[{"path": "/mnt/data", "mode": "rw"|"ro"}] — everything else is dropped."""
     out, seen = [], set()
     if not isinstance(value, list):
         return out
@@ -33,7 +33,7 @@ def _clean_custom(value) -> list:
         if not isinstance(path, str) or not path or "\n" in path or "\x00" in path or path in seen:
             continue
         if not (path.startswith("/") or path == "~" or path.startswith("~/")):
-            continue  # относительные пути в песочнице бессмысленны
+            continue  # relative paths make no sense in the sandbox
         seen.add(path)
         out.append({"path": path, "mode": "rw" if item.get("mode") == "rw" else "ro"})
     return out
@@ -60,40 +60,40 @@ def _clean_env(value) -> dict:
 
 @dataclass
 class Permissions:
-    # --- файловая система ---
-    filesystem_home: bool = False       # по умолчанию у приложения свой приватный HOME
+    # --- file system ---
+    filesystem_home: bool = False       # by default the application gets its own private HOME
     filesystem_downloads: bool = True
     filesystem_pictures: bool = False
-    filesystem_videos: bool = False     # нужно приложениям, что сохраняют результат рядом с исходным видео
+    filesystem_videos: bool = False     # needed by applications that save the result next to the source video
     filesystem_music: bool = False
     filesystem_documents: bool = False
     filesystem_custom: list = field(default_factory=list)
-    # --- сеть ---
+    # --- network ---
     network: bool = True
-    # --- сокеты ---
+    # --- sockets ---
     socket_wayland: bool = True
     socket_x11: bool = True
     socket_pulse: bool = True
     socket_pipewire: bool = False
-    # --- устройства ---
+    # --- devices ---
     device_dri: bool = True
     device_kvm: bool = False
     device_usb: bool = False
     device_camera: bool = False
-    # --- шина D-Bus (через xdg-dbus-proxy с фильтрацией) ---
+    # --- the D-Bus bus (through xdg-dbus-proxy with filtering) ---
     dbus_session_talk: list = field(default_factory=list)
     dbus_session_own: list = field(default_factory=list)
     dbus_system_talk: list = field(default_factory=list)
-    portal_settings: bool = False       # тема, светлая/тёмная схема
-    portal_notifications: bool = False  # уведомления
-    portal_openuri: bool = False        # открыть ссылку в браузере хоста
-    portal_filechooser: bool = True     # диалоги «Открыть/Сохранить» через портал: приложение видит только выбранные файлы
-    dbus_filemanager: bool = False      # «Показать в папке»: просьба к файловому менеджеру хоста (org.freedesktop.FileManager1)
-    # --- возможности ---
+    portal_settings: bool = False       # theme, light/dark color scheme
+    portal_notifications: bool = False  # notifications
+    portal_openuri: bool = False        # open a link in the host's browser
+    portal_filechooser: bool = True     # "Open/Save" dialogs through the portal: the application sees only the selected files
+    dbus_filemanager: bool = False      # "Show in folder": a request to the host's file manager (org.freedesktop.FileManager1)
+    # --- features ---
     feature_seccomp: bool = True
-    feature_nested_sandbox: bool = True   # Chromium/Electron строят собственную песочницу
-    feature_strict_etc: bool = False      # вместо всего /etc — только нужные файлы
-    feature_disk_tmp: bool = True         # /var/tmp и распаковка AppImage — на диске, а не в ОЗУ
+    feature_nested_sandbox: bool = True   # Chromium/Electron build their own sandbox
+    feature_strict_etc: bool = False      # only the needed files instead of the whole /etc
+    feature_disk_tmp: bool = True         # /var/tmp and AppImage extraction go on disk, not in RAM
     env_vars: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:
@@ -101,7 +101,7 @@ class Permissions:
 
     @classmethod
     def from_dict(cls, d) -> "Permissions":
-        """Устойчивый разбор: неизвестные ключи и значения неверного типа игнорируются."""
+        """Robust parsing: unknown keys and values of the wrong type are ignored."""
         return apply_overrides(cls(), sanitize_overrides(d))
 
 
@@ -110,7 +110,7 @@ ALL_FIELDS = tuple(f.name for f in dataclasses.fields(Permissions))
 
 
 def sanitize_overrides(d) -> dict:
-    """Оставляет только известные поля с корректными значениями."""
+    """Keeps only the known fields that have valid values."""
     out = {}
     if not isinstance(d, dict):
         return out
@@ -131,8 +131,8 @@ def sanitize_overrides(d) -> dict:
 
 
 def apply_overrides(base: Permissions, overrides: dict) -> Permissions:
-    """Накладывает переопределения на `base`; логические значения заменяются,
-    списки объединяются (папки — по пути, побеждает слой выше), словари дополняются."""
+    """Applies the overrides on top of `base`; boolean values are replaced,
+    lists are merged (folders by path, the higher layer wins), dictionaries are extended."""
     p = copy.deepcopy(base)
     for name, v in sanitize_overrides(overrides).items():
         if name in BOOL_FIELDS:
@@ -151,7 +151,7 @@ def apply_overrides(base: Permissions, overrides: dict) -> Permissions:
 
 
 def diff_from_defaults(p: Permissions) -> dict:
-    """Переопределения, которые превращают встроенные значения в `p`."""
+    """The overrides that turn the built-in values into `p`."""
     defaults = Permissions()
     out = {}
     for name in ALL_FIELDS:
