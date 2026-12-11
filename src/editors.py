@@ -1,4 +1,4 @@
-"""Редакторы списков для окна настроек: папки, переменные окружения, имена D-Bus."""
+"""List editors for the settings window: folders, environment variables, D-Bus names."""
 import os
 import pathlib
 
@@ -14,7 +14,7 @@ from i18n import _  # noqa: E402
 from permissions import ENV_NAME_RE, valid_dbus_name  # noqa: E402
 
 
-# ------------------------------------------------------- разбор введённого
+# ------------------------------------------------------- parsing the input
 
 def parse_dbus_name(text):
     text = text.strip()
@@ -41,7 +41,7 @@ def parse_folder(text):
 
 
 def display_path(path: str) -> str:
-    """Папки внутри HOME сохраняем как ~/..., чтобы профиль не зависел от имени пользователя."""
+    """Folders inside HOME are saved as ~/..., so the profile does not depend on the user name."""
     home = str(pathlib.Path.home())
     if path == home:
         return "~"
@@ -50,14 +50,14 @@ def display_path(path: str) -> str:
     return path
 
 
-# --------------------------------------------------------------- виджет
+# --------------------------------------------------------------- widget
 
 class ListEditor(Adw.PreferencesGroup):
-    """Список записей с полем добавления. Записи из общих настроек показываются, но не правятся.
+    """A list of entries with an add field. Entries from the shared settings are shown but cannot be edited.
 
-    parse(text) -> запись | None; key(запись) -> уникальный ключ; render(запись) -> (заголовок, подзаголовок);
-    on_change(список_своих_записей) вызывается после каждого изменения.
-    Если задан `toggle_mode`, у записи-словаря появляется переключатель «запись разрешена».
+    parse(text) -> entry | None; key(entry) -> a unique key; render(entry) -> (title, subtitle);
+    on_change(list_of_own_entries) is called after every change.
+    If `toggle_mode` is set, a dictionary entry gets an "allow writing" toggle.
     """
 
     def __init__(self, title, description, placeholder, parse, render, on_change,
@@ -79,7 +79,7 @@ class ListEditor(Adw.PreferencesGroup):
             self._entry.add_suffix(btn)
         self.add(self._entry)
 
-    # ----------------------------------------------------------- состояние
+    # ----------------------------------------------------------- state
 
     def set_items(self, own, inherited):
         self._own, self._inherited = list(own), list(inherited)
@@ -120,7 +120,7 @@ class ListEditor(Adw.PreferencesGroup):
         self.add(row)
         self._rows.append(row)
 
-    # -------------------------------------------------------------- события
+    # -------------------------------------------------------------- events
 
     def _add(self, text_or_item):
         item = self._parse(text_or_item) if isinstance(text_or_item, str) else text_or_item
