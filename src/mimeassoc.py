@@ -1,8 +1,8 @@
-"""Обработчик файлов AppImage по умолчанию.
+"""The default handler for AppImage files.
 
-Через него двойной щелчок в файловом менеджере запускает AppImage в песочнице
-(`appseal --run`). Ограничение: если менеджер файлов исполняет файл напрямую,
-минуя ассоциации, перехватить такой запуск без прав root нельзя (binfmt_misc).
+Through it, a double click in the file manager launches an AppImage in the sandbox
+(`appseal --run`). Limitation: if the file manager executes the file directly,
+bypassing file associations, such a launch cannot be intercepted without root rights (binfmt_misc).
 """
 import subprocess
 
@@ -30,7 +30,7 @@ def is_default() -> bool:
 
 
 def set_default() -> bool:
-    """Назначает Appseal обработчиком AppImage. True при успехе."""
+    """Makes Appseal the handler for AppImage. True on success."""
     ok = True
     for mime in MIME_TYPES:
         try:
