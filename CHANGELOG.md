@@ -1,156 +1,156 @@
 # CHANGELOG
 
-Формат — [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/), версии — [SemVer](https://semver.org/lang/ru/).
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions: [SemVer](https://semver.org/).
 
 ## [1.0.1] — 2026-12-06
 
-### Изменено
-- Идентификатор приложения обновлён до `io.github.tamikhui.Appseal`; обновлены desktop-обработчики, значки, внутренние идентификаторы портала и метаданные разработчика (`TamikHui`).
+### Changed
+- The application ID is updated to `io.github.tamikhui.Appseal`; the desktop handlers, icons, internal portal identifiers and developer metadata (`TamikHui`) are updated.
 
-### Добавлено
-- Выпуск через GitHub Actions (`release.yml`): по тегу `v*` собираются пакеты `.flatpak` для x86_64 и aarch64 и публикуются в Releases вместе с `SHA256SUMS`. Для локальной сборки добавлен `tools/make-bundle.sh`.
-- Адаптивный интерфейс: окно работает на экранах от 360 px (телефоны на Phosh и других мобильных оболочках). Ниже 550sp боковая панель и настройки показываются по очереди: нажатие на приложение открывает настройки, кнопка «Назад» в заголовке возвращает к списку. На широком экране ничего не изменилось.
-- Минимальный размер окна 360×294. Раньше минимальная ширина была 505 px, и на телефоне окно не помещалось в экран. Проверено во всех 13 языках, включая арабский (справа налево).
-- Метаданные: в `metainfo` добавлены `<requires><display_length>` (360 px) и `<recommends><control>`, в `.desktop` — `X-Purism-FormFactor=Workstation;Mobile;`, чтобы магазины приложений и мобильные оболочки показывали Appseal как подходящее для телефона.
-- Тесты адаптивности (`AdaptiveTests` в `tests/test_gui.py`): сворачивание на узком экране, переход по нажатию и «Назад», минимальная ширина во всех языках.
+### Added
+- Release through GitHub Actions (`release.yml`): a `v*` tag builds `.flatpak` packages for x86_64 and aarch64 and publishes them to Releases together with `SHA256SUMS`. `tools/make-bundle.sh` is added for local builds.
+- Adaptive interface: the window works on screens from 360 px wide (phones running Phosh and other mobile shells). Below 550sp the sidebar and the settings are shown one at a time: tapping an application opens its settings, and the "Back" button in the header returns to the list. Nothing changed on a wide screen.
+- Minimum window size 360×294. The minimum width used to be 505 px, so the window did not fit on a phone screen. Verified in all 13 languages, including Arabic (right to left).
+- Metadata: `<requires><display_length>` (360 px) and `<recommends><control>` are added to `metainfo`, and `X-Purism-FormFactor=Workstation;Mobile;` to the `.desktop` file, so app stores and mobile shells list Appseal as suitable for phones.
+- Adaptivity tests (`AdaptiveTests` in `tests/test_gui.py`): collapsing on a narrow screen, navigation on tap and "Back", and the minimum width in all languages.
 
-### Исправлено
-- На узком экране после обновления списка не остаётся пустая заглушка, если выбранное приложение исчезло.
+### Fixed
+- On a narrow screen, refreshing the list no longer leaves an empty placeholder if the selected application has disappeared.
 
 ## [1.0.0] — 2026-12-02
 
-### Добавлено
-- Право «Файловый менеджер: показать в папке» (`dbus_filemanager`): разрешает приложению разговаривать с `org.freedesktop.FileManager1` на сессионной шине. Без него кнопки «Показать в Проводнике» / «Show in folder» (Tauri, Electron и др.) в песочнице молча ничего не делали, хотя диалог выбора файла (портал) работал. По умолчанию выключено; во всех 12 языках есть перевод.
+### Added
+- The "File manager: show in folder" permission (`dbus_filemanager`): lets an application talk to `org.freedesktop.FileManager1` on the session bus. Without it, the "Show in Explorer" / "Show in folder" buttons (Tauri, Electron and others) silently did nothing in the sandbox, even though the file chooser dialog (portal) worked. Off by default; translated into all 12 languages.
 
-### Изменено
-- `./build.sh` и `./build.sh run` больше не запускают тесты: сбой теста в чужом окружении не должен блокировать установку. Тесты вынесены в `./build.sh test`, а для разработчиков добавлена команда `./build.sh check` (тесты, затем сборка). В CI тесты идут как раньше.
+### Changed
+- `./build.sh` and `./build.sh run` no longer run the tests: a test failure in someone else's environment must not block the installation. The tests moved to `./build.sh test`, and `./build.sh check` (tests, then build) is added for developers. CI runs the tests as before.
 
-### Исправлено
-- Выбранный в окне язык не применялся после перезапуска Flatpak-версии: `flatpak-builder` по умолчанию выносил файлы `*.mo` в отдельное расширение `.Locale`, а оно содержит только языки системы и монтируется не в `/app/share/locale`, поэтому Appseal не находил переводов и оставался английским. В манифест добавлено `"separate-locales": false`, переводы теперь лежат внутри самого приложения. Поиск каталога переводов больше не привязан к русскому языку.
-- Тесты больше не падают с `Errno 107` при очистке временного каталога: тестовая шина D-Bus запускается без системных сервисов (gvfs и др.), а перед удалением каталога отмонтируются FUSE-точки.
-- Обёртка больше не объявляет неиспользуемую переменную `fc_ok`, когда портал выбора файлов выключен, но шина D-Bus нужна для другого (замечание shellcheck SC2034).
+### Fixed
+- The language chosen in the window was not applied after restarting the Flatpak version: by default, `flatpak-builder` moved the `*.mo` files into a separate `.Locale` extension, which contains only the system's languages and is not mounted at `/app/share/locale`, so Appseal could not find the translations and stayed in English. `"separate-locales": false` is added to the manifest, and the translations now live inside the application itself. The lookup of the translation directory is no longer tied to Russian.
+- The tests no longer fail with `Errno 107` when cleaning up the temporary directory: the test D-Bus bus is started without system services (gvfs and others), and FUSE mount points are unmounted before the directory is removed.
+- The wrapper no longer declares the unused variable `fc_ok` when the file chooser portal is off but the D-Bus bus is needed for something else (shellcheck SC2034).
 
 ## [0.1.0] — 2026-12-02
 
-Первый публичный выпуск.
+First public release.
 
-### Архитектуры и проверка
-- Поддерживаются `x86_64` и `aarch64`: seccomp-фильтр собирается под архитектуру машины. На других архитектурах приложения запускаются без фильтра, в журнал пишется предупреждение (проверяется тестом).
-- Тесты seccomp и обёртки больше не привязаны к `x86_64`: номера системных вызовов берутся из таблицы текущей архитектуры.
-- Тест командной строки не зависит от языка системы (раньше проходил только в русской локали).
-- CI запускает тесты на `x86_64` и `aarch64`, собирает Flatpak под обе архитектуры и сохраняет пакеты как артефакты. Для проверки шаблона переводов в CI нужен пакет `appstream` (правила `metainfo.its` для `xgettext`).
-- Документация: сборка описана в `docs/BUILDING.md`, заметки разработки лежат в `docs/history/`.
+### Architectures and verification
+- `x86_64` and `aarch64` are supported: the seccomp filter is built for the machine's architecture. On other architectures applications run without the filter, and a warning is written to the log (covered by a test).
+- The seccomp and wrapper tests are no longer tied to `x86_64`: system call numbers are taken from the table of the current architecture.
+- The command-line test no longer depends on the system language (it used to pass only in a Russian locale).
+- CI runs the tests on `x86_64` and `aarch64`, builds the Flatpak for both architectures and saves the packages as artifacts. Checking the translation template in CI requires the `appstream` package (the `metainfo.its` rules for `xgettext`).
+- Documentation: the build is described in `docs/BUILDING.md`, and development notes are in `docs/history/`.
 
-### Локализация
+### Localization
 
-- **Интерфейс переведён на 13 языков** через `gettext`: русский, португальский, английский, немецкий, французский, польский, арабский, украинский, турецкий, испанский, японский, китайский (упрощённый `zh_CN` и традиционный `zh_TW`). Исходный язык строк в коде теперь английский (`_("...")`), русский — обычный перевод `po/ru.po`.
-- **Язык по умолчанию — язык системы** (`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`, правила как у GNU gettext). `pt_BR`/`pt_PT` → `pt`; `zh_HK`/`zh_MO` → `zh_TW`; `zh_SG` и `zh` → `zh_CN`; неизвестный язык → английский.
-- **Выбор языка в окне**: «Все AppImage» → «Общие настройки» → «Язык» (названия языков на них самих, первый пункт — «Как в системе»). Значение хранится в `settings.json` (`language`, пустая строка — как в системе) и применяется после перезапуска.
-- Арабский: направление интерфейса справа налево задаётся по языку программы, а не системы.
-- Переводятся также сообщения командной строки, `.desktop`-файлы (`Name`, `Comment`, `Keywords`) и AppStream-метаданные: шаблоны `*.desktop.in` и `*.metainfo.xml.in` собираются через `i18n.merge_file`.
-- Единицы размера (`Б`/`КБ`/…) переводятся с контекстом `size unit` (во французском — `o`/`Ko`/…).
-- Тексты, собираемые из f-строк, переписаны в `{имя}`-шаблоны, чтобы порядок слов можно было менять в переводе.
-- Не переведены (остаются русскими): отчёт `appseal --diagnose`, журналы (`log.*`) и тексты внутри сгенерированных скриптов-обёрток.
-- Тесты: `tests/test_i18n.py` проверяет полноту каталогов, подстановки, актуальность `po/appseal.pot`, выбор языка и то, что в коде нет русских строк вне `_()`; `tests/test_gui.py` строит окно на каждом языке. Для них нужен `msgfmt`.
-- Инструкция для переводчиков: `docs/TRANSLATING.md`.
+- **The interface is translated into 13 languages** with `gettext`: Russian, Portuguese, English, German, French, Polish, Arabic, Ukrainian, Turkish, Spanish, Japanese, Chinese (Simplified `zh_CN` and Traditional `zh_TW`). The source language of the strings in the code is now English (`_("...")`), and Russian is an ordinary translation, `po/ru.po`.
+- **The default language is the system language** (`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`, with GNU gettext rules). `pt_BR`/`pt_PT` → `pt`; `zh_HK`/`zh_MO` → `zh_TW`; `zh_SG` and `zh` → `zh_CN`; an unknown language → English.
+- **Language selection in the window**: "All AppImages" → "Shared settings" → "Language" (language names are written in their own language, and the first item is "Follow system"). The value is stored in `settings.json` (`language`, an empty string means follow the system) and applies after a restart.
+- Arabic: the right-to-left direction of the interface is set by the program's language, not by the system's.
+- Command-line messages, `.desktop` files (`Name`, `Comment`, `Keywords`) and AppStream metadata are translated too: the `*.desktop.in` and `*.metainfo.xml.in` templates are built with `i18n.merge_file`.
+- Size units (`B`/`KB`/…) are translated with the `size unit` context (in French: `o`/`Ko`/…).
+- Texts assembled from f-strings are rewritten as `{name}` templates so that the word order can be changed in a translation.
+- Not translated (they stay in Russian): the `appseal --diagnose` report, the logs (`log.*`) and the texts inside the generated wrapper scripts.
+- Tests: `tests/test_i18n.py` checks that the catalogs are complete, the placeholders, that `po/appseal.pot` is up to date, the language selection, and that the code has no Russian strings outside `_()`; `tests/test_gui.py` builds the window in every language. They need `msgfmt`.
+- Instructions for translators: `docs/TRANSLATING.md`.
 
-### Строгие настройки по умолчанию
+### Strict defaults
 
-- **Тумблеры**: если вернуть переключатель к унаследованному значению, переопределение снимается, а стрелка «сбросить» исчезает (раньше оставалась).
-- **Тёмная тема с включённым «Портал: тема оформления»**: GTK3/WebKitGTK (Tauri-приложения вроде compressO) не читают схему из портала, а dconf хозяина в песочнице не виден, поэтому приложение оставалось светлым. Теперь при `color-scheme = prefer-dark` обёртка передаёт `GTK_THEME=<ваша тема>:dark` (если переменная не задана вами) и, при приватном HOME, сама ведёт `gtk-3.0/settings.ini` с `gtk-application-prefer-dark-theme=1`: файл помечен `# appseal-managed`, удаляется при возврате на светлую схему, а чужой или собственный `settings.ini` приложения не перезаписывается. Версия обёртки — 12.
-- **Папки «Видео», «Музыка», «Документы»** (`filesystem_videos`, `filesystem_music`, `filesystem_documents`, выключены по умолчанию). Приложения вроде compressO сохраняют результат *рядом* с исходным файлом; через документный портал так нельзя — итог остаётся скрытым `.xdp-…` файлом и не получает настоящего имени. Решение: включить нужную папку и выключить «Портал: выбор файлов». Версия обёртки — 9.
-- **Приватный HOME по умолчанию** (`filesystem_home: false`): личные файлы, ключи и профили браузеров приложению не видны. «Загрузки» остаются доступными. Для приложений, которым нужен весь `~`, переключатель «Домашняя папка» включается в один щелчок. Уже созданные профили хранят только ваши изменения, поэтому новое значение действует и на них.
-- **Портал выбора файлов** (`portal_filechooser`, включён по умолчанию): диалоги «Открыть/Сохранить» показывает система, приложение получает только выбранные файлы через документный портал (`$XDG_RUNTIME_DIR/doc`). Для этого прокси D-Bus запускается в собственном `bwrap` с `/.flatpak-info`, а у приложения пишется `bwrapinfo.json` (так портал узнаёт приложение, как во Flatpak); внутри выставляется `GTK_USE_PORTAL=1`. Нет документного портала или `xdg-dbus-proxy` — приложение запускается без этого, без ошибок.
-- **Файлы из командной строки**: при приватном HOME пути и `file://`-адреса, переданные приложению (двойной щелчок, «Открыть с помощью», перетаскивание на ярлык), подключаются внутрь песочницы сами — только они, а не вся папка.
-- Версия формата обёрток 8: старые обновятся при запуске окна.
+- **Toggles**: if a switch is returned to the inherited value, the override is removed and the "reset" arrow disappears (it used to remain).
+- **Dark theme with "Portal: appearance settings" on**: GTK3/WebKitGTK (Tauri applications such as compressO) do not read the color scheme from the portal, and the host's dconf is not visible in the sandbox, so the application stayed light. Now, with `color-scheme = prefer-dark`, the wrapper passes `GTK_THEME=<your theme>:dark` (if you have not set the variable) and, with a private HOME, maintains `gtk-3.0/settings.ini` with `gtk-application-prefer-dark-theme=1`: the file is marked `# appseal-managed`, is removed when you return to the light scheme, and a foreign `settings.ini` (or the application's own) is never overwritten. Wrapper version: 12.
+- **The "Videos", "Music" and "Documents" folders** (`filesystem_videos`, `filesystem_music`, `filesystem_documents`, off by default). Applications such as compressO save the result *next to* the source file; this is impossible through the document portal — the output stays a hidden `.xdp-…` file and does not get a real name. The solution: turn on the needed folder and turn off "Portal: file chooser". Wrapper version: 9.
+- **Private HOME by default** (`filesystem_home: false`): personal files, keys and browser profiles are not visible to the application. "Downloads" stays available. For applications that need the whole `~`, the "Home folder" switch is turned on with one click. Profiles that already exist store only your changes, so the new value applies to them as well.
+- **File chooser portal** (`portal_filechooser`, on by default): the "Open/Save" dialogs are shown by the system, and the application receives only the selected files through the document portal (`$XDG_RUNTIME_DIR/doc`). For this, the D-Bus proxy is started in its own `bwrap` with `/.flatpak-info`, and `bwrapinfo.json` is written for the application (this is how the portal recognizes the application, as in Flatpak); `GTK_USE_PORTAL=1` is set inside. If there is no document portal or `xdg-dbus-proxy`, the application starts without it, with no errors.
+- **Files from the command line**: with a private HOME, paths and `file://` addresses passed to the application (double click, "Open With", dragging onto the launcher) are connected into the sandbox automatically — only those files, not the whole folder.
+- Wrapper format version 8: old wrappers are updated when the window starts.
 
-### Временные файлы на диске
+### Temporary files on disk
 
-- **Распаковка AppImage и `/var/tmp` теперь на диске, а не в ОЗУ.** При каждом запуске обёртка создаёт папку `~/.cache/appseal/tmp/<PID>`, подключает её как `/var/tmp` и задаёт `TMPDIR=/var/tmp` (среда запуска AppImage распаковывает себя в `$TMPDIR`). Тяжёлые образы (видеоредакторы, игры) больше не занимают память.
-- После выхода папка удаляется; следы аварийных запусков (процесса уже нет) убираются при следующем запуске. Если кэш недоступен для записи, обёртка тихо возвращается к памяти.
-- Переключатель «Временные файлы на диске» (по умолчанию включён) — группа «Возможности». `/tmp` остаётся в памяти.
-- Обёртка теперь не делает `exec`, а ждёт приложение и убирает за ним (единая уборка вместе с прокси D-Bus); код выхода и сигналы сохраняются. Версия формата обёрток 7: старые обновятся сами.
+- **AppImage extraction and `/var/tmp` now live on disk, not in RAM.** On every launch, the wrapper creates the folder `~/.cache/appseal/tmp/<PID>`, mounts it as `/var/tmp` and sets `TMPDIR=/var/tmp` (the AppImage runtime extracts itself into `$TMPDIR`). Heavy images (video editors, games) no longer take up memory.
+- The folder is removed on exit; leftovers of crashed launches (the process no longer exists) are cleaned up at the next launch. If the cache is not writable, the wrapper quietly falls back to memory.
+- The "Temporary files on disk" switch (on by default) is in the "Features" group. `/tmp` stays in memory.
+- The wrapper no longer does `exec`: it waits for the application and cleans up after it (one cleanup together with the D-Bus proxy); the exit code and signals are preserved. Wrapper format version 7: old wrappers update themselves.
 
-### Удобство и документация
+### Convenience and documentation
 
-- **Папки поиска AppImage** редактируются в окне («Все AppImage»); хранятся в `~/.config/appseal/settings.json`.
-- **«Журнал запуска»**: путь можно выделить и скопировать, кнопка «Открыть»; при падении приложения в уведомлении есть кнопка «Открыть журнал».
-- **«Данные приложения»**: размер личной домашней папки и кнопка «Удалить…» с подтверждением.
-- Документация (`docs/history/SUMMARY.md`, `docs/history/PERSISTENCE_FIX.md`, `docs/BUILDING.md`) приведена в соответствие с кодом: идентификатор по имени без версии, а не по имени и размеру.
+- **AppImage search folders** are edited in the window ("All AppImages"); they are stored in `~/.config/appseal/settings.json`.
+- **"Launch log"**: the path can be selected and copied, there is an "Open" button; if an application crashes, the notification has an "Open log" button.
+- **"App data"**: the size of the private home folder and a "Delete…" button with confirmation.
+- The documentation (`docs/history/SUMMARY.md`, `docs/history/PERSISTENCE_FIX.md`, `docs/BUILDING.md`) is brought in line with the code: the identifier is based on the name without the version, not on the name and size.
 
-### Защита по умолчанию и исправления запуска
+### Default protection and launch fixes
 
-#### Защита по умолчанию
-- **Песочница включена сама**: каждый найденный исполняемый AppImage получает запись в меню Appseal при запуске окна (или `appseal --sync`). Отдельное включение больше не нужно. Выключатель «Защищать все AppImage автоматически» — в «Все AppImage»; для отдельного приложения защиту можно выключить, и автоматика её не вернёт.
-- **Обходные записи меню скрываются**: записи AppImageLauncher, Gear Lever и т. п., запускающие файл напрямую, получают `NoDisplay=true`; оригинал сохраняется в `~/.local/share/appseal/hidden-entries/<id>/` и возвращается при выключении защиты. Файлы не удаляются, системные записи не трогаются, а пересозданные менеджером записи скрываются заново.
-- В списке у защищённых приложений значок щита. Неисполняемые файлы автоматически не защищаются (chmod без спроса не делается).
-- `appseal --sync` — то же без окна (для автозапуска).
+#### Default protection
+- **The sandbox turns itself on**: every executable AppImage found gets a menu entry in Appseal when the window starts (or with `appseal --sync`). Separate activation is no longer needed. The "Protect all AppImages automatically" switch is in "All AppImages"; protection can be turned off for an individual application, and the automation will not bring it back.
+- **Bypassing menu entries are hidden**: entries of AppImageLauncher, Gear Lever and the like that launch the file directly get `NoDisplay=true`; the original is saved in `~/.local/share/appseal/hidden-entries/<id>/` and restored when protection is turned off. Files are not deleted, system entries are not touched, and entries recreated by the manager are hidden again.
+- Protected applications show a shield icon in the list. Non-executable files are not protected automatically (no `chmod` without asking).
+- `appseal --sync` does the same without a window (for autostart).
 
-#### Исправлено
-- **Диагностика запуска**: `appseal --diagnose ФАЙЛ.AppImage` проверяет подключение к X11 (сокет, файл авторизации, настоящее рукопожатие с сервером) и Wayland вне песочницы, в песочнице и в песочнице без seccomp. Нужна, когда приложение падает с «Failed to initialize GTK»: по отчёту видно, на каком шаге ломается.
-- **Поиск причины**: `appseal --diagnose --run ФАЙЛ.AppImage` запускает приложение в нескольких вариантах песочницы (без seccomp, без изоляции IPC/PID, с общим /tmp и каталогом выполнения, «почти без песочницы») и показывает, какое ограничение ломает запуск. Окно приложения при этом открывается и закрывается несколько раз.
-- **«Failed to initialize GTK» (CompressO и др.)**: при запуске через `flatpak-spawn --host` в окружение хоста могли не попадать `DISPLAY`, `WAYLAND_DISPLAY`, `XAUTHORITY`, `XDG_RUNTIME_DIR`. Обёртка теперь находит их сама (сокеты в `/tmp/.X11-unix`, `wayland-N`, `.mutter-Xwaylandauth.*`, `xauth_*`) и пишет строку диагностики в лог. Версия формата обёртки 4, старые обновятся автоматически. Причина сбоя у конкретного пользователя не подтверждена; если ошибка останется, нужна первая строка лога запуска.
-- Добавлен `tools/diagnose.py`: перебирает варианты песочницы и показывает, какой ломает дисплей/GTK. Лог пользователя показал, что переменные дисплея до песочницы доходят (`:0`, `wayland-0`, файл авторизации), так что исходная гипотеза не подтвердилась; причина ошибки GTK в CompressO остаётся невыясненной.
-- **Лишние процессы `dbus-daemon`/`dbus-launch`** оставались после закрытия приложения: GTK сам запускал их внутри песочницы. Теперь без разрешённой шины `DBUS_SESSION_BUS_ADDRESS` указывает на несуществующий unix-сокет. (Промежуточное значение `disabled:` ломало Tauri‑приложения: «unsupported transport 'disabled'» в `tauri-plugin-single-instance`; исправлено.)
-- Приложения на Tauri с плагином single-instance (например, CompressO) обращаются к сеансовой шине при старте. В песочнице без D-Bus они падают; для них в разделе D-Bus нужно разрешить владение именем плагина (`org.<идентификатор приложения с _ вместо . и ->.SingleInstance`).
+#### Fixed
+- **Launch diagnostics**: `appseal --diagnose FILE.AppImage` checks the connection to X11 (socket, authorization file, a real handshake with the server) and Wayland outside the sandbox, inside the sandbox and inside the sandbox without seccomp. It is needed when an application crashes with "Failed to initialize GTK": the report shows at which step it breaks.
+- **Finding the cause**: `appseal --diagnose --run FILE.AppImage` launches the application in several sandbox variants (without seccomp, without IPC/PID isolation, with a shared /tmp and runtime directory, "almost no sandbox") and shows which restriction breaks the launch. The application window opens and closes several times in the process.
+- **"Failed to initialize GTK" (CompressO and others)**: when launched through `flatpak-spawn --host`, `DISPLAY`, `WAYLAND_DISPLAY`, `XAUTHORITY` and `XDG_RUNTIME_DIR` might not reach the host environment. The wrapper now finds them itself (sockets in `/tmp/.X11-unix`, `wayland-N`, `.mutter-Xwaylandauth.*`, `xauth_*`) and writes a diagnostic line to the log. Wrapper format version 4; old wrappers update automatically. The cause of the failure for a specific user is not confirmed; if the error remains, the first line of the launch log is needed.
+- Added `tools/diagnose.py`: it goes through the sandbox variants and shows which one breaks the display/GTK. A user's log showed that the display variables do reach the sandbox (`:0`, `wayland-0`, the authorization file), so the original hypothesis was not confirmed; the cause of the GTK error in CompressO remains unknown.
+- **Extra `dbus-daemon`/`dbus-launch` processes** stayed after an application was closed: GTK started them itself inside the sandbox. Now, without an allowed bus, `DBUS_SESSION_BUS_ADDRESS` points to a nonexistent unix socket. (The intermediate value `disabled:` broke Tauri applications: "unsupported transport 'disabled'" in `tauri-plugin-single-instance`; fixed.)
+- Tauri applications with the single-instance plugin (for example, CompressO) contact the session bus at startup. In a sandbox without D-Bus they crash; for them, ownership of the plugin's name must be allowed in the D-Bus section (`org.<application ID with _ instead of . and ->.SingleInstance`).
 
-### Модель прав v2, мгновенное применение, усиленная изоляция
+### Permission model v2, instant apply, stronger isolation
 
-#### Интерфейс (как во Flatseal)
-- **Мгновенное применение**: кнопки «Применить» нет, каждое изменение сохраняется через ~0,5 с и сразу пересоздаёт обёртку, если интеграция включена. Несохранённое сбрасывается при смене приложения и закрытии окна.
-- **«Все AppImage»**: общие настройки, которые наследуют все приложения; у приложения видно, что значение унаследовано.
-- **Сброс и откат**: кнопка «Сбросить» для приложения (с подтверждением) и стрелка отката у каждого изменённого права.
-- **Новые разделы**: D-Bus сеанса/системы (свои имена, «слушать/вызывать»), переменные окружения, свои папки (чтение/запись, выбор через диалог), порталы, строгий `/etc`, вложенная песочница.
-- **Поиск** по списку; настоящие **имена и значки** приложений берутся из самого AppImage (`.desktop` + иконка), извлекаются в фоне внутри отдельной песочницы и кэшируются.
+#### Interface (as in Flatseal)
+- **Instant apply**: there is no "Apply" button; every change is saved after ~0.5 s and immediately regenerates the wrapper if integration is on. Unsaved changes are discarded when you switch applications or close the window.
+- **"All AppImages"**: shared settings inherited by all applications; for an application you can see that a value is inherited.
+- **Reset and undo**: a "Reset" button for an application (with confirmation) and an undo arrow for every changed permission.
+- **New sections**: session/system D-Bus (custom names, "listen/call"), environment variables, custom folders (read/write, chosen through a dialog), portals, strict `/etc`, nested sandbox.
+- **Search** in the list; the real **names and icons** of applications are taken from the AppImage itself (`.desktop` + icon), extracted in the background inside a separate sandbox and cached.
 
-#### Модель прав v2 и идентификация
-- Файл профиля хранит только отличия от значений по умолчанию (`{"version": 2, "overrides": {...}}`); слои: встроенные → общие → приложение. Профили v1 читаются и мигрируют автоматически (старый файл сохраняется как `*.migrated`).
-- ID приложения больше не зависит от размера файла: берётся имя без версии/архитектуры/служебных суффиксов. Обновление `App-1.0.AppImage` → `App-1.1.AppImage` сохраняет настройки; старая обёртка и запись меню переносятся.
+#### Permission model v2 and identification
+- The profile file stores only the differences from the defaults (`{"version": 2, "overrides": {...}}`); layers: built-in → shared → application. v1 profiles are read and migrated automatically (the old file is kept as `*.migrated`).
+- The application ID no longer depends on the file size: it is based on the name without the version, architecture and service suffixes. Updating `App-1.0.AppImage` → `App-1.1.AppImage` keeps the settings; the old wrapper and menu entry are carried over.
 
-#### Охват запусков
-- `appseal --run ФАЙЛ [АРГУМЕНТЫ…]` — запуск в песочнице по профилю.
-- `io.github.tamikhui.Appseal.Run.desktop` — обработчик MIME‑типов AppImage; кнопка «Открывать AppImage через Appseal» назначает его по умолчанию. Прямой запуск файла из файлового менеджера, минуя Appseal, перехватить нельзя.
+#### Launch coverage
+- `appseal --run FILE [ARGUMENTS…]` — launch in the sandbox according to the profile.
+- `io.github.tamikhui.Appseal.Run.desktop` — the handler for AppImage MIME types; the "Open AppImages with Appseal" button sets it as the default. A direct launch of the file from the file manager that bypasses Appseal cannot be intercepted.
 
-#### Изоляция
-- **seccomp**‑фильтр (собирается без libseccomp): всегда блокируются `keyctl`, `bpf`, `perf_event_open`, `kexec_*`, загрузка модулей и т. п.; при выключенной вложенной песочнице — ещё `unshare`, `setns`, `mount*`, `chroot`, `pivot_root`, `clone` с флагами пространств имён.
-- **Фильтрация D-Bus** через `xdg-dbus-proxy` (если установлен): сеансовая и системная шины отдаются только с явно разрешёнными именами; порталы Settings/Notification/OpenURI разрешаются отдельно.
-- **Строгий `/etc`**: вместо всего `/etc` пробрасывается белый список (по желанию).
-- Извлечение метаданных AppImage выполняется в песочнице без сети и без HOME, с проверкой символических ссылок и сигнатур файлов.
+#### Isolation
+- **seccomp** filter (built without libseccomp): `keyctl`, `bpf`, `perf_event_open`, `kexec_*`, module loading and the like are always blocked; with the nested sandbox off, also `unshare`, `setns`, `mount*`, `chroot`, `pivot_root` and `clone` with namespace flags.
+- **D-Bus filtering** through `xdg-dbus-proxy` (if installed): the session and system buses are provided only with explicitly allowed names; the Settings/Notification/OpenURI portals are allowed separately.
+- **Strict `/etc`**: instead of the whole `/etc`, a whitelist is passed through (optional).
+- AppImage metadata extraction runs in a sandbox without network and without HOME, with checks of symbolic links and file signatures.
 
-#### Тесты
-- 69 тестов бэкенда (включая настоящие bwrap, dbus-daemon, xdg-dbus-proxy) и 14 тестов окна (`xvfb-run python3 -m unittest tests/test_gui.py`).
+#### Tests
+- 69 backend tests (including real bwrap, dbus-daemon and xdg-dbus-proxy) and 14 window tests (`xvfb-run python3 -m unittest tests/test_gui.py`).
 
-### Отладка и улучшения
+### Debugging and improvements
 
-#### Исправлено
-- **Запуск через bwrap не работал на Fedora/Arch**: не было симлинков `/bin`, `/lib`, `/lib64`, поэтому ELF не находил загрузчик (`ld-linux`). Теперь они воспроизводятся с хоста.
-- **Падение при «Домашняя папка» = выкл.**: сам AppImage не монтировался в песочницу (`execvp ...: No such file`). Теперь он всегда виден (read-only).
-- **Падение из-за отсутствующих путей** (`wayland-0`, `/dev/dri`, `pulse`, `~/Downloads` ...): bwrap завершался ошибкой. Теперь используются `--*-bind-try`.
-- **Обёртка, созданная внутри Flatpak, содержала `flatpak-spawn --host`**, которого нет на хосте, где обёртка и запускается из меню. Теперь обёртка — самостоятельный bash-скрипт, а `WAYLAND_DISPLAY`, `XDG_RUNTIME_DIR`, `XAUTHORITY` определяются в момент запуска.
-- **Переключатель «Изображения» ничего не делал**; USB-переключатель тоже. Оба теперь работают.
-- **Папки «Загрузки»/«Изображения» были зашиты как `~/Downloads`/`~/Pictures`** — на русской системе это `~/Загрузки`/`~/Изображения`. Теперь читаются из `user-dirs.dirs`.
-- **Общий `/tmp` хоста** пробрасывался в песочницу — теперь приватный `tmpfs`; `/tmp` раньше вообще отсутствовал при включённом HOME.
-- **DNS не работал** на системах, где `/etc/resolv.conf` — симлинк в `/run` (systemd-resolved, NetworkManager).
-- **Без FUSE AppImage не стартовал** — добавлен `APPIMAGE_EXTRACT_AND_RUN=1`.
-- **«Запустить» вызывал `bwrap` напрямую** (внутри Flatpak его нет) и всегда писал «Запущено», даже если приложение упало. Теперь запуск идёт через обёртку на хосте, вывод пишется в `~/.cache/appseal/logs/<id>.log`, ненулевой код выхода показывается уведомлением.
-- **Повторный запуск Appseal открывал второе окно** — теперь поднимается существующее.
-- `Permissions.from_dict` мог перезаписать методы класса (`{"save": 1}`) и не проверял типы; битый JSON молча заменялся настройками по умолчанию — теперь он сохраняется как `*.corrupt-<время>`. Запись профиля атомарная.
-- `cleanup_desktop_entries.py` / `reset_desktop_entries.sh` искали файлы по неверному шаблону и ничего не находили. Заменены на `tools/cleanup_entries.py`.
-- Метаданные: описание в metainfo было скопировано из Flatseal (про Flatpak), неверный `StartupWMClass` в .desktop; в манифесте Flatpak в `skip` не было `build-dir`.
+#### Fixed
+- **Launching through bwrap did not work on Fedora/Arch**: the `/bin`, `/lib` and `/lib64` symlinks were missing, so ELF binaries could not find the loader (`ld-linux`). They are now reproduced from the host.
+- **Crash with "Home folder" off**: the AppImage itself was not mounted into the sandbox (`execvp ...: No such file`). It is now always visible (read-only).
+- **Crash because of missing paths** (`wayland-0`, `/dev/dri`, `pulse`, `~/Downloads` ...): bwrap exited with an error. `--*-bind-try` is now used.
+- **A wrapper created inside Flatpak contained `flatpak-spawn --host`**, which does not exist on the host where the wrapper is launched from the menu. The wrapper is now a self-contained bash script, and `WAYLAND_DISPLAY`, `XDG_RUNTIME_DIR` and `XAUTHORITY` are determined at launch time.
+- **The "Pictures" switch did nothing**; the USB switch too. Both now work.
+- **The "Downloads"/"Pictures" folders were hardcoded as `~/Downloads`/`~/Pictures`** — on a Russian system these are `~/Загрузки`/`~/Изображения`. They are now read from `user-dirs.dirs`.
+- **The host's shared `/tmp`** was passed into the sandbox — it is now a private `tmpfs`; `/tmp` used to be missing entirely when HOME was enabled.
+- **DNS did not work** on systems where `/etc/resolv.conf` is a symlink into `/run` (systemd-resolved, NetworkManager).
+- **Without FUSE an AppImage did not start** — `APPIMAGE_EXTRACT_AND_RUN=1` is added.
+- **"Run" called `bwrap` directly** (it does not exist inside Flatpak) and always reported "Started", even if the application crashed. Now the launch goes through the wrapper on the host, the output is written to `~/.cache/appseal/logs/<id>.log`, and a non-zero exit code is shown in a notification.
+- **Launching Appseal again opened a second window** — the existing one is now raised.
+- `Permissions.from_dict` could overwrite class methods (`{"save": 1}`) and did not check types; broken JSON was silently replaced with the defaults — it is now saved as `*.corrupt-<time>`. Profile writes are atomic.
+- `cleanup_desktop_entries.py` / `reset_desktop_entries.sh` looked for files with a wrong pattern and found nothing. Replaced with `tools/cleanup_entries.py`.
+- Metadata: the description in metainfo had been copied from Flatseal (about Flatpak), the `StartupWMClass` in the .desktop file was wrong; `build-dir` was missing from `skip` in the Flatpak manifest.
 
-#### Добавлено
-- Новая иконка (тюлень со щитом): фон вырезан из JPEG, прозрачность восстановлена, размеры 16–512 + 1024. Ошибочный PNG в `hicolor/scalable` удалён.
-- Приватный HOME для приложения при выключенной домашней папке (настройки сохраняются в `~/.local/share/appseal/appdata/<id>`).
-- Авто-починка обёртки при перемещении AppImage (по сохранённому профилю, без дубликатов).
-- Кнопка обновления списка, «Удалить интеграцию», заглушка «Выберите AppImage», уведомления вместо строки статуса.
-- Копии одного AppImage в разных папках показываются одной записью.
-- Поиск `*.AppImage` без учёта регистра; локализованная папка загрузок.
-- Автотесты (`tests/`, `meson test`), включая запуск настоящего bwrap.
+#### Added
+- A new icon (a seal with a shield): the background was cut out of the JPEG, transparency restored, sizes 16–512 + 1024. The mistaken PNG in `hicolor/scalable` is removed.
+- A private HOME for the application when the home folder is off (settings are stored in `~/.local/share/appseal/appdata/<id>`).
+- Automatic repair of the wrapper when an AppImage is moved (from the saved profile, without duplicates).
+- A list refresh button, "Remove integration", a "Select an AppImage" placeholder, notifications instead of a status line.
+- Copies of the same AppImage in different folders are shown as one entry.
+- Case-insensitive search for `*.AppImage`; the localized downloads folder.
+- Automated tests (`tests/`, `meson test`), including running a real bwrap.
 
-#### Не менялось намеренно
-- Схема имён файлов `appseal-<имя>-<hash6>`. (Формула ID изменена позже, см. раздел «Модель прав v2»; старые профили переносятся автоматически.)
+#### Intentionally unchanged
+- The file name scheme `appseal-<name>-<hash6>`. (The ID formula was changed later, see the "Permission model v2" section; old profiles are migrated automatically.)
 
-## Предыстория (до 0.1.0): Flatseal-Style Persistence Fix
+## Prehistory (before 0.1.0): Flatseal-Style Persistence Fix
 
 ### 2026-10-23
 
