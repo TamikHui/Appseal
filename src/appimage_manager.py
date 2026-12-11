@@ -1,4 +1,4 @@
-"""Поиск AppImage и их стабильная идентификация."""
+"""Finding AppImages and identifying them in a stable way."""
 import hashlib
 import os
 import pathlib
@@ -10,7 +10,7 @@ import settings
 SEARCH_DIRS = ["~/AppImages", "~/Applications", "~/Downloads", "~/Загрузки", "~/.local/bin"]
 
 
-# Токены имени файла, не относящиеся к самому приложению.
+# File name tokens that do not belong to the application itself.
 _NOISE_WORDS = {
     "x8664", "amd64", "x64", "x86", "aarch64", "arm64", "armhf", "arm", "i386", "i686",
     "linux", "linux64", "linux32", "gnulinux", "appimage", "glibc", "latest", "stable", "portable",
@@ -18,13 +18,13 @@ _NOISE_WORDS = {
 _VERSION_RE = re.compile(r"^v?\d+(\.\w+)*$")           # 5.2.2, v1.0, 130.0a1, 20240101
 _GLIBC_RE = re.compile(r"^glibc[\d.]*$", re.I)
 _PRERELEASE_RE = re.compile(r"^(rc|alpha|beta|b|a)\d+$", re.I)
-_HASH_RE = re.compile(r"^(?=.*\d)(?=.*[a-f])[0-9a-f]{7,40}$", re.I)   # git-хэш в имени
+_HASH_RE = re.compile(r"^(?=.*\d)(?=.*[a-f])[0-9a-f]{7,40}$", re.I)   # a git hash in the name
 
 
 def split_name(stem: str):
-    """Имя AppImage без версии, архитектуры и прочего шума: (токены, slug).
+    """An AppImage name without the version, architecture and other noise: (tokens, slug).
 
-    Obsidian-1.5.3.AppImage, obsidian-1.6.0-x86_64.AppImage -> одно приложение «obsidian».
+    Obsidian-1.5.3.AppImage, obsidian-1.6.0-x86_64.AppImage -> one application, "obsidian".
     """
     cleaned = re.sub(r"(?i)x86[-_]64", "x8664", stem)
     tokens = [t for t in re.split(r"[-_ ]+", cleaned) if t]
@@ -33,18 +33,18 @@ def split_name(stem: str):
         if t.lower() not in _NOISE_WORDS and not _VERSION_RE.match(t)
         and not _GLIBC_RE.match(t) and not _PRERELEASE_RE.match(t) and not _HASH_RE.match(t)
     ]
-    if not keep:               # имя целиком «шумовое» (например, «2048.AppImage») — берём как есть
+    if not keep:               # the whole name is "noise" (for example, "2048.AppImage"): take it as is
         keep = tokens or [stem]
     return keep, "-".join(t.lower() for t in keep)
 
 
 def app_id(slug: str) -> str:
-    """Стабильный ID приложения: не зависит ни от пути, ни от версии, ни от размера."""
+    """A stable application ID: it depends on neither the path, nor the version, nor the size."""
     return hashlib.sha256(f"v2:{slug}".encode()).hexdigest()[:16]
 
 
 def legacy_hash(p: str) -> str:
-    """ID прежних версий (имя файла + размер). Нужен только для переноса профилей."""
+    """The ID used by earlier versions (file name + size). Needed only to migrate profiles."""
     path = pathlib.Path(p)
     try:
         key = f"{path.name}:{path.stat().st_size}"
@@ -54,7 +54,7 @@ def legacy_hash(p: str) -> str:
 
 
 def hash_path(p: str) -> str:
-    """ID по пути к файлу."""
+    """The ID from a file path."""
     return app_id(split_name(_stem(pathlib.Path(p).name))[1])
 
 
@@ -63,12 +63,12 @@ def _stem(filename: str) -> str:
 
 
 def _xdg_download_dir():
-    """Локализованная папка загрузок (на русской системе это «Загрузки»)."""
+    """The localized downloads folder (on a Russian system it is "Загрузки")."""
     try:
         from gi.repository import GLib
         d = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOWNLOAD)
         return d or None
-    except Exception:  # GLib недоступен (тесты, голый Python)
+    except Exception:  # GLib is unavailable (tests, bare Python)
         return None
 
 
@@ -77,7 +77,7 @@ def _is_appimage_name(name: str) -> bool:
 
 
 def _scan(directory: pathlib.Path):
-    """Файлы *.AppImage в папке и в её подпапках первого уровня."""
+    """*.AppImage files in a folder and in its first-level subfolders."""
     try:
         entries = list(directory.iterdir())
     except OSError:
@@ -126,13 +126,13 @@ def get_appimage_info(path: pathlib.Path):
     h = app_id(slug)
     st = path.stat()
     return {
-        "name": "-".join(tokens),          # показываемое и «файловое» имя без версии
+        "name": "-".join(tokens),          # the displayed and "file" name without the version
         "file_name": _stem(path.name),
         "slug": slug,
         "path": str(path),
         "hash": h,
         "legacy_hash": legacy_hash(str(real)),
-        "legacy_name": path.stem,          # так называлась обёртка в прежних версиях
+        "legacy_name": path.stem,          # what the wrapper was called in earlier versions
         "size": st.st_size,
         "profile": str(paths.profile_path(h)),
         "copies": [],
@@ -140,10 +140,10 @@ def get_appimage_info(path: pathlib.Path):
 
 
 def list_appimage_infos(extra_dirs=None):
-    """Информация обо всех найденных AppImage; копии и версии одного приложения схлопываются.
+    """Information about all AppImages found; copies and versions of one application collapse into one.
 
-    Файлы с одним именем (без версии) имеют общий ID и общий профиль — показываем
-    одну запись (самую свежую), остальные пути кладём в info["copies"].
+    Files with the same name (without the version) share an ID and a profile, so we show
+    one entry (the newest) and put the other paths into info["copies"].
     """
     by_hash = {}
     for p in find_appimages(extra_dirs):
