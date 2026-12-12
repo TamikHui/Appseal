@@ -30,7 +30,7 @@ Russian, Portuguese, English, German, French, Polish, Arabic, Ukrainian, Turkish
 - **Default:** Appseal uses the system language (`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`). If there is no translation for it, the interface is in English.
 - **Manual choice:** All AppImages → Shared settings → Language. Language names are shown in their own language. The choice takes effect after a restart; "System default" restores automatic selection.
 - Arabic is displayed right to left.
-- Command-line messages (`appseal --run`, `--sync`) are translated the same way. The `--diagnose` report, logs and wrapper scripts are still in Russian.
+- Messages printed by `appseal --run` are translated, as is the `--sync` summary; individual `--sync` error messages are not translated yet. The `--diagnose` report and Appseal's own messages in logs and generated wrapper scripts are currently English-only (not translated).
 
 To add or fix a translation, see [docs/TRANSLATING.md](docs/TRANSLATING.md).
 
