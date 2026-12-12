@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml/badge.svg)](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml)
 
-[English](README.md) · [Русский](README.ru.md) · [Português](README.pt.md) · [Español](README.es.md) · **Deutsch** · [Français](README.fr.md) · [繁體中文](README.zh_TW.md)
+[English](README.md) · [Русский](README.ru.md) · [Português](README.pt.md) · [Español](README.es.md) · **Deutsch** · [Français](README.fr.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md)
 
 Eine grafische Sandbox-Verwaltung für AppImage im Geist von [Flatseal](https://github.com/tchx84/Flatseal).
 Jedes AppImage wird über [bubblewrap](https://github.com/containers/bubblewrap) mit genau den Berechtigungen gestartet, die Sie ihm erteilt haben.
