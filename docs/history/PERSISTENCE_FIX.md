@@ -1,19 +1,18 @@
-# Устойчивая идентификация приложений
+# Stable application identification
 
-> Раньше здесь описывалось определение по имени и размеру файла. Это устарело: см. ниже и CHANGELOG.md.
+> This file used to describe identification by file name and size. That is outdated: see below and CHANGELOG.md.
 
-## Как определяется приложение (актуально)
+## How an application is identified (current)
 
-Идентификатор не зависит ни от пути, ни от версии, ни от размера файла. Из имени файла
-убираются версия, архитектура и служебные слова (`Obsidian-1.5.3-x86_64.AppImage` → `obsidian`),
-и от получившегося имени берётся `sha256("v2:" + имя)[:16]`. Поэтому:
+The identifier does not depend on the path, the version or the file size. The version, architecture and service words are stripped from the file name
+(`Obsidian-1.5.3-x86_64.AppImage` → `obsidian`), and the identifier is `sha256("v2:" + name)[:16]` of the resulting name. Therefore:
 
-- перемещение файла не создаёт дубликат записи в меню, настройки сохраняются;
-- обновление до новой версии сохраняет настройки, обёртка и запись меню обновляются сами;
-- копии одного приложения в разных папках показываются одной записью.
+- moving a file does not create a duplicate menu entry, and the settings are kept;
+- updating to a new version keeps the settings, and the wrapper and the menu entry are updated automatically;
+- copies of the same application in different folders are shown as one entry.
 
-Старые профили (по имени и размеру) переносятся автоматически, исходный файл сохраняется как `*.migrated`,
-личная домашняя папка приложения переезжает на новый идентификатор.
+Old profiles (by name and size) are migrated automatically, the original file is kept as `*.migrated`,
+and the application's private home folder moves to the new identifier.
 
-Ограничение: идентичность определяется именем файла, а не содержимым — любой файл с тем же именем
-без версии наследует профиль и личные данные этого приложения.
+Limitation: the identity is determined by the file name, not by the content — any file with the same name
+without a version inherits the profile and the private data of that application.
