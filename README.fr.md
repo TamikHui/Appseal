@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="data/icons/hicolor/512x512/apps/io.github.tamikhui.Appseal.png" width="128" alt="Icône Appseal">
+  <img src="data/icons/hicolor/512x512/apps/io.github.tamikhui.Appseal.png" width="128" alt="Appseal icon">
 </p>
 
 <h1 align="center">Appseal</h1>
 
 [![tests](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml/badge.svg)](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml) [![Disponible sur FlatPark](https://img.shields.io/badge/Disponible%20sur-FlatPark-4a86cf?logo=flatpak&logoColor=white)](https://flatpark.org/apps/io.github.tamikhui.Appseal/)
 
-[English](README.md) · [Русский](README.ru.md) · [Português](README.pt.md) · [Español](README.es.md) · [Deutsch](README.de.md) · **Français** · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [Українська](README.uk.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+[English](README.md) · [Русский](README.ru.md) · [Português](README.pt.md) · [Español](README.es.md) · [Deutsch](README.de.md) · **Français** · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [Українська](README.uk.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
 Un gestionnaire graphique de bacs à sable pour AppImage, dans l’esprit de [Flatseal](https://github.com/tchx84/Flatseal).
 Chaque AppImage est lancé via [bubblewrap](https://github.com/containers/bubblewrap) avec exactement les autorisations que vous lui accordez.
