@@ -1,8 +1,8 @@
-"""Тесты окна. Нужны GTK 4 + libadwaita и дисплей, например:
+"""Window tests. They need GTK 4 + libadwaita and a display, for example:
 
     xvfb-run -a python3 -m unittest tests/test_gui.py -v
 
-Без них (и без bwrap для проверки имён/значков) тесты пропускаются.
+Without them (and without bwrap for the name/icon checks) the tests are skipped.
 """
 import os
 import pathlib
@@ -23,7 +23,7 @@ try:
     HAVE_GTK = bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
     try:
         from i18n_helpers import compiled_localedir as _cl
-        HAVE_GTK = HAVE_GTK and _cl() is not None       # тексты проверяются по-русски: нужны каталоги (msgfmt)
+        HAVE_GTK = HAVE_GTK and _cl() is not None       # the texts are checked in Russian: the catalogs (msgfmt) are needed
     except ImportError:
         HAVE_GTK = False
 except (ImportError, ValueError):
@@ -42,7 +42,7 @@ if HAVE_GTK:
 
 
 def pump(ms=0):
-    """Прокручивает главный цикл GLib не менее `ms` миллисекунд."""
+    """Runs the GLib main loop for at least `ms` milliseconds."""
     ctx = GLib.MainContext.default()
     end = time.monotonic() + ms / 1000
     while True:
@@ -65,7 +65,7 @@ _APP = None
 
 
 def get_app():
-    """Приложение GTK регистрируется один раз на процесс."""
+    """The GTK application is registered once per process."""
     global _APP
     if _APP is None:
         _APP = Adw.Application(application_id="io.github.tamikhui.AppsealTest")
@@ -73,7 +73,7 @@ def get_app():
     return _APP
 
 
-@unittest.skipUnless(HAVE_GTK, "нет GTK 4 / libadwaita / дисплея")
+@unittest.skipUnless(HAVE_GTK, "no GTK 4 / libadwaita / display")
 class Base(unittest.TestCase):
     auto = False
 
@@ -90,14 +90,14 @@ class Base(unittest.TestCase):
         os.environ["XDG_RUNTIME_DIR"] = str(self.home / "run")
         self._dirs = am.SEARCH_DIRS
         am.SEARCH_DIRS = [str(self.home / "AppImages")]
-        # GLib кэширует настоящую папку загрузок пользователя — в тестах её сканировать нельзя
+        # GLib caches the user's real downloads folder; it must not be scanned in tests
         self._xdg = am._xdg_download_dir
         am._xdg_download_dir = lambda: None
         self.a = self.make("AppImages/Alpha-1.0.AppImage")
         self.b = self.make("AppImages/Beta-2.0.AppImage")
         if not self.auto:
-            settings.set_auto_protect(False)             # старые тесты проверяют ручное включение
-        i18n.setup("ru", compiled_localedir())           # тесты проверяют русские подписи
+            settings.set_auto_protect(False)             # the older tests check manual enabling
+        i18n.setup("ru", compiled_localedir())           # the tests check the Russian labels
         import window
         self.window_mod = window
         self.win = window.AppsealWindow(application=self.app)
@@ -122,7 +122,7 @@ class Base(unittest.TestCase):
         p.chmod(0o755)
         return p
 
-    # ------------------------------------------------------------ помощники
+    # ------------------------------------------------------------ helpers
 
     def rows(self):
         return list(self.win._rows())
@@ -133,7 +133,7 @@ class Base(unittest.TestCase):
                 self.win.app_list.select_row(r)
                 pump(50)
                 return r
-        raise AssertionError(f"нет строки {name}: {[getattr(r, '_raw_title', None) for r in self.rows()]}")
+        raise AssertionError(f"no row {name}: {[getattr(r, '_raw_title', None) for r in self.rows()]}")
 
     def info(self, name):
         return am.get_appimage_info({"Alpha": self.a, "Beta": self.b}[name])
@@ -150,13 +150,13 @@ class Base(unittest.TestCase):
         return False
 
 
-@unittest.skipUnless(HAVE_GTK, "нет GTK 4 / libadwaita / дисплея")
+@unittest.skipUnless(HAVE_GTK, "no GTK 4 / libadwaita / display")
 class WindowTests(Base):
-    # ----------------------------------------------------------------- тесты
+    # ----------------------------------------------------------------- tests
 
     def test_sidebar_has_global_row_first_and_apps_by_clean_name(self):
         titles = [getattr(r, "_raw_title", None) for r in self.rows()]
-        self.assertEqual(titles, [None, None, "Alpha", "Beta"])      # «Все AppImage», заголовок, 2 приложения
+        self.assertEqual(titles, [None, None, "Alpha", "Beta"])      # "All AppImages", a heading, 2 applications
         self.assertEqual(self.rows()[0]._target, ("global",))
         self.assertEqual(self.win.stack.get_visible_child_name(), "empty")
 
@@ -194,14 +194,14 @@ class WindowTests(Base):
         self.assertEqual(self.profile("Alpha"), {})
         self.win._switches["network"].set_active(False)
         self.assertTrue(self.win._undo["network"].get_visible())
-        pump(700)                                                    # дебаунс сохранения
+        pump(700)                                                    # the save debounce
         self.assertEqual(self.profile("Alpha"), {"network": False})
-        self.assertFalse(sandbox.is_integrated("Alpha", self.info("Alpha")["hash"]))   # интеграции нет — меню не трогаем
+        self.assertFalse(sandbox.is_integrated("Alpha", self.info("Alpha")["hash"]))   # no integration — the menu is not touched
 
     def test_selection_change_flushes_pending_save(self):
         self.select("Alpha")
         self.win._switches["device_usb"].set_active(True)
-        self.select("Beta")                                          # сразу, не дожидаясь таймера
+        self.select("Beta")                                          # immediately, without waiting for the timer
         self.assertEqual(self.profile("Alpha"), {"device_usb": True})
         self.assertEqual(self.profile("Beta"), {})
 
@@ -215,19 +215,19 @@ class WindowTests(Base):
         self.assertNotIn("--unshare-net", w.read_text())
         self.win._switches["network"].set_active(False)
         pump(700)
-        self.assertIn("--unshare-net", w.read_text())                # обёртка обновилась сама
+        self.assertIn("--unshare-net", w.read_text())                # the wrapper updated itself
         self.win.sw_integrate.set_active(False)
         pump(100)
         self.assertFalse(w.exists())
-        self.assertEqual(self.profile("Alpha"), {"network": False})  # настройки остались
+        self.assertEqual(self.profile("Alpha"), {"network": False})  # the settings remain
 
     def test_undo_returns_inherited_value(self):
         self.select("global")
         self.win._switches["network"].set_active(False)
         self.select("Alpha")
-        self.assertFalse(self.win._switches["network"].get_active())      # унаследовано от общих
+        self.assertFalse(self.win._switches["network"].get_active())      # inherited from the shared settings
         self.assertFalse(self.win._undo["network"].get_visible())
-        self.win._switches["network"].set_active(True)                    # своё значение поверх общего
+        self.win._switches["network"].set_active(True)                    # its own value over the shared one
         self.assertTrue(self.win._undo["network"].get_visible())
         self.win._undo["network"].emit("clicked")
         self.assertFalse(self.win._switches["network"].get_active())
@@ -239,7 +239,7 @@ class WindowTests(Base):
         sw, undo = self.win._switches["network"], self.win._undo["network"]
         sw.set_active(False)
         self.assertTrue(undo.get_visible())
-        sw.set_active(True)                                           # вернули исходное значение
+        sw.set_active(True)                                           # the original value is restored
         self.assertFalse(undo.get_visible())
         self.assertNotIn("network", self.win._overrides)
         pump(700)
@@ -259,7 +259,7 @@ class WindowTests(Base):
 
     def test_dependent_rows(self):
         self.select("Alpha")
-        self.assertTrue(self.win._switches["filesystem_downloads"].get_sensitive())    # HOME по умолчанию приватный
+        self.assertTrue(self.win._switches["filesystem_downloads"].get_sensitive())    # HOME is private by default
         self.win._switches["filesystem_home"].set_active(True)
         self.assertFalse(self.win._switches["filesystem_downloads"].get_sensitive())
         self.win._switches["feature_seccomp"].set_active(False)
@@ -269,12 +269,12 @@ class WindowTests(Base):
         self.select("Alpha")
         folders, env, talk = (self.win._lists[k] for k in ("filesystem_custom", "env_vars", "dbus_session_talk"))
         self.assertTrue(folders._add("~/Музыка"))
-        self.assertFalse(folders._add("relative/path"))                    # отклонено
+        self.assertFalse(folders._add("relative/path"))                    # rejected
         self.assertTrue(env._add("MY_VAR=a=b"))
         self.assertFalse(env._add("1BAD=x"))
         self.assertTrue(talk._add("org.freedesktop.Notifications"))
         self.assertFalse(talk._add("не имя"))
-        # переключатель записи у папки
+        # the write toggle of a folder
         tb = next(w for w in walk(folders) if isinstance(w, Gtk.ToggleButton))
         tb.set_active(True)
         pump(700)
@@ -282,7 +282,7 @@ class WindowTests(Base):
             "filesystem_custom": [{"path": "~/Музыка", "mode": "rw"}],
             "env_vars": {"MY_VAR": "a=b"},
             "dbus_session_talk": ["org.freedesktop.Notifications"]})
-        # после перевыбора значения на месте, удаление работает
+        # after reselecting, the values are in place and deletion works
         self.select("Beta")
         self.select("Alpha")
         self.assertEqual(env.items(), [("MY_VAR", "a=b")])
@@ -298,11 +298,11 @@ class WindowTests(Base):
         ed = self.win._lists["env_vars"]
         self.assertEqual((ed.items(), ed._inherited), ([], [("G", "1")]))
         trash = [w for w in walk(ed) if isinstance(w, Gtk.Button) and w.get_icon_name() == "user-trash-symbolic"]
-        self.assertEqual(trash, [])                                        # из общих не удалить
+        self.assertEqual(trash, [])                                        # shared items cannot be deleted
 
     def test_search_filters_apps_but_keeps_global(self):
         self.win.search.set_text("bet")
-        pump(500)                                                     # SearchEntry сам задерживает сигнал
+        pump(500)                                                     # SearchEntry delays the signal itself
         visible = [r for r in self.rows() if r.get_child_visible() and r.get_mapped()]
         names = {getattr(r, "_raw_title", None) for r in visible if hasattr(r, "_info")}
         self.assertEqual(names, {"Beta"})
@@ -327,12 +327,12 @@ class WindowTests(Base):
         self.select("global")
         titles = lambda: {getattr(r, "_raw_title", None) for r in self.rows() if getattr(r, "_info", None)}
         self.assertNotIn("Zeta", titles())
-        self.assertFalse(self.win.ed_search._add("relative/path"))             # неверный ввод отклоняется
+        self.assertFalse(self.win.ed_search._add("relative/path"))             # invalid input is rejected
         self.assertTrue(self.win.ed_search._add(str(self.home / "Extra")))
         pump(200)
         self.assertEqual(settings.search_dirs(), [str(self.home / "Extra")])
         self.assertIn("Zeta", titles())
-        self.assertEqual(self.win.stack.get_visible_child_name(), "prefs")      # выбор «Все AppImage» сохранился
+        self.assertEqual(self.win.stack.get_visible_child_name(), "prefs")      # the "All AppImages" selection was kept
         self.win.ed_search._on_remove(None, str(self.home / "Extra"))
         pump(200)
         self.assertEqual(settings.search_dirs(), [])
@@ -361,7 +361,7 @@ class WindowTests(Base):
         pump(300)
         self.assertTrue(self.click_dialog_button("Отмена"))
         pump(200)
-        self.assertTrue(data.exists())                                           # отмена ничего не удаляет
+        self.assertTrue(data.exists())                                           # cancel deletes nothing
         self.win.btn_data.emit("clicked")
         pump(300)
         self.assertTrue(self.click_dialog_button("Удалить"))
@@ -371,7 +371,7 @@ class WindowTests(Base):
 
     def test_run_button_runs_in_sandbox_and_logs(self):
         if not bwrap_usable():
-            self.skipTest("нужен bwrap")
+            self.skipTest("bwrap is required")
         self.a.write_text('#!/bin/sh\necho "из песочницы:$APPIMAGE_EXTRACT_AND_RUN"\n')
         self.select("Alpha")
         self.win._on_run(None)
@@ -384,7 +384,7 @@ class WindowTests(Base):
 
     def test_names_and_icons_appear_in_background(self):
         if not bwrap_usable():
-            self.skipTest("нужен bwrap")
+            self.skipTest("bwrap is required")
         self.make("AppImages/Gamma-3.0.AppImage", FAKE_EXTRACTING_APPIMAGE)
         self.win._load_appimages()
         for _ in range(100):
@@ -393,7 +393,7 @@ class WindowTests(Base):
                 break
         row = next(r for r in self.rows() if getattr(r, "_raw_title", "") == "Fake App")
         self.assertIsNotNone(row._pic.get_paintable())
-        # поиск работает и по настоящему имени
+        # search works on the real name as well
         self.win.search.set_text("fake")
         pump(100)
         self.assertTrue(row.get_child_visible())
@@ -412,9 +412,9 @@ class WindowTests(Base):
         self.assertFalse(self.win._switches["network"].get_active())
 
 
-@unittest.skipUnless(HAVE_GTK, "нет GTK 4 / libadwaita / дисплея")
+@unittest.skipUnless(HAVE_GTK, "no GTK 4 / libadwaita / display")
 class AutoProtectWindowTests(Base):
-    """Защита по умолчанию включена: приложения сразу получают песочницу, чужие записи меню скрываются."""
+    """Default protection is on: applications get a sandbox at once, and foreign menu entries are hidden."""
     auto = True
 
     def foreign_entry(self, name, target):
@@ -448,11 +448,11 @@ class AutoProtectWindowTests(Base):
         self.assertFalse(sandbox.is_integrated(i["name"], i["hash"]))
         self.assertEqual(foreign.read_text(), original)
         self.assertTrue(settings.is_opted_out(i["hash"]))
-        self.reload()                                               # автоматика не включает снова
+        self.reload()                                               # automation does not turn it on again
         self.assertFalse(sandbox.is_integrated(i["name"], i["hash"]))
         self.assertTrue(sandbox.is_integrated("Beta", self.info("Beta")["hash"]))
         self.select("Alpha")
-        self.win.sw_integrate.set_active(True)                      # ручное включение снимает отказ
+        self.win.sw_integrate.set_active(True)                      # manual enabling removes the opt-out
         pump(100)
         self.assertFalse(settings.is_opted_out(i["hash"]))
         self.assertTrue(sandbox.is_integrated(i["name"], i["hash"]))
@@ -467,9 +467,9 @@ class AutoProtectWindowTests(Base):
         self.assertFalse(sandbox.is_integrated("Gamma", self.win._infos[-1]["hash"]))
 
 
-@unittest.skipUnless(HAVE_GTK, "нет GTK 4 / libadwaita / дисплея")
+@unittest.skipUnless(HAVE_GTK, "no GTK 4 / libadwaita / display")
 class AdaptiveTests(Base):
-    """Окно должно работать на экране телефона: 360 px по ширине, список и настройки — по очереди."""
+    """The window must work on a phone screen: 360 px wide, with the list and the settings shown one at a time."""
 
     def narrow_window(self):
         win = self.window_mod.AppsealWindow(application=self.app)
@@ -499,7 +499,7 @@ class AdaptiveTests(Base):
                 win.present()
                 pump(100)
                 try:
-                    for name in ("global", "Alpha"):          # обе страницы настроек
+                    for name in ("global", "Alpha"):          # both settings pages
                         row = self.row_by_title(win, name) if name != "global" else list(win._rows())[0]
                         win.app_list.select_row(row)
                         pump(50)
@@ -519,22 +519,22 @@ class AdaptiveTests(Base):
         win = self.narrow_window()
         win.app_list.select_row(self.row_by_title(win, "Alpha"))
         pump(100)
-        self.assertFalse(win.split.get_show_content())            # программный выбор остаётся на списке
+        self.assertFalse(win.split.get_show_content())            # a programmatic selection stays on the list
 
     def test_tap_opens_settings_and_back_returns_to_list(self):
         win = self.narrow_window()
         row = self.row_by_title(win, "Alpha")
         win.app_list.select_row(row)
-        row.emit("activate")                                       # нажатие на строку (как Enter)
+        row.emit("activate")                                       # tapping a row (like Enter)
         pump(400)
         self.assertTrue(win.split.get_show_content())
         self.assertEqual(win.content_page.get_title(), "Alpha")
         back = self.back_button(win)
-        self.assertIsNotNone(back, "на узком экране нет кнопки «Назад»")
+        self.assertIsNotNone(back, "no Back button on a narrow screen")
         back.emit("clicked")
         pump(400)
         self.assertFalse(win.split.get_show_content())
-        row.emit("activate")                                       # то же приложение ещё раз: строка уже выбрана
+        row.emit("activate")                                       # the same application again: the row is already selected
         pump(400)
         self.assertTrue(win.split.get_show_content())
 
@@ -548,7 +548,7 @@ class AdaptiveTests(Base):
         self.a.unlink()
         win._load_appimages()
         pump(200)
-        self.assertFalse(win.split.get_show_content())            # не оставляем пустую заглушку
+        self.assertFalse(win.split.get_show_content())            # we do not leave an empty placeholder
 
 
 if __name__ == "__main__":
