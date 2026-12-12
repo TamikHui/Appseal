@@ -1,6 +1,6 @@
 # Appseal
 
-[English](README.md) · **Русский** · [Português](README.pt.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [繁體中文](README.zh_TW.md)
+[English](README.md) · **Русский** · [Português](README.pt.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md)
 
 [![tests](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml/badge.svg)](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml)
 
