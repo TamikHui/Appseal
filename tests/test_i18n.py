@@ -1,4 +1,4 @@
-"""Тесты локализации: полнота каталогов, выбор языка, настройка языка и гигиена исходников."""
+"""Localization tests: catalog completeness, language selection, the language setting and source hygiene."""
 import ast
 import os
 import pathlib
@@ -50,33 +50,33 @@ class CatalogTests(unittest.TestCase):
         for lang in linguas():
             with self.subTest(lang=lang):
                 entries = parse_po(PO_DIR / f"{lang}.po")
-                self.assertEqual({(c, m) for c, m, _s, _f in entries}, keys, "набор строк не совпал с appseal.pot")
+                self.assertEqual({(c, m) for c, m, _s, _f in entries}, keys, "the set of strings does not match appseal.pot")
                 for ctx, msgid, msgstr, flags in entries:
-                    self.assertTrue(msgstr.strip(), f"{lang}: нет перевода «{msgid}»")
-                    self.assertNotIn("fuzzy", flags, f"{lang}: «{msgid}» помечена fuzzy")
+                    self.assertTrue(msgstr.strip(), f"{lang}: no translation for '{msgid}'")
+                    self.assertNotIn("fuzzy", flags, f"{lang}: '{msgid}' is marked fuzzy")
                     self.assertEqual(sorted(PLACEHOLDER.findall(msgid)), sorted(PLACEHOLDER.findall(msgstr)),
-                                     f"{lang}: разные подстановки в «{msgid}»")
-                    # тосты и подписи разбирают разметку Pango: служебные символы в переводах недопустимы
-                    self.assertFalse(set("<>&") & set(msgstr), f"{lang}: разметка в «{msgid}»")
+                                     f"{lang}: the placeholders differ in '{msgid}'")
+                    # toasts and labels are parsed as Pango markup: special characters are not allowed in translations
+                    self.assertFalse(set("<>&") & set(msgstr), f"{lang}: markup in '{msgid}'")
 
     def test_translations_actually_differ_from_english(self):
-        # хотя бы подавляющее большинство строк действительно переведено, а не скопировано
+        # at least the overwhelming majority of strings are really translated, not copied
         template = {(c, m) for c, m, _s, _f in parse_po(PO_DIR / "appseal.pot")}
         for lang in linguas():
             same = [m for c, m, s, _f in parse_po(PO_DIR / f"{lang}.po") if s == m]
-            self.assertLess(len(same), len(template) * 0.2, f"{lang}: слишком много непереведённых строк: {same[:5]}")
+            self.assertLess(len(same), len(template) * 0.2, f"{lang}: too many untranslated strings: {same[:5]}")
 
     def test_pot_is_up_to_date_with_sources(self):
         xgettext = shutil.which("xgettext")
         if not xgettext:
-            self.skipTest("нет xgettext")
+            self.skipTest("no xgettext")
         with tempfile.TemporaryDirectory() as tmp:
             out = pathlib.Path(tmp) / "x.pot"
             subprocess.run([xgettext, "--from-code=UTF-8", "--keyword=_", "--keyword=N_", "--keyword=C_:1c,2",
                             "-f", "po/POTFILES.in", "-o", str(out)], cwd=ROOT, check=True)
             fresh = {(c, m) for c, m, _s, _f in parse_po(out)}
         stored = {(c, m) for c, m, _s, _f in parse_po(PO_DIR / "appseal.pot")}
-        self.assertEqual(fresh, stored, "po/appseal.pot устарел: выполните `meson compile -C build appseal-pot`")
+        self.assertEqual(fresh, stored, "po/appseal.pot is out of date: run `meson compile -C build appseal-pot`")
 
     def test_potfiles_exist(self):
         for line in (PO_DIR / "POTFILES.in").read_text().splitlines():
@@ -84,7 +84,7 @@ class CatalogTests(unittest.TestCase):
                 self.assertTrue((ROOT / line.strip()).is_file(), line)
 
 
-@unittest.skipUnless(compiled_localedir(), "нет msgfmt")
+@unittest.skipUnless(compiled_localedir(), "no msgfmt")
 class RuntimeTests(unittest.TestCase):
     def tearDown(self):
         i18n.setup("en")
@@ -128,7 +128,7 @@ class RuntimeTests(unittest.TestCase):
             self.assertEqual(i18n._("Cancel"), "Cancel")
 
     def test_unsupported_system_language_falls_back_to_english(self):
-        # суахили у нас нет: интерфейс остаётся английским, а не ломается
+        # we have no Swahili: the interface stays English instead of breaking
         for env in ({"LANG": "sw_KE.UTF-8"}, {"LANG": "sw_TZ.UTF-8", "LANGUAGE": "sw"}):
             with self.subTest(env=env):
                 self.assertIsNone(i18n.resolve(i18n.system_languages(env)))
@@ -185,7 +185,7 @@ class ResolveTests(unittest.TestCase):
         self.assertEqual(i18n.system_languages({"LANG": "ru_RU.UTF-8", "LANGUAGE": "uk:ru"}),
                          ["uk", "ru", "ru_RU.UTF-8"])
         self.assertEqual(i18n.system_languages({"LC_ALL": "de_DE.UTF-8", "LANG": "ru_RU.UTF-8"}), ["de_DE.UTF-8"])
-        self.assertEqual(i18n.system_languages({"LANG": "C", "LANGUAGE": "de"}), [])   # LANGUAGE при C не действует
+        self.assertEqual(i18n.system_languages({"LANG": "C", "LANGUAGE": "de"}), [])   # LANGUAGE has no effect with C
         self.assertEqual(i18n.system_languages({}), [])
 
     def test_rtl(self):
@@ -234,7 +234,7 @@ class SourceHygieneTests(unittest.TestCase):
             yield name, ast.parse(src)
 
     def test_no_hardcoded_russian_ui_strings(self):
-        """В переводимых модулях русский допустим только в комментариях, докстрингах и log.*()."""
+        """In translated modules, Russian is allowed only in comments, docstrings and log.*()."""
         for name, tree in self._trees():
             parent = {}
             for n in ast.walk(tree):
@@ -244,15 +244,15 @@ class SourceHygieneTests(unittest.TestCase):
                 if not (isinstance(n, ast.Constant) and isinstance(n.value, str) and CYRILLIC.search(n.value)):
                     continue
                 p = parent.get(id(n))
-                if isinstance(p, ast.Expr):                       # докстринг
+                if isinstance(p, ast.Expr):                       # a docstring
                     continue
                 if (isinstance(p, ast.Call) and isinstance(p.func, ast.Attribute)
                         and isinstance(p.func.value, ast.Name) and p.func.value.id == "log"):
                     continue
-                self.fail(f"{name}:{n.lineno}: русская строка вне _(): {n.value[:50]!r}")
+                self.fail(f"{name}:{n.lineno}: a Russian string outside _(): {n.value[:50]!r}")
 
     def test_underscore_is_never_rebound(self):
-        """`_` — функция перевода: присваивать это имя нельзя (иначе в функции она станет локальной)."""
+        """`_` is the translation function: the name must not be assigned (otherwise it becomes local inside a function)."""
         for name, tree in self._trees():
             parent = {}
             for n in ast.walk(tree):
@@ -272,25 +272,25 @@ class SourceHygieneTests(unittest.TestCase):
                         break
                     cur = parent.get(id(cur))
                 if not in_lambda:
-                    self.fail(f"{name}:{getattr(n, 'lineno', '?')}: имя `_` перепривязано")
+                    self.fail(f"{name}:{getattr(n, 'lineno', '?')}: the name `_` is rebound")
 
     def test_translatable_calls_use_literals(self):
-        """xgettext видит только строковые литералы: _(переменная) в переводимых модулях — ошибка."""
-        allowed_vars = {"title", "subtitle", "desc"}            # значения таблиц, помеченных N_()
+        """xgettext sees only string literals: _(variable) in translated modules is an error."""
+        allowed_vars = {"title", "subtitle", "desc"}            # values of tables marked with N_()
         for name, tree in self._trees():
             for n in ast.walk(tree):
                 if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "_" and n.args:
                     a = n.args[0]
                     ok = isinstance(a, ast.Constant) or (isinstance(a, ast.Name) and a.id in allowed_vars)
-                    self.assertTrue(ok, f"{name}:{n.lineno}: _() получила не литерал")
+                    self.assertTrue(ok, f"{name}:{n.lineno}: _() received a non-literal")
 
     def test_every_source_module_that_uses_i18n_is_installed(self):
         listed = (SRC / "meson.build").read_text(encoding="utf-8")
         self.assertIn("'i18n.py'", listed)
 
     def test_flatpak_keeps_translations_inside_the_app(self):
-        # Без этого flatpak-builder выносит *.mo в отдельное расширение .Locale (только языки системы,
-        # другой путь монтирования), и выбранный в окне язык не применяется после перезапуска.
+        # Without this, flatpak-builder moves the *.mo files into a separate .Locale extension (only the system's
+        # languages, a different mount path), and the language chosen in the window is not applied after a restart.
         import json
         manifest = json.loads((ROOT / "io.github.tamikhui.Appseal.json").read_text(encoding="utf-8"))
         self.assertIs(manifest.get("separate-locales"), False)
