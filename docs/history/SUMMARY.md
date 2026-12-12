@@ -1,28 +1,28 @@
-# Appseal: краткое описание
+# Appseal: a short description
 
-Appseal — окно настроек прав для AppImage в стиле Flatseal. Каждое приложение запускается в песочнице
-bubblewrap по его профилю; изменения применяются сразу, кнопки «Применить» нет.
+Appseal is a permissions settings window for AppImages in the style of Flatseal. Each application runs in a
+bubblewrap sandbox according to its profile; changes apply instantly, and there is no "Apply" button.
 
-- **Защита по умолчанию**: найденные исполняемые AppImage получают запись в меню Appseal автоматически,
-  обычные записи других менеджеров AppImage скрываются (обратимо).
-- **Права**: файловая система, сеть, сокеты, устройства, D-Bus (через xdg-dbus-proxy), порталы,
-  переменные окружения, свои папки, seccomp. Слои: встроенные значения → «Все AppImage» → приложение.
-- **Диагностика**: `appseal --diagnose [--run] ФАЙЛ` — отчёт о доступе к дисплею и поиск ограничения,
-  из-за которого приложение не запускается.
-- Подробности и история изменений: `CHANGELOG.md`; сборка и ограничения: `docs/BUILDING.md`.
+- **Default protection**: executable AppImages that are found get an Appseal menu entry automatically,
+  and the regular entries of other AppImage managers are hidden (reversibly).
+- **Permissions**: file system, network, sockets, devices, D-Bus (through xdg-dbus-proxy), portals,
+  environment variables, custom folders, seccomp. Layers: built-in values → "All AppImages" → the application.
+- **Diagnostics**: `appseal --diagnose [--run] FILE` — a report on display access and a search for the restriction
+  that stops an application from starting.
+- Details and the change history: `CHANGELOG.md`; the build and the limitations: `docs/BUILDING.md`.
 
-## Как определяется приложение (актуально)
+## How an application is identified (current)
 
-Идентификатор не зависит ни от пути, ни от версии, ни от размера файла. Из имени файла
-убираются версия, архитектура и служебные слова (`Obsidian-1.5.3-x86_64.AppImage` → `obsidian`),
-и от получившегося имени берётся `sha256("v2:" + имя)[:16]`. Поэтому:
+The identifier does not depend on the path, the version or the file size. The version, architecture and service words are stripped
+from the file name (`Obsidian-1.5.3-x86_64.AppImage` → `obsidian`), and the identifier is
+`sha256("v2:" + name)[:16]` of the resulting name. Therefore:
 
-- перемещение файла не создаёт дубликат записи в меню, настройки сохраняются;
-- обновление до новой версии сохраняет настройки, обёртка и запись меню обновляются сами;
-- копии одного приложения в разных папках показываются одной записью.
+- moving a file does not create a duplicate menu entry, and the settings are kept;
+- updating to a new version keeps the settings, and the wrapper and the menu entry are updated automatically;
+- copies of the same application in different folders are shown as one entry.
 
-Старые профили (по имени и размеру) переносятся автоматически, исходный файл сохраняется как `*.migrated`,
-личная домашняя папка приложения переезжает на новый идентификатор.
+Old profiles (by name and size) are migrated automatically, the original file is kept as `*.migrated`,
+and the application's private home folder moves to the new identifier.
 
-Ограничение: идентичность определяется именем файла, а не содержимым — любой файл с тем же именем
-без версии наследует профиль и личные данные этого приложения.
+Limitation: the identity is determined by the file name, not by the content — any file with the same name
+without a version inherits the profile and the private data of that application.
