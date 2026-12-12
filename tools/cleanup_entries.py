@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Находит записи и обёртки Appseal, у которых AppImage больше не существует.
+"""Finds Appseal entries and wrappers whose AppImage no longer exists.
 
-По умолчанию только показывает список. Чтобы удалить — запустите с --delete.
-Обёртки и .desktop создаются под именами `appseal-<имя>-<hash6>[.desktop]`.
+By default it only shows the list. To delete, run it with --delete.
+Wrappers and .desktop files are created under the names `appseal-<name>-<hash6>[.desktop]`.
 """
 import argparse
 import pathlib
@@ -29,24 +29,24 @@ def meta(path: pathlib.Path) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--delete", action="store_true", help="удалить найденное (иначе только показать)")
+    ap.add_argument("--delete", action="store_true", help="delete what was found (otherwise only show it)")
     args = ap.parse_args()
 
     orphans = []
     for w in sorted(BIN.glob("appseal-*")):
         m = meta(w)
         if not m:
-            # Старый формат (до версии 2) без шапки: путь к AppImage берём из «# Appseal wrapper for ...».
+            # Old format (before version 2) without a header: take the AppImage path from "# Appseal wrapper for ...".
             first = w.read_text(errors="replace").splitlines()[:3] if w.is_file() else []
             old = next((l.split(" for ", 1)[1] for l in first if l.startswith("# Appseal wrapper for ")), None)
             if old is None:
-                continue  # не наш файл
+                continue  # not our file
             m = {"appimage": old}
         if not pathlib.Path(m["appimage"]).exists():
             orphans.append((w, m))
 
     if not orphans:
-        print("Осиротевших записей нет.")
+        print("No orphaned entries.")
         return 0
 
     for w, m in orphans:
@@ -54,14 +54,14 @@ def main() -> int:
         related = [w, APPS / f"{stem}.desktop"]
         if "profile" in m:
             related.append(PROFILES / f"{m['profile']}.json")
-        print(f"AppImage не найден: {m['appimage']}")
+        print(f"AppImage not found: {m['appimage']}")
         for p in related:
             if p.exists():
-                print(f"   {'удаляю' if args.delete else 'найдено'}: {p}")
+                print(f"   {'removing' if args.delete else 'found'}: {p}")
                 if args.delete:
                     p.unlink()
     if not args.delete:
-        print("\nЧтобы удалить, запустите с --delete")
+        print("\nTo delete, run it with --delete")
     return 0
 
 
