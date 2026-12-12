@@ -1,13 +1,13 @@
 name: release
 
-# Выпуск: поставьте тег вида v1.0.1 (git tag v1.0.1 && git push origin v1.0.1).
-# Workflow соберёт на «родных» раннерах для x86_64 и aarch64:
-#   - пакеты .flatpak (для установки через flatpak install);
-#   - архивы .tar.gz с установленным деревом (для сторонних репозиториев вроде FlatPark,
-#     которые берут готовый релиз, а не собирают из исходников);
-# и выложит их во вкладку Releases вместе с SHA256SUMS.
-# Запустить вручную для уже существующего тега можно во вкладке Actions → release → Run workflow.
-# Файлы релиза с тем же именем при этом перезаписываются.
+# Release: push a tag like v1.0.1 (git tag v1.0.1 && git push origin v1.0.1).
+# The workflow builds, on native runners for x86_64 and aarch64:
+#   - .flatpak packages (to install with flatpak install);
+#   - .tar.gz archives with the installed tree (for third-party repositories such as FlatPark,
+#     which take a ready release instead of building from source);
+# and publishes them to the Releases tab together with SHA256SUMS.
+# It can be run by hand for an existing tag in the Actions tab → release → Run workflow.
+# Release files with the same name are overwritten in that case.
 
 on:
   push:
@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Существующий тег, например v1.0.1"
+        description: "An existing tag, for example v1.0.1"
         required: true
         type: string
 
@@ -34,7 +34,7 @@ jobs:
 
   bundle:
     needs: test
-    name: Пакеты .flatpak и .tar.gz (${{ matrix.arch }})
+    name: .flatpak and .tar.gz packages (${{ matrix.arch }})
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: true
@@ -49,36 +49,36 @@ jobs:
         with:
           ref: ${{ env.TAG }}
 
-      - name: Версия из тега
+      - name: Version from the tag
         run: |
           version="${TAG#v}"
           echo "VERSION=${version}" >> "$GITHUB_ENV"
           meson_version="$(sed -n "s/^project('appseal', version: '\([^']*\)'.*/\1/p" meson.build)"
           if [ "$meson_version" != "$version" ]; then
-            echo "::error::Версия в meson.build ($meson_version) не совпадает с тегом ($version)"
+            echo "::error::The version in meson.build ($meson_version) does not match the tag ($version)"
             exit 1
           fi
 
-      - name: Установить flatpak, flatpak-builder и инструменты сборки архива
-        # meson, ninja, gettext и appstream нужны для обычной (не Flatpak) установки через meson:
-        # она собирает .mo, .desktop и metainfo из переводов в po/
+      - name: Install flatpak, flatpak-builder and the archive build tools
+        # meson, ninja, gettext and appstream are needed for a regular (non-Flatpak) meson install:
+        # it builds the .mo files, .desktop and metainfo from the translations in po/
         run: |
           sudo apt-get update
           sudo apt-get install -y flatpak flatpak-builder meson ninja-build gettext appstream desktop-file-utils
 
-      - name: Среда выполнения GNOME (версия берётся из манифеста)
+      - name: GNOME runtime (the version is taken from the manifest)
         run: |
           flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
           runtime_version="$(python3 -c 'import json; print(json.load(open("io.github.tamikhui.Appseal.json"))["runtime-version"])')"
           flatpak install --user -y --noninteractive flathub \
             "org.gnome.Platform//${runtime_version}" "org.gnome.Sdk//${runtime_version}"
 
-      - name: Сборка
-        # репозиторий вне дерева проекта: иначе он попадёт в исходники сборки
+      - name: Build
+        # the repository is outside the project tree: otherwise it would end up in the build sources
         run: flatpak-builder --user --disable-rofiles-fuse --force-clean --repo=/tmp/appseal-repo build-dir "$APP_ID.json"
 
-      - name: Пакет .flatpak
-        # --runtime-repo: при установке пакета Flatpak сам предложит добавить Flathub и скачать среду GNOME
+      - name: .flatpak package
+        # --runtime-repo: when the package is installed, Flatpak itself offers to add Flathub and download the GNOME runtime
         run: |
           mkdir -p dist
           flatpak build-bundle \
@@ -86,19 +86,19 @@ jobs:
             /tmp/appseal-repo "dist/appseal-${VERSION}-${{ matrix.arch }}.flatpak" "$APP_ID"
           ls -lh dist
 
-      - name: Архив .tar.gz (установленное дерево)
-        # Те же исходники и тот же meson, что и во Flatpak-сборке, но без Flatpak.
-        # Внутри одна папка appseal/ (bin/ и share/): её можно распаковать куда угодно,
-        # потому что src/appseal.py ищет модули (../share/appseal) и переводы (../share/locale)
-        # рядом с собой. Версии в пути нет: сторонний пакет не должен зависеть от неё.
-        # Архив воспроизводимый: порядок файлов, владелец и время изменения заданы явно.
+      - name: .tar.gz archive (the installed tree)
+        # The same sources and the same meson as in the Flatpak build, but without Flatpak.
+        # There is a single appseal/ folder inside (bin/ and share/): it can be unpacked anywhere,
+        # because src/appseal.py looks for the modules (../share/appseal) and the translations (../share/locale)
+        # next to itself. There is no version in the path: a third-party package must not depend on it.
+        # The archive is reproducible: file order, owner and modification time are set explicitly.
         run: |
           meson setup build-tar --prefix=/appseal
           DESTDIR="$PWD/stage" meson install -C build-tar
           tree="stage/appseal"
-          test -x "$tree/bin/appseal" || { echo "::error::В дереве нет bin/appseal"; exit 1; }
-          test -f "$tree/share/appseal/window.py" || { echo "::error::В дереве нет share/appseal/window.py"; exit 1; }
-          find "$tree/share/locale" -name appseal.mo | grep -q . || { echo "::error::В дереве нет переводов (appseal.mo)"; exit 1; }
+          test -x "$tree/bin/appseal" || { echo "::error::bin/appseal is missing from the tree"; exit 1; }
+          test -f "$tree/share/appseal/window.py" || { echo "::error::share/appseal/window.py is missing from the tree"; exit 1; }
+          find "$tree/share/locale" -name appseal.mo | grep -q . || { echo "::error::The translations (appseal.mo) are missing from the tree"; exit 1; }
           mkdir -p dist
           SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
           tar --sort=name --owner=0 --group=0 --numeric-owner --mtime="@${SOURCE_DATE_EPOCH}" \
@@ -115,7 +115,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    name: Публикация в Releases
+    name: Publish to Releases
     needs: bundle
     runs-on: ubuntu-24.04
     permissions:
@@ -131,42 +131,42 @@ jobs:
           path: dist
           merge-multiple: true
 
-      - name: Контрольные суммы
+      - name: Checksums
         working-directory: dist
         run: |
           sha256sum appseal-*.flatpak appseal-*.tar.gz | tee SHA256SUMS
 
-      - name: Описание релиза
+      - name: Release notes
         run: |
           version="${TAG#v}"
-          # раздел этой версии из CHANGELOG.md, если он есть
+          # the section of this version from CHANGELOG.md, if there is one
           awk -v v="$version" '
             /^## \[/ { if (found) exit; if (index($0, "[" v "]")) { found = 1; next } }
             found { print }
           ' CHANGELOG.md > changes.md
           {
-            echo "## Установка"
+            echo "## Installation"
             echo
-            echo "Скачайте пакет под свой процессор и выполните:"
+            echo "Download the package for your processor and run:"
             echo
             echo '```bash'
-            echo "flatpak install --user ./appseal-${version}-x86_64.flatpak   # обычные ПК и ноутбуки (x86-64)"
-            echo "flatpak install --user ./appseal-${version}-aarch64.flatpak  # ARM64: Raspberry Pi 4/5, телефоны, ноутбуки на ARM"
+            echo "flatpak install --user ./appseal-${version}-x86_64.flatpak   # regular PCs and laptops (x86-64)"
+            echo "flatpak install --user ./appseal-${version}-aarch64.flatpak  # ARM64: Raspberry Pi 4/5, phones, ARM laptops"
             echo '```'
             echo
-            echo "Узнать архитектуру: \`uname -m\` (\`x86_64\` или \`aarch64\`). Среду GNOME Flatpak скачает сам из Flathub."
-            echo "Проверка файлов: \`sha256sum -c SHA256SUMS --ignore-missing\`."
+            echo "To find your architecture, run \`uname -m\` (\`x86_64\` or \`aarch64\`). Flatpak downloads the GNOME runtime from Flathub by itself."
+            echo "To verify the files: \`sha256sum -c SHA256SUMS --ignore-missing\`."
             echo
-            echo "Файлы \`appseal-${version}-<архитектура>.tar.gz\` — установленное дерево (\`bin/\`, \`share/\`) для сторонних репозиториев, например FlatPark. Для обычной установки нужен пакет .flatpak."
+            echo "The \`appseal-${version}-<architecture>.tar.gz\` files are the installed tree (\`bin/\`, \`share/\`) for third-party repositories such as FlatPark. For a regular installation, use the .flatpak package."
             if [ -s changes.md ]; then
               echo
-              echo "## Что нового"
+              echo "## What's new"
               cat changes.md
             fi
           } > notes.md
           cat notes.md
 
-      - name: Создать или обновить релиз
+      - name: Create or update the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
