@@ -1,7 +1,7 @@
-"""Тесты Appseal. Запуск: python3 -m unittest discover -s tests -v
+"""Appseal tests. Run: python3 -m unittest discover -s tests -v
 
-Работают на голом Python (без GTK). Интеграционные тесты запускают настоящие
-bwrap / xdg-dbus-proxy и пропускаются, если их нет в окружении.
+They work on bare Python (no GTK). The integration tests run the real
+bwrap / xdg-dbus-proxy and are skipped if those are missing from the environment.
 """
 import base64
 import hashlib
@@ -38,9 +38,9 @@ PNG = base64.b64decode(
 
 
 def _unmount_fuse(root):
-    """Отмонтирует FUSE-каталоги (например, gvfs) внутри временного каталога.
+    """Unmounts FUSE directories (for example, gvfs) inside the temporary directory.
 
-    Иначе shutil.rmtree падает с «Конечная точка передачи не подсоединена» (ENOTCONN).
+    Otherwise shutil.rmtree fails with "Transport endpoint is not connected" (ENOTCONN).
     """
     root = str(root)
     try:
@@ -61,7 +61,7 @@ def _unmount_fuse(root):
 
 
 class FakeHome(unittest.TestCase):
-    """Каждый тест живёт в своём временном HOME."""
+    """Each test lives in its own temporary HOME."""
 
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
@@ -97,7 +97,7 @@ class FakeHome(unittest.TestCase):
         return am.get_appimage_info(pathlib.Path(path))
 
 
-# ------------------------------------------------------------ идентификация
+# ------------------------------------------------------------ identification
 
 class IdentityTests(FakeHome):
     def test_versions_arch_and_noise_are_stripped(self):
@@ -115,7 +115,7 @@ class IdentityTests(FakeHome):
     def test_update_move_and_rename_of_version_keep_id(self):
         a = am.hash_path("/x/App-1.0.AppImage")
         self.assertEqual(a, am.hash_path("/y/z/App-2.3.4-x86_64.AppImage"))
-        self.assertEqual(a, am.hash_path("/y/app-2.0.appimage"))     # регистр и расширение
+        self.assertEqual(a, am.hash_path("/y/app-2.0.appimage"))     # case and extension
         self.assertNotEqual(a, am.hash_path("/x/Other-1.0.AppImage"))
 
     def test_size_no_longer_matters(self):
@@ -142,7 +142,7 @@ class DiscoveryTests(FakeHome):
         self.make_appimage("d/Two.appimage")
         self.make_appimage("d/Three.APPIMAGE")
         self.make_appimage("d/sub/Four.AppImage")
-        self.make_appimage("d/sub/deeper/Five.AppImage")   # глубже первого уровня — не ищем
+        self.make_appimage("d/sub/deeper/Five.AppImage")   # deeper than the first level: we do not search there
         (self.home / "d/notes.txt").write_text("x")
         names = [p.name for p in am.find_appimages([self.home / "d"])]
         self.assertEqual(sorted(names), ["Four.AppImage", "One.AppImage", "Three.APPIMAGE", "Two.appimage"])
@@ -162,7 +162,7 @@ class DiscoveryTests(FakeHome):
         self.assertEqual(infos[0]["copies"], [str(old)])
 
 
-# ----------------------------------------------------------------- права
+# ----------------------------------------------------------------- permissions
 
 class PermissionsTests(FakeHome):
     def test_from_dict_ignores_junk(self):
@@ -172,12 +172,12 @@ class PermissionsTests(FakeHome):
             "filesystem_custom": ["str", {"path": "rel/path"}, {"path": "/a", "mode": "zzz"}, {"path": "~/b", "mode": "rw"}],
             "dbus_session_talk": ["org.foo.Bar", "nodots", 5, "org.foo.*", "org.foo.Bar"],
         })
-        self.assertTrue(p.network)                       # "yes" — не bool -> по умолчанию
+        self.assertTrue(p.network)                       # "yes" is not a bool -> the default
         self.assertTrue(p.device_kvm)
         self.assertEqual(p.env_vars, {"OK_1": "5"})
         self.assertEqual(p.filesystem_custom, [{"path": "/a", "mode": "ro"}, {"path": "~/b", "mode": "rw"}])
         self.assertEqual(p.dbus_session_talk, ["org.foo.Bar", "org.foo.*"])
-        self.assertTrue(callable(p.to_dict))             # методы не затираются
+        self.assertTrue(callable(p.to_dict))             # the methods are not overwritten
 
     def test_dbus_name_validation(self):
         for ok in ("org.freedesktop.Notifications", "org.mpris.MediaPlayer2.*", "a.b", "org.kde.StatusNotifierItem-1-2"):
@@ -194,7 +194,7 @@ class PermissionsTests(FakeHome):
         self.assertEqual(top.filesystem_custom, [{"path": "/a", "mode": "rw"}, {"path": "/b", "mode": "ro"}])
         self.assertEqual(top.env_vars, {"A": "1", "B": "2", "C": "3"})
         self.assertEqual(top.dbus_session_talk, ["org.x.A", "org.x.B"])
-        self.assertTrue(base.network and base.env_vars == {"A": "1", "B": "1"})   # исходный не изменён
+        self.assertTrue(base.network and base.env_vars == {"A": "1", "B": "1"})   # the original is unchanged
 
     def test_diff_roundtrip(self):
         p = Permissions(network=False, device_usb=True, env_vars={"K": "v"})
@@ -233,8 +233,8 @@ class ProfileTests(FakeHome):
     def test_global_then_app_layers(self):
         profiles.save_global(profiles.Profile({"network": False, "env_vars": {"G": "1"}}))
         profiles.save_app("h1", profiles.Profile({"network": True}))
-        self.assertTrue(profiles.app_effective("h1").network)              # приложение сильнее общих
-        self.assertFalse(profiles.app_effective("other").network)          # без своего профиля — общие
+        self.assertTrue(profiles.app_effective("h1").network)              # the application beats the shared settings
+        self.assertFalse(profiles.app_effective("other").network)          # without its own profile, the shared ones apply
         self.assertEqual(profiles.app_effective("h1").env_vars, {"G": "1"})
         self.assertTrue(profiles.global_effective().network is False)
 
@@ -248,7 +248,7 @@ class ProfileTests(FakeHome):
         self.assertEqual(profiles.refresh_integrated([info]), 1)
         self.assertIn("--unshare-net", w.read_text())
         other = self.info_for(self.make_appimage("x/Other.AppImage"))
-        self.assertEqual(profiles.refresh_integrated([other]), 0)        # без интеграции не трогаем
+        self.assertEqual(profiles.refresh_integrated([other]), 0)        # without integration we do not touch it
 
     def test_stale_wrapper_follows_moved_appimage(self):
         app = self.make_appimage("old/App.AppImage")
@@ -282,7 +282,7 @@ class ProfileTests(FakeHome):
         info = self.info_for(app)
         old_h, old_name = info["legacy_hash"], info["legacy_name"]
         self.assertNotEqual(old_h, info["hash"])
-        # состояние, как оставила прежняя версия: полный профиль v1 + обёртка и .desktop под старыми именами
+        # the state as left by the previous version: a full v1 profile + a wrapper and .desktop under the old names
         paths.profile_path(old_h).parent.mkdir(parents=True)
         paths.profile_path(old_h).write_text(json.dumps(Permissions(network=False, socket_x11=False).to_dict()))
         sandbox.generate_wrapper(str(app), Permissions(), sandbox.wrapper_path(old_h, old_name), old_h)
@@ -296,9 +296,9 @@ class ProfileTests(FakeHome):
         self.assertTrue(sandbox.is_integrated(info["name"], info["hash"]))
         self.assertIn("--unshare-net", sandbox.wrapper_path(info["hash"], info["name"]).read_text())
         self.assertTrue(paths.profile_path(old_h).with_name(f"{old_h}.json.migrated").exists())
-        self.assertFalse(profiles.migrate_legacy(info))                  # повторно — ничего
+        self.assertFalse(profiles.migrate_legacy(info))                  # a second run does nothing
 
-        # обновление приложения (другой размер, другая версия) сохраняет настройки
+        # updating the application (another size, another version) keeps the settings
         new = self.make_appimage("a/Obsidian-1.6.0.AppImage", "y" * 99)
         self.assertEqual(profiles.app_effective(self.info_for(new)["hash"]).network, False)
 
@@ -375,7 +375,7 @@ class SeccompBuildTests(unittest.TestCase):
                 self.assertEqual(len(prog) % 8, 0)
                 self.assertLessEqual(len(prog) // 8, 4096)
                 code, _, _, k = __import__("struct").unpack("<HBBI", prog[:8])
-                self.assertEqual((code, k), (0x20, 4))                     # первым читается arch
+                self.assertEqual((code, k), (0x20, 4))                     # arch is read first
         self.assertGreater(len(seccomp.build_filter("x86_64", False)), len(seccomp.build_filter("x86_64", True)))
 
     def test_unknown_arch(self):
@@ -383,7 +383,7 @@ class SeccompBuildTests(unittest.TestCase):
             seccomp.build_filter("riscv64")
 
     def test_wrapper_without_seccomp_on_unsupported_arch(self):
-        # на riscv64 и подобных фильтра нет: обёртка должна строиться и работать без --seccomp
+        # on riscv64 and the like there is no filter: the wrapper must still be built and work without --seccomp
         import unittest.mock as mock
         with mock.patch.object(seccomp.platform, "machine", return_value="riscv64"):
             with self.assertLogs(level="WARNING"):
@@ -391,7 +391,7 @@ class SeccompBuildTests(unittest.TestCase):
         self.assertNotIn("--seccomp", text)
 
     def test_syscall_tables_agree(self):
-        # каждая заблокированная функция должна быть в таблице обеих архитектур (кроме x86-специфичных)
+        # every blocked function must be in the table of both architectures (except the x86-specific ones)
         x86_only = {"_sysctl", "iopl", "ioperm", "modify_ldt", "uselib"}
         for name in seccomp.ALWAYS_BLOCKED + seccomp.NESTING_BLOCKED:
             self.assertIn(name, seccomp.SYSCALLS["x86_64"], name)
@@ -412,7 +412,7 @@ def bwrap_usable():
 
 
 @unittest.skipUnless(bwrap_usable() and sys.platform == "linux" and os.uname().machine in seccomp.AUDIT_ARCH,
-                     "нужен bwrap на x86_64 или aarch64")
+                     "bwrap on x86_64 or aarch64 is required")
 class SeccompRuntimeTests(FakeHome):
     PROBE = r'''
 import ctypes, errno, os
@@ -424,7 +424,7 @@ r, e = sc(@KEYCTL@, 0, 0, 0, 0, 0); out["keyctl"] = errno.errorcode.get(e, e) if
 r, e = sc(@PERF@, 0, 0, 0, 0, 0); out["perf"] = errno.errorcode.get(e, e) if r == -1 else "ok"
 try: os.unshare(0x10000000); out["userns"] = "ok"
 except OSError as ex: out["userns"] = errno.errorcode[ex.errno]
-r, e = sc(@CLONE@, 0x10000000 | 17, 0, 0, 0, 0)  # clone(CLONE_NEWUSER|SIGCHLD) — только если разрешено
+r, e = sc(@CLONE@, 0x10000000 | 17, 0, 0, 0, 0)  # clone(CLONE_NEWUSER|SIGCHLD): only if allowed
 if r == 0: os._exit(0)
 out["clone_ns"] = "ok" if r > 0 else errno.errorcode.get(e, e)
 pid = os.fork()
@@ -436,7 +436,7 @@ print(out)
     ARCH = os.uname().machine
 
     def probe_source(self):
-        """Номера системных вызовов берём из таблицы текущей архитектуры (они разные у x86_64 и aarch64)."""
+        """We take the system call numbers from the table of the current architecture (they differ between x86_64 and aarch64)."""
         nums = seccomp.SYSCALLS[self.ARCH]
         return (self.PROBE.replace("@KEYCTL@", str(nums["keyctl"]))
                 .replace("@PERF@", str(nums["perf_event_open"])).replace("@CLONE@", str(nums["clone"])))
@@ -464,7 +464,7 @@ print(out)
         self.assertEqual(out["fork"], "ok")
 
 
-# ------------------------------------------------------------ шаблон обёртки
+# ------------------------------------------------------------ wrapper template
 
 class WrapperRenderTests(FakeHome):
     def render(self, perms=None, **kw):
@@ -531,7 +531,7 @@ class WrapperRenderTests(FakeHome):
         self.assertNotIn("xdg-dbus-proxy", t)
         self.assertIn(f"add --setenv DBUS_SESSION_BUS_ADDRESS {sandbox.NO_SESSION_BUS}", t)
         self.assertTrue(t.rstrip().splitlines()[-1].startswith("exec "))
-        _, t = self.render(Permissions(portal_filechooser=False))   # диск вместо ОЗУ: нужна уборка, значит без exec
+        _, t = self.render(Permissions(portal_filechooser=False))   # disk instead of RAM: cleanup is needed, so no exec
         self.assertNotIn("xdg-dbus-proxy", t)
         self.assertFalse(t.rstrip().splitlines()[-1].startswith("exec "))
 
@@ -542,18 +542,18 @@ class WrapperRenderTests(FakeHome):
                        "--call=org.freedesktop.portal.Desktop=org.freedesktop.portal.Settings.*", "--talk=org.e.F",
                        "--die-with-parent"):
             self.assertIn(needle, t)
-        self.assertIn("FileChooser", t)                                 # выбор файлов включён по умолчанию
-        self.assertNotIn("--talk=org.freedesktop.portal", t)           # порталы — только по интерфейсам
-        self.assertNotIn("exec ", t.rstrip().splitlines()[-1])         # прокси надо убрать после выхода
+        self.assertIn("FileChooser", t)                                 # the file chooser is on by default
+        self.assertNotIn("--talk=org.freedesktop.portal", t)           # portals only by interface
+        self.assertNotIn("exec ", t.rstrip().splitlines()[-1])         # the proxy must be removed after exit
 
     def test_file_manager_policy(self):
         _, t = self.render(Permissions(dbus_filemanager=True, portal_filechooser=False, feature_disk_tmp=False))
         self.assertIn("--talk=org.freedesktop.FileManager1", t)
-        self.assertIn("xdg-dbus-proxy", t)                              # одного этого права достаточно, чтобы поднять прокси
-        self.assertIn('xdg-dbus-proxy not found (needed for D-Bus access)', t)   # и без прокси запуск должен честно отказать
-        self.assertNotIn("--call=org.freedesktop.portal", t)           # порталы не включались
+        self.assertIn("xdg-dbus-proxy", t)                              # this right alone is enough to start the proxy
+        self.assertIn('xdg-dbus-proxy not found (needed for D-Bus access)', t)   # and without the proxy the launch must honestly refuse
+        self.assertNotIn("--call=org.freedesktop.portal", t)           # portals were not enabled
         _, t = self.render(Permissions())
-        self.assertNotIn("FileManager1", t)                             # по умолчанию закрыто
+        self.assertNotIn("FileManager1", t)                             # closed by default
 
     def test_strict_etc(self):
         _, t = self.render(Permissions(feature_strict_etc=True))
@@ -578,7 +578,7 @@ class WrapperRenderTests(FakeHome):
         self.assertIn("gtk-application-prefer-dark-theme", t)
         self.assertIn("appseal-managed", t)
         _, t = self.render(Permissions(portal_settings=True, filesystem_home=True))
-        self.assertNotIn("gtk-application-prefer-dark-theme", t)    # настоящий ~/.config/gtk-3.0 не перекрываем
+        self.assertNotIn("gtk-application-prefer-dark-theme", t)    # we do not overlay the real ~/.config/gtk-3.0
         _, t = self.render(Permissions(filesystem_home=False, filesystem_videos=True, filesystem_music=True,
                                        filesystem_documents=True))
         for name in ("VIDEOS", "MUSIC", "DOCUMENTS"):
@@ -609,9 +609,9 @@ class DiskTmpRenderTests(FakeHome):
         self.assertIn("add --setenv TMPDIR /var/tmp", on)
         self.assertNotIn("TMPDIR", off)
         self.assertIn("add --tmpfs /var/tmp", off)
-        self.assertIn("--tmpfs /tmp", on)               # /tmp остаётся в памяти
-        self.assertTrue(off.rstrip().splitlines()[-1].startswith("exec "))    # без уборки — прежний exec
-        self.assertNotIn("exec \"${args", on)           # с уборкой — дочерний процесс
+        self.assertIn("--tmpfs /tmp", on)               # /tmp stays in memory
+        self.assertTrue(off.rstrip().splitlines()[-1].startswith("exec "))    # without cleanup: the previous exec
+        self.assertNotIn("exec \"${args", on)           # with cleanup: a child process
         for text in (on, off):
             r = subprocess.run(["bash", "-n"], input=text, text=True, capture_output=True)
             self.assertEqual(r.returncode, 0, r.stderr)
@@ -645,17 +645,17 @@ class DesktopTests(FakeHome):
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
 
-# ------------------------------------------------- настоящий bwrap: обёртка
+# ------------------------------------------------- real bwrap: the wrapper
 
-@unittest.skipUnless(bwrap_usable(), "bwrap недоступен")
+@unittest.skipUnless(bwrap_usable(), "bwrap is unavailable")
 class RealWrapperTests(FakeHome):
-    """Запускаем сгенерированные обёртки по-настоящему."""
+    """We run the generated wrappers for real."""
 
     def run_wrapper(self, perms, body, args=(), env=None):
         app = self.make_appimage(body=body)
         w = self.home / "wrapper.sh"
         sandbox.generate_wrapper(str(app), perms, w, "abc123")
-        base = {k: v for k, v in os.environ.items() if k != "TMPDIR"}      # не зависим от TMPDIR хозяина
+        base = {k: v for k, v in os.environ.items() if k != "TMPDIR"}      # we do not depend on the host's TMPDIR
         return subprocess.run([str(w), *args], capture_output=True, text=True, timeout=60,
                               env=dict(base, **(env or {})))
 
@@ -681,13 +681,13 @@ class RealWrapperTests(FakeHome):
         perms = Permissions(filesystem_downloads=False, portal_filechooser=False)
         r = self.run_wrapper(perms, body, args=[f"file://{docs}/my%20file.txt"])
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(r.stdout.split(), ["hello", "my", "file.txt"], r.stdout)      # other.txt не виден
+        self.assertEqual(r.stdout.split(), ["hello", "my", "file.txt"], r.stdout)      # other.txt is not visible
         r = self.run_wrapper(perms, body, args=[str(docs / "my file.txt"), "/etc/passwd", "relative"])
         self.assertIn("hello", r.stdout)
         self.assertNotIn("secret", r.stdout)
 
     def test_videos_folder_allows_saving_next_to_source_with_cyrillic_path(self):
-        # сценарий compressO: результат пишется рядом с исходником в ~/Видео, без портала
+        # the compressO scenario: the result is written next to the source in ~/Видео, without the portal
         vid = self.home / "Видео"
         vid.mkdir()
         (vid / "HIV.mp4").write_text("v\n")
@@ -701,7 +701,7 @@ class RealWrapperTests(FakeHome):
         self.assertEqual(r.stdout.split(), ["v", "SAVED"], r.stderr)
         self.assertEqual(sorted(p.name for p in vid.iterdir()), ["HIV.mp4", "compressO-HIV.mp4"])
         perms = Permissions(filesystem_home=False, filesystem_videos=False, portal_filechooser=False)
-        r = self.run_wrapper(perms, body, env=env)                   # без разрешения папка не видна
+        r = self.run_wrapper(perms, body, env=env)                   # without the permission the folder is not visible
         self.assertNotIn("SAVED", r.stdout)
 
     def test_dark_scheme_creates_managed_gtk_settings_and_light_removes_it(self):
@@ -728,7 +728,7 @@ class RealWrapperTests(FakeHome):
         self.assertNotIn("prefer-dark", r.stdout)
         self.assertFalse(ini.exists())
         ini.parent.mkdir(parents=True, exist_ok=True)
-        ini.write_text("[Settings]\ngtk-font-name=Foo\n")             # чужой файл не трогаем
+        ini.write_text("[Settings]\ngtk-font-name=Foo\n")             # we do not touch a foreign file
         scheme("prefer-dark")
         self.run_wrapper(perms, body, env=env)
         self.assertEqual(ini.read_text(), "[Settings]\ngtk-font-name=Foo\n")
@@ -743,10 +743,10 @@ class RealWrapperTests(FakeHome):
                 'ls "$XDG_CACHE_HOME"/appseal/tmp/*/marker\nexit 7\n')
         r = self.run_wrapper(Permissions(filesystem_home=True, portal_filechooser=False), body, env=env)
         lines = r.stdout.split()
-        self.assertEqual(r.returncode, 7, r.stderr)           # код выхода приложения сохраняется
+        self.assertEqual(r.returncode, 7, r.stderr)           # the application's exit code is preserved
         self.assertEqual(lines[0], "/var/tmp")
         self.assertTrue(lines[1].startswith(str(cache / "appseal" / "tmp")), r.stdout)
-        self.assertEqual(list((cache / "appseal" / "tmp").iterdir()), [])  # после выхода пусто
+        self.assertEqual(list((cache / "appseal" / "tmp").iterdir()), [])  # empty after exit
 
     def test_disk_tmp_can_be_turned_off(self):
         cache, env = self._disk_env()
@@ -758,23 +758,23 @@ class RealWrapperTests(FakeHome):
     def test_stale_tmp_dirs_of_dead_launches_are_removed(self):
         cache, env = self._disk_env()
         root = cache / "appseal" / "tmp"
-        (root / "4194999").mkdir(parents=True)          # такого процесса нет
+        (root / "4194999").mkdir(parents=True)          # there is no such process
         (root / "4194999" / "junk").write_text("x")
         (root / "not-a-pid").mkdir()
-        (root / str(os.getpid())).mkdir()               # процесс жив (это сам тест)
+        (root / str(os.getpid())).mkdir()               # the process is alive (it is the test itself)
         r = self.run_wrapper(Permissions(), "#!/bin/sh\ntrue\n", env=env)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(sorted(x.name for x in root.iterdir()), sorted(["not-a-pid", str(os.getpid())]))
 
     def test_disk_tmp_falls_back_to_ram_when_cache_is_unwritable(self):
         blocker = self.home / "blocker"
-        blocker.write_text("файл вместо каталога")
+        blocker.write_text("a file instead of a directory")
         r = self.run_wrapper(Permissions(), '#!/bin/sh\necho "[${TMPDIR:-}]"\necho x > /var/tmp/m\n',
                              env={"XDG_CACHE_HOME": str(blocker)})
         self.assertEqual((r.returncode, r.stdout.strip()), (0, "[]"), r.stderr)
 
     def test_display_environment_is_discovered_when_host_did_not_pass_it(self):
-        # Как при flatpak-spawn --host: ни DISPLAY, ни WAYLAND_DISPLAY, ни XAUTHORITY в окружении нет.
+        # As with flatpak-spawn --host: neither DISPLAY, nor WAYLAND_DISPLAY, nor XAUTHORITY is in the environment.
         import socket
         run = self.home / "run"
         run.mkdir(mode=0o700, exist_ok=True)
@@ -828,7 +828,7 @@ class RealWrapperTests(FakeHome):
         info = am.get_appimage_info(self.make_appimage())
         variants = dict(diagnose.build_variants(info, Permissions()))
         for label, old, _new in diagnose.RELAXATIONS:
-            self.assertIn(label, variants, f"шаблон «{old}» не найден в обёртке — диагностика устарела")
+            self.assertIn(label, variants, f"the pattern «{old}» was not found in the wrapper: the diagnostics are out of date")
         base = variants["normal launch (as from the menu)"]
         self.assertNotEqual(variants["without IPC isolation"], base)
         self.assertNotIn("--unshare-ipc", variants["without IPC isolation"])
@@ -843,7 +843,7 @@ class RealWrapperTests(FakeHome):
         self.assertIn("add --setenv WAYLAND_DEBUG 1", variants["with verbose output (WAYLAND_DEBUG, G_MESSAGES_DEBUG)"])
 
     def test_session_bus_value_is_accepted_by_rust_style_address_parsers(self):
-        # «disabled:» ломал Tauri/zbus («unsupported transport»): значение должно быть обычным unix-адресом
+        # "disabled:" broke Tauri/zbus ("unsupported transport"): the value must be an ordinary unix address
         self.assertTrue(sandbox.NO_SESSION_BUS.startswith("unix:path=/"))
 
     def test_diagnose_run_variant_detects_alive_and_failed_apps_and_cleans_up(self):
@@ -884,7 +884,7 @@ class RealWrapperTests(FakeHome):
 
     def test_network_off(self):
         r = self.run_wrapper(Permissions(network=False), "#!/bin/sh\ntail -n +3 /proc/net/dev | wc -l\n")
-        self.assertEqual((r.returncode, r.stdout.strip()), (0, "1"), r.stderr)       # только lo
+        self.assertEqual((r.returncode, r.stdout.strip()), (0, "1"), r.stderr)       # only lo
 
     def test_missing_appimage_gives_clear_error(self):
         app = self.make_appimage()
@@ -898,7 +898,7 @@ class RealWrapperTests(FakeHome):
     def test_strict_etc_hides_hostname_but_runs(self):
         body = "#!/bin/sh\n[ -e /etc/hostname ] && echo HOSTNAME || echo NOHOSTNAME\n[ -e /etc/passwd ] && echo PASSWD\n[ -e /etc/ld.so.cache ] && echo LDCACHE\n"
         if not pathlib.Path("/etc/hostname").exists():
-            self.skipTest("на хосте нет /etc/hostname")
+            self.skipTest("the host has no /etc/hostname")
         r = self.run_wrapper(Permissions(feature_strict_etc=True), body)
         self.assertEqual(r.stdout.split(), ["NOHOSTNAME", "PASSWD", "LDCACHE"], r.stderr)
         r = self.run_wrapper(Permissions(feature_strict_etc=False), body)
@@ -906,21 +906,21 @@ class RealWrapperTests(FakeHome):
 
     def test_seccomp_is_active_in_wrapper(self):
         if os.uname().machine not in seccomp.AUDIT_ARCH:
-            self.skipTest("seccomp-фильтр рассчитан на x86_64 и aarch64")
+            self.skipTest("the seccomp filter is built for x86_64 and aarch64")
         keyctl = seccomp.SYSCALLS[os.uname().machine]["keyctl"]
         body = f'#!{sys.executable}\nimport ctypes\nl = ctypes.CDLL(None, use_errno=True)\nprint(l.syscall({keyctl},0,0,0,0,0), ctypes.get_errno())\n'
         r = self.run_wrapper(Permissions(feature_seccomp=True), body)
         self.assertEqual(r.stdout.split(), ["-1", "1"], r.stderr)            # EPERM
         r = self.run_wrapper(Permissions(feature_seccomp=False), body)
-        self.assertNotEqual(r.stdout.split()[1:], ["1"], r.stderr)           # без фильтра — не EPERM
+        self.assertNotEqual(r.stdout.split()[1:], ["1"], r.stderr)           # without the filter: not EPERM
 
     def test_no_dbus_variables_without_policy(self):
         r = self.run_wrapper(Permissions(), '#!/bin/sh\necho "[${DBUS_SESSION_BUS_ADDRESS:-}]"\n',
                              env={"DBUS_SESSION_BUS_ADDRESS": "unix:path=/nonexistent"})
-        self.assertEqual(r.stdout.strip(), f"[{sandbox.NO_SESSION_BUS}]", r.stderr)    # а не пусто: иначе autolaunch
+        self.assertEqual(r.stdout.strip(), f"[{sandbox.NO_SESSION_BUS}]", r.stderr)    # and not empty: otherwise autolaunch
 
 
-# ----------------------------------------------- настоящий D-Bus-прокси
+# ----------------------------------------------- real D-Bus proxy
 
 BUS_CONFIG = """<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Configuration 1.0//EN"
  "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
@@ -970,13 +970,13 @@ def _tools_for_dbus():
     return gi_py if ok and bwrap_usable() else None
 
 
-@unittest.skipUnless(_tools_for_dbus(), "нужны bwrap, dbus-daemon, xdg-dbus-proxy, gdbus и python с gi")
+@unittest.skipUnless(_tools_for_dbus(), "bwrap, dbus-daemon, xdg-dbus-proxy, gdbus and python with gi are required")
 class DbusProxyTests(FakeHome):
     def setUp(self):
         super().setUp()
         self.bus_sock = self.home / "bus.sock"
-        # Свой минимальный конфиг: без servicedir, чтобы шина не запускала настоящие сервисы
-        # (gvfs, nautilus, xdg-desktop-portal) и они не монтировали FUSE в наш временный каталог.
+        # Our own minimal config: without servicedir, so the bus does not start real services
+        # (gvfs, nautilus, xdg-desktop-portal) and they do not mount FUSE into our temporary directory.
         conf = self.home / "bus.conf"
         conf.write_text(BUS_CONFIG.format(addr=self.addr_str(self.bus_sock)))
         self.daemon = subprocess.Popen(["dbus-daemon", "--nofork", f"--config-file={conf}"],
@@ -1027,7 +1027,7 @@ class DbusProxyTests(FakeHome):
         r = self.call(Permissions(dbus_session_talk=["org.other.Name"]), "org.test.Service", "/org/test", "org.test.Iface.Ping")
         self.assertNotIn(":ok", r.stdout)
         r = self.call(Permissions(), "org.test.Service", "/org/test", "org.test.Iface.Ping")
-        self.assertNotIn(":ok", r.stdout)                              # без политики шины просто нет
+        self.assertNotIn(":ok", r.stdout)                              # without a policy there is simply no bus
 
     def test_portal_interfaces_are_filtered_individually(self):
         perms = Permissions(portal_settings=True, portal_filechooser=False)
@@ -1040,7 +1040,7 @@ class DbusProxyTests(FakeHome):
         self.assertNotIn(":ok", r.stdout)
 
     def test_file_manager_show_items_only_when_allowed(self):
-        # «Показать в папке» (Tauri, Electron и др.) вызывает FileManager1.ShowItems на сессионной шине
+        # "Show in folder" (Tauri, Electron and others) calls FileManager1.ShowItems on the session bus
         show = ("/org/freedesktop/FileManager1", "org.freedesktop.FileManager1.ShowItems", "\"['file:///tmp/x.mp4']\" \"\"")
         r = self.call(Permissions(dbus_filemanager=True), "org.freedesktop.FileManager1", show[0], show[1], show[2])
         self.assertIn("org.freedesktop.FileManager1:ok", r.stdout, r.stdout + r.stderr)
@@ -1048,11 +1048,11 @@ class DbusProxyTests(FakeHome):
                       Permissions(dbus_session_talk=["org.other.Name"])):
             r = self.call(perms, "org.freedesktop.FileManager1", show[0], show[1], show[2])
             self.assertNotIn(":ok", r.stdout, r.stdout)
-        # разрешение относится только к файловому менеджеру: другие имена по-прежнему закрыты
+        # the permission applies only to the file manager: other names stay closed
         r = self.call(Permissions(dbus_filemanager=True), "org.test.Service", "/org/test", "org.test.Iface.Ping")
         self.assertNotIn(":ok", r.stdout, r.stdout)
 
-    APP_ID = "io.github.tamikhui.Appseal.Apph"       # хэш «h» в тестовых обёртках
+    APP_ID = "io.github.tamikhui.Appseal.Apph"       # the hash "h" in the test wrappers
 
     def _fake_document_portal(self):
         d = self.run_dir / "doc" / "by-app" / self.APP_ID
@@ -1071,7 +1071,7 @@ class DbusProxyTests(FakeHome):
         return out
 
     def test_file_chooser_portal_identifies_app_like_flatpak(self):
-        """Портал читает /proc/<pid прокси>/root/.flatpak-info и $XDG_RUNTIME_DIR/.flatpak/<экземпляр>/bwrapinfo.json."""
+        """The portal reads /proc/<proxy pid>/root/.flatpak-info and $XDG_RUNTIME_DIR/.flatpak/<instance>/bwrapinfo.json."""
         self._fake_document_portal()
         app = self.make_appimage(body='#!/bin/sh\necho "[$GTK_USE_PORTAL]"\nls "$XDG_RUNTIME_DIR/doc"\nsleep 60\n')
         w = self.home / "w.sh"
@@ -1080,7 +1080,7 @@ class DbusProxyTests(FakeHome):
                                 env=dict(os.environ, DBUS_SESSION_BUS_ADDRESS=self.addr))
         self.addCleanup(self._kill, proc)
         self.assertEqual(proc.stdout.readline().strip(), "[1]")
-        self.assertEqual(proc.stdout.readline().strip(), "hello")        # by-app/<id> подключён как doc
+        self.assertEqual(proc.stdout.readline().strip(), "hello")        # by-app/<id> is mounted as doc
         infos = []
         for _ in range(50):
             infos = list((self.run_dir / ".flatpak").glob("*/bwrapinfo.json"))
@@ -1114,7 +1114,7 @@ class DbusProxyTests(FakeHome):
         self.assertNotIn(":ok", r.stdout)
 
     def test_without_document_portal_file_chooser_is_skipped_quietly(self):
-        # Нет $XDG_RUNTIME_DIR/doc: приложение запускается, прокси не нужен, шины внутри нет.
+        # No $XDG_RUNTIME_DIR/doc: the application starts, no proxy is needed, and there is no bus inside.
         app = self.make_appimage(body='#!/bin/sh\necho "[${GTK_USE_PORTAL:-}][$DBUS_SESSION_BUS_ADDRESS]"\n')
         w = self.home / "w.sh"
         sandbox.generate_wrapper(str(app), Permissions(), w, "h")
@@ -1141,7 +1141,7 @@ class DbusProxyTests(FakeHome):
         self.assertEqual(r.returncode, 7, r.stderr)
 
 
-# ------------------------------------------------------------- метаданные
+# ------------------------------------------------------------- metadata
 
 class MetaParseTests(FakeHome):
     def test_parse_desktop_and_locale(self):
@@ -1155,7 +1155,7 @@ class MetaParseTests(FakeHome):
         finally:
             for k, v in old.items():
                 os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
-        self.assertEqual(appimage_meta.parse_desktop("мусор"), {})
+        self.assertEqual(appimage_meta.parse_desktop("garbage"), {})
 
     def test_safe_file_rejects_symlink_out_of_root(self):
         root = self.home / "root"
@@ -1165,7 +1165,7 @@ class MetaParseTests(FakeHome):
         (root / "ok.png").write_bytes(PNG)
         self.assertIsNone(appimage_meta._safe_file(root, root / "link.png", 1000))
         self.assertIsNotNone(appimage_meta._safe_file(root, root / "ok.png", 1000))
-        self.assertIsNone(appimage_meta._safe_file(root, root / "ok.png", 10))     # слишком большой
+        self.assertIsNone(appimage_meta._safe_file(root, root / "ok.png", 10))     # too big
 
     def test_icon_kind_checks_content_not_name(self):
         f = self.home / "x.png"
@@ -1178,7 +1178,7 @@ class MetaParseTests(FakeHome):
 
 
 FAKE_EXTRACTING_APPIMAGE = """#!/bin/sh
-# поддельный AppImage: умеет только --appimage-extract <шаблон>
+# a fake AppImage: it only supports --appimage-extract <pattern>
 if [ "$1" = "--appimage-extract" ]; then
   mkdir -p squashfs-root
   case "$2" in
@@ -1188,7 +1188,7 @@ if [ "$1" = "--appimage-extract" ]; then
   esac
   exit 0
 fi
-echo "запущено приложение" >&2
+echo "application started" >&2
 exit 3
 """.replace("@PNG@", base64.b64encode(PNG).decode())
 
@@ -1199,7 +1199,7 @@ class PackagingTests(unittest.TestCase):
         meson = (src / "meson.build").read_text()
         missing = [f.name for f in sorted(src.glob("*.py"))
                    if f.name != "appseal.py" and f"'{f.name}'" not in meson]
-        self.assertEqual(missing, [], "модули не попадут в установку (ModuleNotFoundError у пользователя)")
+        self.assertEqual(missing, [], "these modules will not be installed (ModuleNotFoundError for the user)")
 
 
 class MenuEntriesTests(FakeHome):
@@ -1229,7 +1229,7 @@ class MenuEntriesTests(FakeHome):
         self.assertIn("NoDisplay=true", f.read_text())
         self.assertIn("Icon=x", f.read_text())
         self.assertNotIn("NoDisplay", other.read_text())
-        self.assertEqual(menu_entries.hide_foreign([self.info]), [])          # повторно — без изменений
+        self.assertEqual(menu_entries.hide_foreign([self.info]), [])          # again: no changes
         self.assertEqual(menu_entries.restore(self.info["hash"]), [f])
         self.assertEqual(f.read_text(), before)
         self.assertFalse(paths.hidden_entries_dir(self.info["hash"]).exists())
@@ -1247,10 +1247,10 @@ class MenuEntriesTests(FakeHome):
     def test_entry_regenerated_by_other_tool_is_hidden_again_and_not_clobbered_on_restore(self):
         f = self.entry("tool.desktop", f"Exec={self.app}")
         menu_entries.hide_foreign([self.info])
-        f.write_text(f"[Desktop Entry]\nType=Application\nName=New\nExec={self.app}\n")   # менеджер пересоздал
+        f.write_text(f"[Desktop Entry]\nType=Application\nName=New\nExec={self.app}\n")   # the manager recreated it
         self.assertEqual(menu_entries.hide_foreign([self.info]), [f])
         self.assertIn("Name=New", f.read_text())
-        f.write_text(f.read_text() + "X-Edited=1\n")                              # пользователь изменил после нас
+        f.write_text(f.read_text() + "X-Edited=1\n")                              # the user edited it after us
         self.assertEqual(menu_entries.restore(self.info["hash"]), [])
         self.assertIn("X-Edited=1", f.read_text())
 
@@ -1270,7 +1270,7 @@ class SearchDirsTests(FakeHome):
         self.assertEqual(settings.search_dirs(), [str(self.home / "Games"), "~/"])
         names = [p.name for p in am.find_appimages()]
         self.assertIn("Doom-1.0.AppImage", names)
-        self.assertNotIn("Doom-1.0.AppImage", [p.name for p in am.find_appimages(extra_dirs=[])])   # явный список главнее
+        self.assertNotIn("Doom-1.0.AppImage", [p.name for p in am.find_appimages(extra_dirs=[])])   # an explicit list wins
 
 
 class AutoProtectTests(FakeHome):
@@ -1287,7 +1287,7 @@ class AutoProtectTests(FakeHome):
         paths.settings_path().parent.mkdir(parents=True)
         paths.settings_path().write_text('{"auto_protect": "yes", "opted_out": [1, "ok"]}')
         self.assertEqual(settings.load(), {"auto_protect": True, "opted_out": ["ok"], "search_dirs": [], "language": ""})
-        paths.settings_path().write_text("не json")
+        paths.settings_path().write_text("not json")
         self.assertTrue(settings.auto_protect())
 
     def test_sync_protects_executables_only_respects_opt_out_and_switch(self):
@@ -1303,7 +1303,7 @@ class AutoProtectTests(FakeHome):
         self.assertTrue(sandbox.is_integrated(good["name"], good["hash"]))
         self.assertFalse(sandbox.is_integrated(refused["name"], refused["hash"]))
         self.assertFalse(sandbox.is_integrated(noexec["name"], noexec["hash"]))
-        self.assertEqual(profiles.sync([good])["protected"], [])               # повтор — без изменений
+        self.assertEqual(profiles.sync([good])["protected"], [])               # again: no changes
 
         settings.set_auto_protect(False)
         late = self.info_for(self.make_appimage("a/Late-1.0.AppImage"))
@@ -1325,7 +1325,7 @@ class AutoProtectTests(FakeHome):
         self.assertFalse(sandbox.is_integrated(info["name"], info["hash"]))
 
 
-@unittest.skipUnless(bwrap_usable(), "bwrap недоступен")
+@unittest.skipUnless(bwrap_usable(), "bwrap is unavailable")
 class MetaExtractTests(FakeHome):
     def test_extract_reads_name_and_icon_and_ignores_hostile_symlink(self):
         app = self.make_appimage("a/Fake-1.0.AppImage", FAKE_EXTRACTING_APPIMAGE)
@@ -1334,10 +1334,10 @@ class MetaExtractTests(FakeHome):
         meta = appimage_meta.extract(str(app), info["hash"])
         self.assertEqual((meta["name"], meta["comment"], meta["icon"]), ("Fake App", "Just a test", "icon.png"))
         icon = appimage_meta.icon_file(info["hash"], meta)
-        self.assertEqual(icon.read_bytes(), PNG)                       # не /etc/passwd через .DirIcon
+        self.assertEqual(icon.read_bytes(), PNG)                       # not /etc/passwd through .DirIcon
         self.assertEqual(appimage_meta.cached(info["hash"], app), meta)
         self.assertFalse((paths.meta_dir(info["hash"]) / "raw").exists())
-        # файл изменился -> кэш устарел
+        # the file has changed -> the cache is stale
         app.write_text(FAKE_EXTRACTING_APPIMAGE + "\n# change\n")
         self.assertIsNone(appimage_meta.cached(info["hash"], app))
 
@@ -1365,7 +1365,7 @@ class MetaExtractTests(FakeHome):
         self.assertIsNone(appimage_meta._safe_file(root, root / "a", 4096))
 
     def test_extracted_app_is_not_given_home_or_network(self):
-        # Поддельный AppImage при «извлечении» пытается прочитать HOME и выйти в сеть.
+        # During "extraction" the fake AppImage tries to read HOME and reach the network.
         body = FAKE_EXTRACTING_APPIMAGE.replace(
             'mkdir -p squashfs-root',
             'mkdir -p squashfs-root; [ -e "$HOME/../secret.txt" ] && echo LEAK > /out/leak.txt; '
@@ -1385,15 +1385,15 @@ class MetaExtractTests(FakeHome):
         text = d.read_text()
         self.assertIn("Name=Fake App (Appseal)", text)
         self.assertIn(f"Icon={paths.meta_dir(info['hash'])}/icon.png", text)
-        self.assertEqual(w.name, f"appseal-Fake-{info['hash'][:6]}")      # имя файла остаётся стабильным
+        self.assertEqual(w.name, f"appseal-Fake-{info['hash'][:6]}")      # the file name stays stable
 
 
-# ------------------------------------------------------------ CLI и MIME
+# ------------------------------------------------------------ CLI and MIME
 
-@unittest.skipUnless(bwrap_usable(), "bwrap недоступен")
+@unittest.skipUnless(bwrap_usable(), "bwrap is unavailable")
 class CliTests(FakeHome):
     def run_cli(self, *args):
-        # Язык фиксируем: иначе сообщения зависят от локали машины, где идут тесты (в CI — английские).
+        # We pin the language: otherwise the messages depend on the locale of the machine running the tests (in CI they are English).
         env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", LANGUAGE="", LC_ALL="C.UTF-8", LANG="C.UTF-8")
         env.pop("APPSEAL_LOCALEDIR", None)
         return subprocess.run([sys.executable, "-I", str(SRC / "appseal.py"), *args],
