@@ -13,7 +13,7 @@ Chaque AppImage est lancé via [bubblewrap](https://github.com/containers/bubble
 
 ## Fonctionnalités
 
-- Autorisations par application et paramètres communs sous « Tous les AppImages ». Si une valeur correspond au paramètre commun, la dérogation est automatiquement supprimée.
+- Autorisations par application et paramètres communs sous « Tous les AppImage ». Si une valeur correspond au paramètre commun, la surcharge est automatiquement supprimée.
 - Dossier personnel privé par défaut. Vous pouvez autoriser séparément l’accès à Téléchargements, Images, Vidéos, Musique, Documents ou à l’ensemble de `~`.
 - Réseau, sockets X11/Wayland, audio (PulseAudio/PipeWire), GPU, KVM, USB et caméras.
 - Portails avec filtrage D-Bus : sélecteur de fichiers, apparence (thème), notifications, ouverture de liens et noms de services personnalisés.
@@ -28,7 +28,7 @@ Chaque AppImage est lancé via [bubblewrap](https://github.com/containers/bubble
 Russe, portugais, anglais, allemand, français, polonais, arabe, ukrainien, turc, espagnol, japonais, chinois simplifié et chinois traditionnel.
 
 - **Par défaut :** Appseal utilise la langue du système (`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`). Si aucune traduction n’est disponible pour cette langue, l’interface s’affiche en anglais.
-- **Choix manuel :** Tous les AppImages → Paramètres communs → Langue. Les noms des langues sont affichés dans leur propre langue. Le choix prend effet après le redémarrage ; « Langue du système » rétablit la sélection automatique.
+- **Choix manuel :** Tous les AppImages → Paramètres communs → Langue. Les noms des langues sont affichés dans leur propre langue. Le choix prend effet après le redémarrage ; « Selon le système » rétablit la sélection automatique.
 - L’arabe s’affiche de droite à gauche.
 - Les messages affichés par `appseal --run` sont traduits, tout comme le récapitulatif de `--sync` ; les messages d’erreur individuels de `--sync` ne sont pas encore traduits. Le rapport `--diagnose` ainsi que les messages propres à Appseal dans les journaux et les scripts wrapper générés sont actuellement disponibles uniquement en anglais.
 
