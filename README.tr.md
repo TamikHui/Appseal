@@ -1,8 +1,12 @@
-# Appseal
+<p align="center">
+  <img src="data/icons/hicolor/512x512/apps/io.github.tamikhui.Appseal.png" width="128" alt="Appseal icon">
+</p>
 
-[English](README.md) · [Русский](README.ru.md) · [Português](README.pt.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [Українська](README.uk.md) · [Polski](README.pl.md) · **Türkçe** · [العربية](README.ar.md)
+<h1 align="center">Appseal</h1>
 
 [![tests](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml/badge.svg)](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml) [![Get it on FlatPark](https://img.shields.io/badge/Get%20it%20on-FlatPark-4a86cf?logo=flatpak&logoColor=white)](https://flatpark.org/apps/io.github.tamikhui.Appseal/)
+
+[English](README.md) · [Русский](README.ru.md) · [Português](README.pt.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [Українська](README.uk.md) · [Polski](README.pl.md) · **Türkçe** · [العربية](README.ar.md)
 
 Appseal, [Flatseal](https://github.com/tchx84/Flatseal) tarzında, AppImage uygulamalarının korumalı alan izinlerini yönetmek için grafiksel bir araçtır. Her AppImage, [bubblewrap](https://github.com/containers/bubblewrap) üzerinden yalnızca sizin verdiğiniz izinlerle başlatılır.
 
