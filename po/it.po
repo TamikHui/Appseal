@@ -33,7 +33,7 @@ msgid ""
 "bubblewrap with exactly the access you allow: home folder or selected user "
 "folders, network, display and audio sockets, GPU, KVM, USB and cameras, plus "
 "filtered access to desktop portals."
-msgstr "O Appseal é uma ferramenta gráfica para gerenciar as permissões de sandbox de aplicativos AppImage, no espírito do Flatseal. Cada AppImage é iniciado pelo bubblewrap com exatamente o acesso que você permitir: pasta pessoal ou pastas selecionadas, rede, sockets de vídeo e áudio, GPU, KVM, USB e câmeras, além de acesso filtrado aos portais da área de trabalho."
+msgstr "Appseal è uno strumento grafico per gestire i permessi della sandbox delle applicazioni AppImage, nello spirito di Flatseal. Ogni AppImage viene avviato tramite bubblewrap con i soli accessi consentiti: cartella home o cartelle utente selezionate, rete, socket video e audio, GPU, KVM, USB e fotocamere, oltre all'accesso filtrato ai portali del desktop."
 
 #: data/io.github.tamikhui.Appseal.metainfo.xml.in:17
 msgid ""
@@ -41,7 +41,7 @@ msgid ""
 "AppImages, and changes are applied instantly: Appseal keeps a launcher "
 "script and a menu entry up to date. Moving an AppImage to another folder "
 "keeps its settings."
-msgstr "As permissões são guardadas por aplicativo, com padrões globais para todos os AppImages, e as alterações são aplicadas na hora: o Appseal mantém atualizados um script de inicialização e uma entrada de menu. Mover um AppImage para outra pasta mantém as configurações dele."
+msgstr "I permessi vengono memorizzati per ogni applicazione, con valori predefiniti globali per tutti gli AppImage. Le modifiche vengono applicate immediatamente: Appseal mantiene aggiornati lo script di avvio e la voce nel menu. Spostando un AppImage in un'altra cartella, le sue impostazioni vengono conservate."
 
 #: data/io.github.tamikhui.Appseal.metainfo.xml.in:41
 msgid "Per-application file system permissions"
@@ -75,12 +75,12 @@ msgstr "Appseal: permesso di esecuzione mancante: {path}"
 msgid ""
 "Protected: {protected}; menu entries hidden: {hidden}; skipped (no "
 "permission to execute): {skipped}"
-msgstr "Protegidos: {protected}; entradas de menu ocultadas: {hidden}; ignorados (sem permissão de execução): {skipped}"
+msgstr "Protetti: {protected}; voci di menu nascoste: {hidden}; ignorati (permesso di esecuzione mancante): {skipped}"
 
 #: src/appseal.py:71
 #, python-brace-format
 msgid "GTK 4 / libadwaita not found: {error}"
-msgstr "GTK 4 / libadwaita não encontrado: {error}"
+msgstr "GTK 4 / libadwaita non trovato: {error}"
 
 #: src/editors.py:77
 msgid "Choose folder…"
@@ -105,7 +105,7 @@ msgstr "Cartelle personalizzate"
 #: src/editors.py:153
 msgid ""
 "Extra access to folders. ~ is the home folder; the pencil allows writing."
-msgstr "Acesso extra a pastas. ~ é a pasta pessoal; o lápis permite gravação."
+msgstr "Accesso aggiuntivo alle cartelle. ~ indica la cartella home; la matita consente la scrittura."
 
 #: src/editors.py:154
 msgid "Path, e.g. ~/Music"
@@ -126,11 +126,11 @@ msgstr "Cartelle di ricerca AppImage"
 #: src/editors.py:167
 #, python-brace-format
 msgid "In addition to {dirs}. ~ is the home folder."
-msgstr "Além de {dirs}. ~ é a pasta pessoal."
+msgstr "In aggiunta a {dirs}. ~ indica la cartella home."
 
 #: src/editors.py:168
 msgid "Path, e.g. ~/Games"
-msgstr "Caminho, p. ex. ~/Jogos"
+msgstr "Percorso, ad es. ~/Games"
 
 #: src/editors.py:173
 msgid "Environment variables"
@@ -142,7 +142,7 @@ msgstr "NOME=valore"
 
 #: src/editors.py:178
 msgid "Name, e.g. org.freedesktop.Notifications"
-msgstr "Nome, p. ex. org.freedesktop.Notifications"
+msgstr "Nome, ad es. org.freedesktop.Notifications"
 
 #: src/window.py:49
 msgctxt "size unit"
@@ -172,7 +172,7 @@ msgstr "Cartella home"
 msgid ""
 "The whole ~. Off (default): the app gets its own private HOME and receives "
 "files through the file chooser dialog"
-msgstr "Todo o ~. Desativado (padrão): o aplicativo tem seu próprio HOME privado e recebe arquivos pelo diálogo de seleção"
+msgstr "Tutta la cartella ~. Disattivato (predefinito): l'app usa una propria HOME privata e riceve i file tramite la finestra di selezione file."
 
 #: src/window.py:61
 msgid "Downloads"
@@ -180,7 +180,7 @@ msgstr "Download"
 
 #: src/window.py:61
 msgid "XDG downloads folder (follows the system language)"
-msgstr "Pasta XDG de downloads (segue o idioma do sistema)"
+msgstr "Cartella Download di XDG (segue la lingua del sistema)"
 
 #: src/window.py:62
 msgid "Pictures"
@@ -188,7 +188,7 @@ msgstr "Immagini"
 
 #: src/window.py:62
 msgid "XDG pictures folder"
-msgstr "Pasta XDG de imagens"
+msgstr "Cartella Immagini di XDG"
 
 #: src/window.py:63
 msgid "Videos"
@@ -198,7 +198,7 @@ msgstr "Video"
 msgid ""
 "XDG videos folder. Needed if the app saves its result next to the source "
 "file (then it is better to turn off “Portal: file chooser”)"
-msgstr "Pasta XDG de vídeos. Necessária se o aplicativo salva o resultado ao lado do arquivo original (nesse caso, é melhor desativar “Portal: seletor de arquivos”)"
+msgstr "Cartella Video di XDG. Necessaria se l'app salva il risultato accanto al file originale (in tal caso è meglio disattivare «Portale: selezione file»)."
 
 #: src/window.py:64
 msgid "Music"
@@ -206,7 +206,7 @@ msgstr "Musica"
 
 #: src/window.py:64
 msgid "XDG music folder"
-msgstr "Pasta XDG de música"
+msgstr "Cartella Musica di XDG"
 
 #: src/window.py:65
 msgid "Documents"
@@ -214,7 +214,7 @@ msgstr "Documenti"
 
 #: src/window.py:65
 msgid "XDG documents folder"
-msgstr "Pasta XDG de documentos"
+msgstr "Cartella Documenti di XDG"
 
 #: src/window.py:66 src/window.py:87
 msgid "Network"
@@ -230,7 +230,7 @@ msgstr "Socket Wayland"
 
 #: src/window.py:68
 msgid "Gives access to all windows of the X server — Wayland is safer"
-msgstr "Dá acesso a todas as janelas do servidor X — o Wayland é mais seguro"
+msgstr "Consente l'accesso a tutte le finestre del server X — Wayland è più sicuro."
 
 #: src/window.py:69
 msgid "Sound"
@@ -238,7 +238,7 @@ msgstr "Audio"
 
 #: src/window.py:70
 msgid "Screen recording and modern audio"
-msgstr "Gravação de tela e áudio moderno"
+msgstr "Registrazione dello schermo e audio moderno"
 
 #: src/window.py:74
 msgid "Cameras"
@@ -246,83 +246,83 @@ msgstr "Fotocamere"
 
 #: src/window.py:75
 msgid "Portal: appearance"
-msgstr "Portal: aparência"
+msgstr "Portale: aspetto"
 
 #: src/window.py:75
 msgid "The system’s light/dark scheme and fonts"
-msgstr "Esquema claro/escuro e fontes do sistema"
+msgstr "Schema chiaro/scuro e caratteri del sistema"
 
 #: src/window.py:76
 msgid "Portal: notifications"
-msgstr "Portal: notificações"
+msgstr "Portale: notifiche"
 
 #: src/window.py:76
 msgid "Showing notifications"
-msgstr "Exibição de notificações"
+msgstr "Visualizzazione delle notifiche"
 
 #: src/window.py:77
 msgid "Portal: open link"
-msgstr "Portal: abrir link"
+msgstr "Portale: apertura link"
 
 #: src/window.py:77
 msgid "Opening links in the host browser"
-msgstr "Abertura de links no navegador do host"
+msgstr "Apertura dei link nel browser del sistema host"
 
 #: src/window.py:78
 msgid "Portal: file chooser"
-msgstr "Portal: seletor de arquivos"
+msgstr "Portale: selezione file"
 
 #: src/window.py:78
 msgid ""
 "The system shows the “Open” and “Save” dialogs; the app only receives the "
 "files you pick. New files cannot be created next to the chosen one — for "
 "such apps, turn this off and grant access to the needed folder"
-msgstr "O sistema mostra os diálogos “Abrir” e “Salvar”; o aplicativo recebe apenas os arquivos escolhidos. Não é possível criar novos arquivos ao lado do escolhido — para esses aplicativos, desative esta opção e dê acesso à pasta necessária"
+msgstr "Il sistema mostra le finestre di dialogo «Apri» e «Salva»; l'app riceve solo i file selezionati. Non è possibile creare nuovi file accanto a quello scelto — per queste applicazioni, disattiva questa opzione e concedi l'accesso alla cartella necessaria."
 
 #: src/window.py:79
 msgid "File manager: show in folder"
-msgstr "Gerenciador de arquivos: mostrar na pasta"
+msgstr "Gestore file: mostra nella cartella"
 
 #: src/window.py:79
 msgid ""
 "The “Show in folder” button: the app can ask the system file manager to "
 "highlight a file. It cannot read or open files this way"
-msgstr "O botão “Mostrar na pasta”: o aplicativo pode pedir ao gerenciador de arquivos do sistema que destaque um arquivo. Por esse meio ele não consegue ler nem abrir arquivos"
+msgstr "Il pulsante «Mostra nella cartella»: l'app può chiedere al gestore file di sistema di evidenziare un file. In questo modo non può leggere né aprire i file."
 
 #: src/window.py:80
 msgid "System call filter"
-msgstr "Filtro de chamadas de sistema"
+msgstr "Filtro delle chiamate di sistema"
 
 #: src/window.py:80
 msgid "seccomp: blocks dangerous kernel calls"
-msgstr "seccomp: bloqueia chamadas perigosas ao kernel"
+msgstr "seccomp: blocca le chiamate pericolose al kernel"
 
 #: src/window.py:81
 msgid "Nested sandboxes"
-msgstr "Sandboxes aninhadas"
+msgstr "Sandbox annidate"
 
 #: src/window.py:81
 msgid ""
 "Needed by Chromium/Electron; turn off for stricter isolation if the app "
 "works without them"
-msgstr "Necessárias para Chromium/Electron; desative para maior rigor se o aplicativo funcionar sem elas"
+msgstr "Necessarie per Chromium/Electron; disattivale per un isolamento più rigoroso se l'app funziona senza."
 
 #: src/window.py:82
 msgid "Strict /etc"
-msgstr "/etc estrito"
+msgstr "/etc rigoroso"
 
 #: src/window.py:82
 msgid "Only the needed files are visible, not the whole /etc"
-msgstr "Só os arquivos necessários ficam visíveis, e não todo o /etc"
+msgstr "Sono visibili solo i file necessari, non l'intera cartella /etc."
 
 #: src/window.py:83
 msgid "Temporary files on disk"
-msgstr "Arquivos temporários em disco"
+msgstr "File temporanei su disco"
 
 #: src/window.py:83
 msgid ""
 "AppImage extraction and /var/tmp go to ~/.cache/appseal/tmp instead of RAM"
-msgstr "A extração do AppImage e /var/tmp vão para ~/.cache/appseal/tmp em vez da memória RAM"
+msgstr "L'estrazione di AppImage e i file in /var/tmp vengono salvati in ~/.cache/appseal/tmp invece che nella RAM."
 
 #: src/window.py:86
 msgid "File system"
@@ -352,7 +352,7 @@ msgstr "Portali"
 msgid ""
 "D-Bus buses are closed; portals are let through a filter, interface by "
 "interface"
-msgstr "Os barramentos D-Bus estão fechados; os portais passam por um filtro, interface por interface"
+msgstr "I bus D-Bus sono chiusi; i portali vengono consentiti tramite un filtro, interfaccia per interfaccia."
 
 #: src/window.py:91
 msgid "Features"
@@ -382,7 +382,7 @@ msgstr "Scegli un AppImage"
 msgid ""
 "Choose an app on the left, or “All AppImages” for shared settings. Changes "
 "are saved immediately."
-msgstr "Escolha um aplicativo à esquerda ou “Todos os AppImages” para as configurações compartilhadas. As alterações são salvas imediatamente."
+msgstr "Scegli un'app a sinistra oppure «Tutti gli AppImage» per le impostazioni condivise. Le modifiche vengono salvate immediatamente."
 
 #: src/window.py:193
 msgid "Application"
@@ -394,7 +394,7 @@ msgstr "File"
 
 #: src/window.py:195
 msgid "Sandbox in the applications menu"
-msgstr "Sandbox no menu de aplicativos"
+msgstr "Sandbox nel menu delle applicazioni"
 
 #: src/window.py:197
 msgid "Run now"
@@ -402,7 +402,7 @@ msgstr "Avvia ora"
 
 #: src/window.py:197
 msgid "With the current settings; output is written to the log"
-msgstr "Com as configurações atuais; a saída é gravada no log"
+msgstr "Con le impostazioni attuali; l'output viene scritto nel registro."
 
 #: src/window.py:199
 msgid "Run"
@@ -422,7 +422,7 @@ msgstr "Dati dell'applicazione"
 
 #: src/window.py:207
 msgid "Private home folder, used when access to yours is off"
-msgstr "Pasta pessoal privada, usada quando o acesso à sua está desativado"
+msgstr "Cartella home privata, utilizzata quando l'accesso alla tua è disattivato"
 
 #: src/window.py:208
 msgid "Delete…"
@@ -434,28 +434,28 @@ msgstr "Impostazioni condivise"
 
 #: src/window.py:218
 msgid "Apply to all AppImages; an app’s own settings override them."
-msgstr "Valem para todos os AppImages; as configurações do aplicativo as substituem."
+msgstr "Valide per tutti gli AppImage; le impostazioni specifiche di un'applicazione hanno la precedenza."
 
 #: src/window.py:220
 msgid "Protect all AppImages automatically"
-msgstr "Proteger todos os AppImages automaticamente"
+msgstr "Proteggi automaticamente tutti gli AppImage"
 
 #: src/window.py:221
 msgid ""
 "Every AppImage found gets a sandboxed menu entry, and the regular entries of "
 "the same app (AppImageLauncher, Gear Lever, etc.) are hidden. Can also be "
 "turned off for a single app."
-msgstr "Cada AppImage encontrado ganha uma entrada de menu com sandbox, e as entradas comuns do mesmo aplicativo (AppImageLauncher, Gear Lever etc.) são ocultadas. Também pode ser desativado para um único aplicativo."
+msgstr "Ogni AppImage trovato riceve una voce di menu nella sandbox e le voci normali della stessa applicazione (AppImageLauncher, Gear Lever ecc.) vengono nascoste. È possibile disattivare questa funzione anche per una singola applicazione."
 
 #: src/window.py:227
 msgid "Open AppImages with Appseal"
-msgstr "Abrir AppImages com o Appseal"
+msgstr "Apri gli AppImage con Appseal"
 
 #: src/window.py:228
 msgid ""
 "Double-clicking in the file manager will run the file in the sandbox. File "
 "managers that execute the file directly bypass this."
-msgstr "O clique duplo no gerenciador de arquivos executará o arquivo na sandbox. Gerenciadores que executam o arquivo diretamente ignoram isso."
+msgstr "Con un doppio clic nel gestore file, il file viene eseguito nella sandbox. I gestori che eseguono direttamente il file ignorano questa impostazione."
 
 #: src/window.py:230 src/window.py:526
 msgid "Make default"
@@ -467,7 +467,7 @@ msgstr "Lingua"
 
 #: src/window.py:236
 msgid "Takes effect after Appseal is restarted"
-msgstr "Entra em vigor após reiniciar o Appseal"
+msgstr "Ha effetto dopo il riavvio di Appseal"
 
 #: src/window.py:237
 msgid "System default"
@@ -475,31 +475,31 @@ msgstr "Predefinito del sistema"
 
 #: src/window.py:254
 msgid "Restore the inherited value"
-msgstr "Restaurar o valor herdado"
+msgstr "Ripristina il valore ereditato"
 
 #: src/window.py:265
 msgid "Session D-Bus: talk to…"
-msgstr "D-Bus da sessão: conversar com…"
+msgstr "D-Bus della sessione: comunica con…"
 
 #: src/window.py:265
 msgid "Names of services the app is allowed to access."
-msgstr "Nomes de serviços aos quais o aplicativo tem permissão de acesso."
+msgstr "Nomi dei servizi a cui l'app è autorizzata ad accedere."
 
 #: src/window.py:268
 msgid "Session D-Bus: own names"
-msgstr "D-Bus da sessão: possuir nomes"
+msgstr "D-Bus della sessione: nomi propri"
 
 #: src/window.py:268
 msgid "For example, org.mpris.MediaPlayer2.* to control a media player."
-msgstr "Por exemplo, org.mpris.MediaPlayer2.* para controlar um reprodutor de mídia."
+msgstr "Ad esempio, org.mpris.MediaPlayer2.* per controllare un lettore multimediale."
 
 #: src/window.py:272
 msgid "System D-Bus: talk to…"
-msgstr "D-Bus do sistema: conversar com…"
+msgstr "D-Bus di sistema: comunica con…"
 
 #: src/window.py:272
 msgid "The system bus is closed by default."
-msgstr "O barramento do sistema fica fechado por padrão."
+msgstr "Il bus di sistema è chiuso per impostazione predefinita."
 
 #: src/window.py:317 src/window.py:482
 msgid "All AppImages"
@@ -519,29 +519,29 @@ msgstr "Nessun AppImage trovato"
 
 #: src/window.py:328
 msgid "Put files in ~/AppImages"
-msgstr "Coloque os arquivos em ~/AppImages"
+msgstr "Inserisci i file in ~/AppImages"
 
 #: src/window.py:357
 #, python-brace-format
 msgid ""
 "Protected automatically: {protected}; regular menu entries hidden: {hidden}"
-msgstr "Protegidos automaticamente: {protected}; entradas comuns de menu ocultadas: {hidden}"
+msgstr "Protetti automaticamente: {protected}; voci di menu normali nascoste: {hidden}"
 
 #: src/window.py:360
 #, python-brace-format
 msgid "Protected automatically: {protected}"
-msgstr "Protegidos automaticamente: {protected}"
+msgstr "Protetti automaticamente: {protected}"
 
 #: src/window.py:362
 #, python-brace-format
 msgid "Regular menu entries hidden: {hidden}"
-msgstr "Entradas comuns de menu ocultadas: {hidden}"
+msgstr "Voci di menu normali nascoste: {hidden}"
 
 #: src/window.py:379
 msgid ""
 "Auto-protection is off: new AppImages will not appear in the menu on their "
 "own"
-msgstr "Proteção automática desativada: novos AppImages não aparecerão sozinhos no menu"
+msgstr "La protezione automatica è disattivata: i nuovi AppImage non compariranno automaticamente nel menu"
 
 #: src/window.py:388
 msgid "Restart Appseal to change the language"
@@ -549,17 +549,17 @@ msgstr "Riavvia Appseal per cambiare lingua"
 
 #: src/window.py:401
 msgid "Runs in the sandbox from the menu"
-msgstr "Executa na sandbox a partir do menu"
+msgstr "Viene eseguito nella sandbox dal menu"
 
 #: src/window.py:407
 #, python-brace-format
 msgid "(copy: {path})"
-msgstr "(cópia: {path})"
+msgstr "(copia: {path})"
 
 #: src/window.py:508
 #, python-brace-format
 msgid "(+ {count} more)"
-msgstr "(+ {count} a mais)"
+msgstr "(altre {count})"
 
 #: src/window.py:517
 msgid "Checking…"
@@ -572,13 +572,13 @@ msgstr "È già il predefinito"
 #: src/window.py:545
 #, python-brace-format
 msgid "Installed: {path}"
-msgstr "Instalado: {path}"
+msgstr "Installato: {path}"
 
 #: src/window.py:546
 msgid ""
 "Turned off by you: no menu entry is created, and none will be created "
 "automatically"
-msgstr "Desativado por você: nenhuma entrada de menu é criada, nem será criada automaticamente"
+msgstr "Disattivato manualmente: non viene creata alcuna voce di menu e non ne verranno create automaticamente"
 
 #: src/window.py:618
 #, python-brace-format
@@ -588,7 +588,7 @@ msgstr "Impossibile salvare: {error}"
 #: src/window.py:631
 #, python-brace-format
 msgid "{name}: exited with code {code}"
-msgstr "{name}: encerrado com o código {code}"
+msgstr "{name}: terminato con il codice {code}"
 
 #: src/window.py:633
 msgid "Open log"
@@ -596,11 +596,11 @@ msgstr "Apri registro"
 
 #: src/window.py:644
 msgid "No log yet: the app has not been launched from here"
-msgstr "Ainda não há log: o aplicativo não foi executado a partir daqui"
+msgstr "Nessun registro disponibile: l'app non è ancora stata avviata da qui"
 
 #: src/window.py:652
 msgid "Appears after launching with the “Run” button"
-msgstr "Aparece após iniciar com o botão “Executar”"
+msgstr "Compare dopo l'avvio con il pulsante «Avvia»"
 
 #: src/window.py:657
 msgid "No saved data"
@@ -619,7 +619,7 @@ msgstr "Eliminare i dati dell'applicazione?"
 msgid ""
 "The settings and files the app saved in the sandbox’s private home folder "
 "will be deleted. Your own files are not affected. This cannot be undone."
-msgstr "As configurações e os arquivos que o aplicativo salvou na pasta pessoal privada da sandbox serão apagados. Seus próprios arquivos não são afetados. Esta ação não pode ser desfeita."
+msgstr "Le impostazioni e i file salvati dall'app nella cartella home privata della sandbox verranno eliminati. I tuoi file personali non saranno modificati. L'operazione non può essere annullata."
 
 #: src/window.py:669 src/window.py:778
 msgid "Cancel"
@@ -640,7 +640,7 @@ msgstr "Impossibile eliminare: {error}"
 
 #: src/window.py:702 src/window.py:725
 msgid "No permission to execute, and it could not be set"
-msgstr "Sem permissão de execução, e não foi possível definir"
+msgstr "Permesso di esecuzione mancante e impossibile da impostare"
 
 #: src/window.py:710
 #, python-brace-format
@@ -683,13 +683,13 @@ msgstr "Ripristinare le impostazioni?"
 
 #: src/window.py:775
 msgid "Shared settings will return to their defaults."
-msgstr "As configurações compartilhadas voltarão aos valores padrão."
+msgstr "Le impostazioni condivise torneranno ai valori predefiniti."
 
 #: src/window.py:776
 msgid ""
 "This app’s settings will return to the shared values. The menu entry and app "
 "data will remain."
-msgstr "As configurações deste aplicativo voltarão aos valores compartilhados. A entrada de menu e os dados do aplicativo permanecerão."
+msgstr "Le impostazioni di questa applicazione torneranno ai valori condivisi. La voce di menu e i dati dell'app rimarranno."
 
 #: src/window.py:779
 msgid "Reset"
