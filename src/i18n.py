@@ -23,7 +23,9 @@ DOMAIN = "appseal"
 # "en" is the language of the source strings; it has no separate .po file.
 LANGUAGES = {
     "ru": "Русский",
-    "pt": "Português",
+    "pt_BR": "Português (Brasil)",
+    "pt_PT": "Português (Portugal)",
+    "it": "Italiano",
     "en": "English",
     "de": "Deutsch",
     "fr": "Français",
@@ -41,6 +43,7 @@ RTL_LANGUAGES = frozenset({"ar"})
 
 # System locale -> our code, when there is no exact match.
 _ALIASES = {
+    "pt": "pt_BR",
     "zh": "zh_CN",
     "zh_SG": "zh_CN",
     "zh_HK": "zh_TW",
@@ -76,7 +79,7 @@ def _normalize(name: str) -> str:
 
 
 def _match(name: str):
-    """Our language code for one locale ('pt_BR' -> 'pt', 'zh_HK' -> 'zh_TW'), or None."""
+    """Our language code for one locale ('pt_BR' -> 'pt_BR', 'zh_HK' -> 'zh_TW'), or None."""
     if name in LANGUAGES:
         return name
     if name in _ALIASES:
