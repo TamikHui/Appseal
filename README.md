@@ -6,7 +6,7 @@
 
 [![tests](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml/badge.svg)](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml) [![Get it on FlatPark](https://img.shields.io/badge/Get%20it%20on-FlatPark-4a86cf?logo=flatpak&logoColor=white)](https://flatpark.org/apps/io.github.tamikhui.Appseal/)
 
-**English** · [Русский](README.ru.md) · [Português](README.pt.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [Українська](README.uk.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+**English** · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [Українська](README.uk.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
 A graphical sandbox manager for AppImage, in the spirit of [Flatseal](https://github.com/tchx84/Flatseal).
 Every AppImage is launched through [bubblewrap](https://github.com/containers/bubblewrap) with exactly the permissions you give it.
@@ -20,12 +20,12 @@ Every AppImage is launched through [bubblewrap](https://github.com/containers/bu
 - System call filter (seccomp), isolated `/tmp`, and a choice of nested sandboxes.
 - Changes apply instantly. Appseal maintains the launcher script in `~/.local/bin` and the application menu entry for you.
 - Settings are kept when you move an AppImage to another folder.
-- Interface in 13 languages; the system language is used by default (see [Languages](#languages)).
+- Interface in 15 languages; the system language is used by default (see [Languages](#languages)).
 - Adaptive window: works on screens from 360 px wide, including phones. On a narrow screen the app list and the settings are shown one after the other; on a wide screen, side by side.
 
 ## Languages
 
-Russian, Portuguese, English, German, French, Polish, Arabic, Ukrainian, Turkish, Spanish, Japanese, Simplified Chinese and Traditional Chinese.
+Russian, Brazilian Portuguese, European Portuguese, Italian, English, German, French, Polish, Arabic, Ukrainian, Turkish, Spanish, Japanese, Simplified Chinese and Traditional Chinese.
 
 - **Default:** Appseal uses the system language (`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`). If there is no translation for it, the interface is in English.
 - **Manual choice:** All AppImages → Shared settings → Language. Language names are shown in their own language. The choice takes effect after a restart; "System default" restores automatic selection.
