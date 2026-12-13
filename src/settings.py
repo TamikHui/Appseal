@@ -34,7 +34,9 @@ def load() -> dict:
             out["opted_out"] = sorted({h for h in raw["opted_out"] if isinstance(h, str)})
         if isinstance(raw.get("search_dirs"), list):
             out["search_dirs"] = [d for d in dict.fromkeys(raw["search_dirs"]) if valid_dir(d)]
-        if isinstance(raw.get("language"), str) and i18n.valid_language(raw["language"]):
+        if raw.get("language") == "pt":  # legacy setting: the former generic Portuguese catalog was Brazilian Portuguese
+            out["language"] = "pt_BR"
+        elif isinstance(raw.get("language"), str) and i18n.valid_language(raw["language"]):
             out["language"] = raw["language"]
     return out
 

@@ -21,7 +21,7 @@ The source language of the strings in the code is English; translations live in 
 
 1. Add the code to `po/LINGUAS` and to `LANGUAGES` in `src/i18n.py` (the language name is written in that language). For right-to-left scripts, also add the code to `RTL_LANGUAGES`.
 2. Run `msginit --no-translator -l <code> -i po/appseal.pot -o po/<code>.po` and translate all the strings.
-3. If the language has regional variants, add a mapping to `_ALIASES` when needed (like `zh_HK` → `zh_TW`).
+3. For regional variants, use region-specific codes in `LINGUAS`, `LANGUAGES` and catalog names (for example, `pt_BR` and `pt_PT`). Add a generic alias in `_ALIASES` only when a sensible default is needed; Appseal maps unqualified `pt` to Brazilian Portuguese. The old saved value `pt` is migrated to `pt_BR`.
 4. Update the list in `tests/test_i18n.py` (`test_every_requested_language_is_present`).
 
 ## How to add strings to the code
