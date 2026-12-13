@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## [1.0.2] — 2026-12-13
+
+### Added
+- Italian interface translation.
+- Separate Brazilian Portuguese (`pt_BR`) and European Portuguese (`pt_PT`) translations, with regional README files.
+
+### Changed
+- The language selector and system-locale detection distinguish the two Portuguese variants. Existing saved `pt` preferences are migrated to Brazilian Portuguese.
+
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions: [SemVer](https://semver.org/).
 
 ## [1.0.1] — 2026-12-06
