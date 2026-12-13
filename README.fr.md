@@ -6,7 +6,7 @@
 
 [![tests](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml/badge.svg)](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml) [![Disponible sur FlatPark](https://img.shields.io/badge/Disponible%20sur-FlatPark-4a86cf?logo=flatpak&logoColor=white)](https://flatpark.org/apps/io.github.tamikhui.Appseal/)
 
-[English](README.md) · [Русский](README.ru.md) · [Português](README.pt.md) · [Español](README.es.md) · [Deutsch](README.de.md) · **Français** · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [Українська](README.uk.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+[English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · **Français** · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [Українська](README.uk.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
 Un gestionnaire graphique de bacs à sable pour AppImage, dans l’esprit de [Flatseal](https://github.com/tchx84/Flatseal).
 Chaque AppImage est lancé via [bubblewrap](https://github.com/containers/bubblewrap) avec exactement les autorisations que vous lui accordez.
@@ -20,12 +20,12 @@ Chaque AppImage est lancé via [bubblewrap](https://github.com/containers/bubble
 - Filtre des appels système (seccomp), `/tmp` isolé et possibilité de choisir des bacs à sable imbriqués.
 - Les modifications prennent effet immédiatement. Appseal gère pour vous le script de lancement dans `~/.local/bin` et l’entrée correspondante dans le menu des applications.
 - Les paramètres sont conservés lorsque vous déplacez un AppImage dans un autre dossier.
-- Interface disponible en 13 langues ; la langue du système est utilisée par défaut (voir [Langues](#langues)).
+- Interface disponible en 15 langues ; la langue du système est utilisée par défaut (voir [Langues](#langues)).
 - Fenêtre adaptative : fonctionne sur les écrans à partir de 360 px de largeur, y compris les téléphones. Sur un écran étroit, la liste des applications et les paramètres s’affichent l’un après l’autre ; sur un écran large, ils sont côte à côte.
 
 ## Langues
 
-Russe, portugais, anglais, allemand, français, polonais, arabe, ukrainien, turc, espagnol, japonais, chinois simplifié et chinois traditionnel.
+Russe, portugais brésilien, portugais européen, italien, anglais, allemand, français, polonais, arabe, ukrainien, turc, espagnol, japonais, chinois simplifié et chinois traditionnel.
 
 - **Par défaut :** Appseal utilise la langue du système (`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`). Si aucune traduction n’est disponible pour cette langue, l’interface s’affiche en anglais.
 - **Choix manuel :** Tous les AppImages → Paramètres communs → Langue. Les noms des langues sont affichés dans leur propre langue. Le choix prend effet après le redémarrage ; « Selon le système » rétablit la sélection automatique.
