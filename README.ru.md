@@ -6,7 +6,7 @@
 
 [![tests](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml/badge.svg)](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml) [![Get it on FlatPark](https://img.shields.io/badge/Get%20it%20on-FlatPark-4a86cf?logo=flatpak&logoColor=white)](https://flatpark.org/apps/io.github.tamikhui.Appseal/)
 
-[English](README.md) · **Русский** · [Português](README.pt.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [Українська](README.uk.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+[English](README.md) · **Русский** · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [Українська](README.uk.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
 Песочница для AppImage с графическим интерфейсом в духе [Flatseal](https://github.com/tchx84/Flatseal).
 Каждый AppImage запускается через [bubblewrap](https://github.com/containers/bubblewrap) с теми правами, которые вы ему дали.
@@ -20,12 +20,12 @@
 - Фильтр системных вызовов (seccomp), изолированный `/tmp`, выбор вложенной песочницы.
 - Изменения применяются сразу. Appseal сам ведёт скрипт запуска в `~/.local/bin` и запись в меню приложений.
 - Настройки сохраняются при перемещении AppImage в другую папку.
-- Интерфейс на 13 языках; по умолчанию — язык системы (см. [«Языки»](#языки)).
+- Интерфейс на 15 языках; по умолчанию — язык системы (см. [«Языки»](#языки)).
 - Адаптивное окно: работает на экранах от 360 px, в том числе на телефонах. На узком экране список приложений и настройки показываются по очереди, на широком — рядом.
 
 ## Языки
 
-Русский, португальский, английский, немецкий, французский, польский, арабский, украинский, турецкий, испанский, японский, упрощённый и традиционный китайский.
+Русский, бразильский португальский, европейский португальский, итальянский, английский, немецкий, французский, польский, арабский, украинский, турецкий, испанский, японский, упрощённый и традиционный китайский.
 
 - **По умолчанию** Appseal берёт язык системы (`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`). Если для него нет перевода, интерфейс английский.
 - **Выбор вручную**: «Все AppImage» → «Общие настройки» → «Язык». Названия языков показаны на них самих. Выбор вступает в силу после перезапуска; пункт «Как в системе» возвращает автоматический выбор.
