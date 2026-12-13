@@ -31,13 +31,16 @@ def linguas():
 
 class CatalogTests(unittest.TestCase):
     def test_every_requested_language_is_present(self):
-        wanted = {"ru", "pt", "en", "de", "fr", "pl", "ar", "uk", "tr", "es", "ja", "zh_CN", "zh_TW"}
+        wanted = {"ru", "pt_BR", "pt_PT", "it", "en", "de", "fr", "pl", "ar", "uk", "tr", "es", "ja", "zh_CN", "zh_TW"}
         self.assertEqual(set(i18n.LANGUAGES), wanted)
         self.assertEqual(set(linguas()), wanted - {i18n.SOURCE_LANGUAGE})
 
     def test_language_names_are_written_in_their_own_language(self):
         self.assertEqual(i18n.LANGUAGES["ru"], "Русский")
         self.assertEqual(i18n.LANGUAGES["ja"], "日本語")
+        self.assertEqual(i18n.LANGUAGES["pt_BR"], "Português (Brasil)")
+        self.assertEqual(i18n.LANGUAGES["pt_PT"], "Português (Portugal)")
+        self.assertEqual(i18n.LANGUAGES["it"], "Italiano")
         self.assertEqual(i18n.LANGUAGES["zh_CN"], "简体中文")
         self.assertEqual(i18n.LANGUAGES["zh_TW"], "繁體中文")
         self.assertEqual(i18n.LANGUAGES["ar"], "العربية")
@@ -160,24 +163,24 @@ class RuntimeTests(unittest.TestCase):
 class ResolveTests(unittest.TestCase):
     def test_locale_names(self):
         cases = {
-            "ru_RU.UTF-8": "ru", "ru": "ru", "pt_BR.UTF-8": "pt", "pt_PT": "pt", "en_GB.UTF-8": "en",
+            "ru_RU.UTF-8": "ru", "ru": "ru", "pt_BR.UTF-8": "pt_BR", "pt_PT": "pt_PT", "pt": "pt_BR", "it_IT.UTF-8": "it", "en_GB.UTF-8": "en",
             "de_AT.UTF-8": "de", "fr_CA": "fr", "es_MX.UTF-8": "es", "ar_EG.UTF-8": "ar", "uk_UA.UTF-8": "uk",
             "tr_TR": "tr", "ja_JP.UTF-8": "ja", "pl_PL": "pl",
             "zh_CN.UTF-8": "zh_CN", "zh_SG": "zh_CN", "zh": "zh_CN", "zh_Hans_CN": "zh_CN",
             "zh_TW.UTF-8": "zh_TW", "zh_HK.UTF-8": "zh_TW", "zh_MO": "zh_TW", "zh_Hant": "zh_TW",
-            "pt-BR": "pt", "ru_RU@euro": "ru",
+            "pt-BR": "pt_BR", "pt-PT": "pt_PT", "ru_RU@euro": "ru",
         }
         for name, want in cases.items():
             with self.subTest(name=name):
                 self.assertEqual(i18n.resolve([name]), want)
 
     def test_unsupported_and_c_locales_give_none(self):
-        for name in ("it_IT.UTF-8", "xx", "", "C", "POSIX", "C.UTF-8"):
+        for name in ("xx_XX.UTF-8", "xx", "", "C", "POSIX", "C.UTF-8"):
             with self.subTest(name=name):
                 self.assertIsNone(i18n.resolve([name]))
 
     def test_priority_list_skips_unsupported_but_stops_at_c(self):
-        self.assertEqual(i18n.resolve(["it_IT", "de_DE.UTF-8", "ru"]), "de")
+        self.assertEqual(i18n.resolve(["xx_XX", "de_DE.UTF-8", "ru"]), "de")
         self.assertIsNone(i18n.resolve(["C", "ru"]))
 
     def test_system_languages_follow_gnu_rules(self):
@@ -225,6 +228,11 @@ class SettingsLanguageTests(unittest.TestCase):
         self.assertEqual(settings.language(), "")
         path.write_text('{"language": 5}', encoding="utf-8")
         self.assertEqual(settings.language(), "")
+
+    def test_legacy_portuguese_setting_defaults_to_brazilian_portuguese(self):
+        path = settings.paths.config_dir() / "settings.json"
+        path.write_text('{"language": "pt"}', encoding="utf-8")
+        self.assertEqual(settings.language(), "pt_BR")
 
 
 class SourceHygieneTests(unittest.TestCase):
