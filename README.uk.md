@@ -6,7 +6,7 @@
 
 [![tests](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml/badge.svg)](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml) [![Get it on FlatPark](https://img.shields.io/badge/Get%20it%20on-FlatPark-4a86cf?logo=flatpak&logoColor=white)](https://flatpark.org/apps/io.github.tamikhui.Appseal/)
 
-[English](README.md) · [Русский](README.ru.md) · [Português](README.pt.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · **Українська** · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+[English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · **Українська** · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
 Графічний менеджер пісочниці для AppImage у дусі [Flatseal](https://github.com/tchx84/Flatseal).
 Кожен AppImage запускається через [bubblewrap](https://github.com/containers/bubblewrap) і отримує лише ті дозволи, які ви йому надали.
@@ -20,12 +20,12 @@
 - Фільтр системних викликів (seccomp), ізольований `/tmp` і можливість використовувати вкладені пісочниці.
 - Зміни застосовуються миттєво. Appseal самостійно підтримує скрипт запуску в `~/.local/bin` і пункт у меню програм.
 - Налаштування зберігаються, навіть якщо перемістити AppImage до іншої теки.
-- Інтерфейс доступний 13 мовами; за замовчуванням використовується мова системи (див. [Мови](#мови)).
+- Інтерфейс доступний 15 мовами; за замовчуванням використовується мова системи (див. [Мови](#мови)).
 - Адаптивне вікно: працює на екранах завширшки від 360 px, зокрема на телефонах. На вузькому екрані список програм і налаштування показуються почергово, на широкому — поруч.
 
 ## Мови
 
-Російська, португальська, англійська, німецька, французька, польська, арабська, українська, турецька, іспанська, японська, спрощена та традиційна китайська.
+Російська, бразильська португальська, європейська португальська, італійська, англійська, німецька, французька, польська, арабська, українська, турецька, іспанська, японська, спрощена та традиційна китайська.
 
 - **За замовчуванням:** Appseal використовує мову системи (`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`). Якщо перекладу для неї немає, інтерфейс відображається англійською.
 - **Вибір вручну:** «Усі AppImage» → «Спільні налаштування» → «Мова». Назви мов відображаються відповідною мовою. Зміна набуває чинності після перезапуску Appseal; пункт «Системна за замовчуванням» відновлює автоматичний вибір.
