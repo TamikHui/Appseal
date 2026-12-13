@@ -6,7 +6,7 @@
 
 [![tests](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml/badge.svg)](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml) [![Get it on FlatPark](https://img.shields.io/badge/Get%20it%20on-FlatPark-4a86cf?logo=flatpak&logoColor=white)](https://flatpark.org/apps/io.github.tamikhui.Appseal/)
 
-[English](README.md) · [Русский](README.ru.md) · [Português](README.pt.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · **日本語** · [Українська](README.uk.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+[English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · **日本語** · [Українська](README.uk.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
 Appseal は、[Flatseal](https://github.com/tchx84/Flatseal) のような、AppImage のサンドボックス権限を管理するためのグラフィカルなツールです。
 各 AppImage は [bubblewrap](https://github.com/containers/bubblewrap) を通じて起動され、許可した権限だけが与えられます。
@@ -20,12 +20,12 @@ Appseal は、[Flatseal](https://github.com/tchx84/Flatseal) のような、AppI
 - システムコールフィルター（seccomp）、隔離された `/tmp`、入れ子のサンドボックスを利用できます。
 - 設定はすぐに反映されます。Appseal が `~/.local/bin` の起動スクリプトとアプリケーションメニューの項目を自動的に管理します。
 - AppImage を別のフォルダーに移動しても、設定は保持されます。
-- インターフェースは 13 言語に対応し、既定ではシステムの言語を使用します（[言語](#言語)を参照）。
+- インターフェースは 15 言語に対応し、既定ではシステムの言語を使用します（[言語](#言語)を参照）。
 - ウィンドウは画面サイズに合わせて調整され、幅 360 px 以上の画面に対応します。スマートフォンのような狭い画面ではアプリ一覧と設定を順番に表示し、広い画面では横に並べて表示します。
 
 ## 言語
 
-ロシア語、ポルトガル語、英語、ドイツ語、フランス語、ポーランド語、アラビア語、ウクライナ語、トルコ語、スペイン語、日本語、簡体字中国語、繁体字中国語に対応しています。
+ロシア語、ブラジルポルトガル語、ヨーロッパポルトガル語、イタリア語、英語、ドイツ語、フランス語、ポーランド語、アラビア語、ウクライナ語、トルコ語、スペイン語、日本語、簡体字中国語、繁体字中国語。
 
 - **既定の設定：** Appseal はシステムの言語（`LANGUAGE`、`LC_ALL`、`LC_MESSAGES`、`LANG`）を使用します。その言語の翻訳がない場合、インターフェースは英語で表示されます。
 - **手動で選択する場合：**「すべての AppImage」→「共通設定」→「言語」から選択します。言語名はそれぞれの言語で表示されます。変更を反映するには Appseal の再起動が必要です。「システムの既定値」を選ぶと自動選択に戻ります。
