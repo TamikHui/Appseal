@@ -1,6 +1,6 @@
 #
 msgid ""
-msgstr "Project-Id-Version: appseal 0.1.0\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-12-08 04:20+0000\nPO-Revision-Date: 2026-12-01 12:00+0000\nLast-Translator: Appseal contributors\nLanguage-Team: Italian\nLanguage: it\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
+msgstr "Project-Id-Version: appseal 0.1.0\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-12-08 04:20+0000\nPO-Revision-Date: 2026-12-01 12:00+0000\nLast-Translator: Appseal contributors\nLanguage-Team: Italian\nLanguage: it\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: data/io.github.tamikhui.Appseal.desktop.in:3
 msgid "Appseal"
