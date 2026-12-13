@@ -1,8 +1,8 @@
 # Português
 
-O README em português está agora dividido em duas variantes regionais, para deixar claro a que público cada tradução se destina:
+O README em português está dividido em duas variantes regionais:
 
 - [Português do Brasil](README.pt_BR.md)
 - [Português de Portugal](README.pt_PT.md)
 
-Também pode voltar ao [README principal em inglês](README.md).
+Consulte também o [README principal em inglês](README.md).
