@@ -6,7 +6,7 @@
 
 [![tests](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml/badge.svg)](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml) [![Get it on FlatPark](https://img.shields.io/badge/Get%20it%20on-FlatPark-4a86cf?logo=flatpak&logoColor=white)](https://flatpark.org/apps/io.github.tamikhui.Appseal/)
 
-[English](README.md) · [Русский](README.ru.md) · [Português](README.pt.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **简体中文** · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [Українська](README.uk.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+[English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **简体中文** · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [Українська](README.uk.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
 一款用于管理 AppImage 沙盒权限的图形化工具，理念类似 [Flatseal](https://github.com/tchx84/Flatseal)。
 每个 AppImage 都通过 [bubblewrap](https://github.com/containers/bubblewrap) 启动，并且只能获得您授予的权限。
@@ -20,12 +20,12 @@
 - 提供系统调用过滤器（seccomp）、隔离的 `/tmp`，以及嵌套沙盒选项。
 - 更改会立即生效。Appseal 会自动维护 `~/.local/bin` 中的启动脚本和应用程序菜单项。
 - 将 AppImage 移动到其他文件夹后，原有设置仍会保留。
-- 界面支持 13 种语言，默认使用系统语言（请参阅[语言](#语言)）。
+- 界面支持 15 种语言，默认使用系统语言（请参阅[语言](#语言)）。
 - 自适应窗口：支持宽度不小于 360 px 的屏幕，包括手机。在窄屏上，应用列表和设置会依次显示；在宽屏上则并排显示。
 
 ## 语言
 
-支持俄语、葡萄牙语、英语、德语、法语、波兰语、阿拉伯语、乌克兰语、土耳其语、西班牙语、日语、简体中文和繁体中文。
+俄语、巴西葡萄牙语、欧洲葡萄牙语、意大利语、英语、德语、法语、波兰语、阿拉伯语、乌克兰语、土耳其语、西班牙语、日语、简体中文和繁体中文。
 
 - **默认设置：** Appseal 使用系统语言（`LANGUAGE`、`LC_ALL`、`LC_MESSAGES`、`LANG`）。如果没有对应的翻译，界面将显示为英语。
 - **手动选择：**“所有 AppImage” → “共享设置” → “语言”。语言名称会以该语言自身的形式显示。更改语言后需要重新启动 Appseal 才会生效；选择“跟随系统”可恢复自动选择。
