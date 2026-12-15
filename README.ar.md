@@ -1,10 +1,20 @@
 <p align="center">
-  <img src="data/icons/hicolor/512x512/apps/io.github.tamikhui.Appseal.png" width="128" alt="Appseal icon">
+  <img src="data/icons/hicolor/512x512/apps/io.github.tamikhui.Appseal.png" width="112" alt="Appseal icon">
 </p>
 
 <h1 align="center">Appseal</h1>
 
-[![tests](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml/badge.svg)](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml) [![Get it on FlatPark](https://img.shields.io/badge/Get%20it%20on-FlatPark-4a86cf?logo=flatpak&logoColor=white)](https://flatpark.org/apps/io.github.tamikhui.Appseal/)
+<p align="center">
+  <strong>تحكّم في الموارد التي يمكن لتطبيقات AppImage الوصول إليها.</strong><br>
+  مدير رسومي لصناديق العزل لتطبيقات AppImage على Linux.
+</p>
+
+<p align="center">
+  <a href="https://github.com/TamikHui/Appseal/releases"><img src="https://img.shields.io/github/v/release/TamikHui/Appseal?label=release" alt="Latest release"></a>
+  <a href="https://github.com/TamikHui/Appseal/actions/workflows/tests.yml"><img src="https://github.com/TamikHui/Appseal/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="https://flatpark.org/apps/io.github.tamikhui.Appseal/"><img src="https://img.shields.io/badge/Get%20it%20on-FlatPark-4a86cf?logo=flatpak&logoColor=white" alt="Get it on FlatPark"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg" alt="GPL-3.0-or-later license"></a>
+</p>
 
 [English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [Українська](README.uk.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · **العربية**
 
@@ -12,6 +22,17 @@
 
 أداة رسومية لإدارة أذونات العزل لتطبيقات AppImage، على غرار [Flatseal](https://github.com/tchx84/Flatseal).
 يُشغَّل كل تطبيق AppImage عبر [bubblewrap](https://github.com/containers/bubblewrap)، ولا يحصل إلا على الأذونات التي تمنحها له.
+
+
+<p align="center">
+  <img src="screen1.png" width="32%" alt="قائمة تطبيقات Appseal والأذونات">
+  <img src="screen2.png" width="32%" alt="الإعدادات المشتركة وإعدادات كل تطبيق">
+  <img src="screen3.png" width="32%" alt="خيارات إضافية لصندوق العزل في Appseal">
+</p>
+
+<p align="center">
+  <strong><a href="https://flatpark.org/apps/io.github.tamikhui.Appseal/">التثبيت من FlatPark</a> · <a href="https://github.com/TamikHui/Appseal/releases">تنزيل أحدث إصدار</a></strong>
+</p>
 
 ## الميزات
 
