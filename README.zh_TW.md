@@ -1,15 +1,37 @@
 <p align="center">
-  <img src="data/icons/hicolor/512x512/apps/io.github.tamikhui.Appseal.png" width="128" alt="Appseal icon">
+  <img src="data/icons/hicolor/512x512/apps/io.github.tamikhui.Appseal.png" width="112" alt="Appseal icon">
 </p>
 
 <h1 align="center">Appseal</h1>
 
-[![tests](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml/badge.svg)](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml) [![Get it on FlatPark](https://img.shields.io/badge/Get%20it%20on-FlatPark-4a86cf?logo=flatpak&logoColor=white)](https://flatpark.org/apps/io.github.tamikhui.Appseal/)
+<p align="center">
+  <strong>掌控 AppImage 應用程式可存取的資源。</strong><br>
+  適用於 Linux 的 AppImage 圖形化沙箱管理工具。
+</p>
+
+<p align="center">
+  <a href="https://github.com/TamikHui/Appseal/releases"><img src="https://img.shields.io/github/v/release/TamikHui/Appseal?label=release" alt="Latest release"></a>
+  <a href="https://github.com/TamikHui/Appseal/actions/workflows/tests.yml"><img src="https://github.com/TamikHui/Appseal/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="https://flatpark.org/apps/io.github.tamikhui.Appseal/"><img src="https://img.shields.io/badge/Get%20it%20on-FlatPark-4a86cf?logo=flatpak&logoColor=white" alt="Get it on FlatPark"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg" alt="GPL-3.0-or-later license"></a>
+</p>
+
 
 [English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · **繁體中文** · [日本語](README.ja.md) · [Українська](README.uk.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
 Appseal 是一款用於管理 AppImage 沙箱權限的圖形化工具，理念類似於 [Flatseal](https://github.com/tchx84/Flatseal)。
 每個 AppImage 都透過 [bubblewrap](https://github.com/containers/bubblewrap) 啟動，且僅具備您授予的權限。
+
+
+<p align="center">
+  <img src="screen1.png" width="32%" alt="Appseal 應用程式清單與權限設定">
+  <img src="screen2.png" width="32%" alt="共用設定與個別應用程式設定">
+  <img src="screen3.png" width="32%" alt="Appseal 其他沙箱選項">
+</p>
+
+<p align="center">
+  <strong><a href="https://flatpark.org/apps/io.github.tamikhui.Appseal/">從 FlatPark 安裝</a> · <a href="https://github.com/TamikHui/Appseal/releases">下載最新版本</a></strong>
+</p>
 
 ## 功能
 
