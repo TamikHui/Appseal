@@ -1,15 +1,37 @@
 <p align="center">
-  <img src="data/icons/hicolor/512x512/apps/io.github.tamikhui.Appseal.png" width="128" alt="Appseal icon">
+  <img src="data/icons/hicolor/512x512/apps/io.github.tamikhui.Appseal.png" width="112" alt="Appseal icon">
 </p>
 
 <h1 align="center">Appseal</h1>
 
-[![tests](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml/badge.svg)](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml) [![Get it on FlatPark](https://img.shields.io/badge/Get%20it%20on-FlatPark-4a86cf?logo=flatpak&logoColor=white)](https://flatpark.org/apps/io.github.tamikhui.Appseal/)
+<p align="center">
+  <strong>AppImage アプリがアクセスできる範囲を管理。</strong><br>
+  Linux 向け AppImage グラフィカルサンドボックス管理ツール。
+</p>
+
+<p align="center">
+  <a href="https://github.com/TamikHui/Appseal/releases"><img src="https://img.shields.io/github/v/release/TamikHui/Appseal?label=release" alt="Latest release"></a>
+  <a href="https://github.com/TamikHui/Appseal/actions/workflows/tests.yml"><img src="https://github.com/TamikHui/Appseal/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="https://flatpark.org/apps/io.github.tamikhui.Appseal/"><img src="https://img.shields.io/badge/Get%20it%20on-FlatPark-4a86cf?logo=flatpak&logoColor=white" alt="Get it on FlatPark"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg" alt="GPL-3.0-or-later license"></a>
+</p>
+
 
 [English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · **日本語** · [Українська](README.uk.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
 Appseal は、[Flatseal](https://github.com/tchx84/Flatseal) のような、AppImage のサンドボックス権限を管理するためのグラフィカルなツールです。
 各 AppImage は [bubblewrap](https://github.com/containers/bubblewrap) を通じて起動され、許可した権限だけが与えられます。
+
+
+<p align="center">
+  <img src="screen1.png" width="32%" alt="Appseal のアプリ一覧と権限設定">
+  <img src="screen2.png" width="32%" alt="共通設定とアプリごとの設定">
+  <img src="screen3.png" width="32%" alt="Appseal の追加サンドボックス設定">
+</p>
+
+<p align="center">
+  <strong><a href="https://flatpark.org/apps/io.github.tamikhui.Appseal/">FlatPark からインストール</a> · <a href="https://github.com/TamikHui/Appseal/releases">最新リリースをダウンロード</a></strong>
+</p>
 
 ## 機能
 
