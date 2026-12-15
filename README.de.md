@@ -1,15 +1,37 @@
 <p align="center">
-  <img src="data/icons/hicolor/512x512/apps/io.github.tamikhui.Appseal.png" width="128" alt="Appseal icon">
+  <img src="data/icons/hicolor/512x512/apps/io.github.tamikhui.Appseal.png" width="112" alt="Appseal icon">
 </p>
 
 <h1 align="center">Appseal</h1>
 
-[![tests](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml/badge.svg)](https://github.com/TamikHui/Appseal/actions/workflows/tests.yml) [![Get it on FlatPark](https://img.shields.io/badge/Get%20it%20on-FlatPark-4a86cf?logo=flatpak&logoColor=white)](https://flatpark.org/apps/io.github.tamikhui.Appseal/)
+<p align="center">
+  <strong>Bestimmen Sie, worauf Ihre AppImages zugreifen dürfen.</strong><br>
+  Grafische Sandbox-Verwaltung für AppImage unter Linux.
+</p>
+
+<p align="center">
+  <a href="https://github.com/TamikHui/Appseal/releases"><img src="https://img.shields.io/github/v/release/TamikHui/Appseal?label=release" alt="Latest release"></a>
+  <a href="https://github.com/TamikHui/Appseal/actions/workflows/tests.yml"><img src="https://github.com/TamikHui/Appseal/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="https://flatpark.org/apps/io.github.tamikhui.Appseal/"><img src="https://img.shields.io/badge/Get%20it%20on-FlatPark-4a86cf?logo=flatpak&logoColor=white" alt="Get it on FlatPark"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg" alt="GPL-3.0-or-later license"></a>
+</p>
+
 
 [English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · **Deutsch** · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [Українська](README.uk.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
 Eine grafische Sandbox-Verwaltung für AppImage im Geist von [Flatseal](https://github.com/tchx84/Flatseal).
 Jedes AppImage wird über [bubblewrap](https://github.com/containers/bubblewrap) mit genau den Berechtigungen gestartet, die Sie ihm erteilt haben.
+
+
+<p align="center">
+  <img src="screen1.png" width="32%" alt="Appseal-Anwendungsliste und Berechtigungen">
+  <img src="screen2.png" width="32%" alt="Gemeinsame und anwendungsspezifische Einstellungen">
+  <img src="screen3.png" width="32%" alt="Weitere Appseal-Sandbox-Optionen">
+</p>
+
+<p align="center">
+  <strong><a href="https://flatpark.org/apps/io.github.tamikhui.Appseal/">Über FlatPark installieren</a> · <a href="https://github.com/TamikHui/Appseal/releases">Neueste Version herunterladen</a></strong>
+</p>
 
 ## Funktionen
 
