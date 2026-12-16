@@ -769,3 +769,23 @@ msgstr "Sıfırla"
 #: src/window.py:904
 msgid "Settings reset"
 msgstr "Ayarlar sıfırlandı"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:51
+msgid "Improves Appseal's main window and adds keyboard controls."
+msgstr "Appseal ana penceresini iyileştirir ve klavye denetimleri ekler."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:53
+msgid "Adds a main menu with keyboard shortcuts and an About dialog."
+msgstr "Klavye kısayolları ve Hakkında iletişim kutusu içeren bir ana menü ekler."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:54
+msgid "Adds shortcuts for search, refreshing the AppImage list, closing the window and quitting."
+msgstr "Arama, AppImage listesini yenileme, pencereyi kapatma ve çıkış için kısayollar ekler."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:55
+msgid "Improves sidebar and action-row presentation, and adds a symbolic application icon."
+msgstr "Yan çubuğun ve eylem satırlarının sunumunu iyileştirir ve sembolik bir uygulama simgesi ekler."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:56
+msgid "Updates translations and adds GUI and AppStream metadata tests."
+msgstr "Çevirileri günceller; grafik arayüzü ve AppStream üst verileri için testler ekler."
