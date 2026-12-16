@@ -240,7 +240,11 @@ def render_wrapper(appimage: str, perms: Permissions, app_hash: str, command=Non
             "tmpd=",
             "idir=",
             'cleanup() {',
-            '    if [ -n "$proxy_pid" ]; then kill "$proxy_pid" 2>/dev/null; fi',
+            '    if [ -n "$proxy_pid" ]; then',
+            '        # The proxy does not own the leash: closing our copy lets it exit after the sandbox has gone.',
+            '        exec 7>&-',
+            '        wait "$proxy_pid" 2>/dev/null || true',
+            '    fi',
             '    if [ -n "$pdir" ]; then rm -rf "$pdir"; fi',
             '    if [ -n "$tmpd" ]; then rm -rf "$tmpd"; fi',
             '    if [ -n "$idir" ]; then rm -rf "$idir"; fi',
@@ -441,7 +445,7 @@ def render_wrapper(appimage: str, perms: Permissions, app_hash: str, command=Non
                 "    fi",
             ]
         L += [
-            '    "${pcmd[@]}" --fd=8 "${proxy_args[@]}" 8<"$pdir/alive" &',
+            '    "${pcmd[@]}" --fd=8 "${proxy_args[@]}" 8<"$pdir/alive" 7>&- &',
             "    proxy_pid=$!",
             "    for _ in $(seq 1 50); do",
         ]
