@@ -99,7 +99,7 @@ class ListEditor(Adw.PreferencesGroup):
             title, subtitle = self._render(item)
             note = _("from global settings")
             row = Adw.ActionRow(title=title, subtitle=f"{subtitle} · {note}" if subtitle else note,
-                                title_lines=1, css_classes=["dim-label"])
+                                title_lines=1, css_classes=["dimmed"])
             self._append(row)
         for item in self._own:
             title, subtitle = self._render(item)

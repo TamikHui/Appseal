@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: appseal 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 04:20+0000\n"
+"POT-Creation-Date: 2026-12-16 12:39+0000\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: Appseal contributors\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -14,10 +14,11 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: data/io.github.tamikhui.Appseal.desktop.in:3
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:6
 msgid "Appseal"
 msgstr "Appseal"
 
-#: data/io.github.tamikhui.Appseal.desktop.in:4
+#: data/io.github.tamikhui.Appseal.desktop.in:4 src/window.py:139
 msgid "Sandbox permissions for AppImages, like Flatseal"
 msgstr "管理 AppImage 的沙盒权限，类似 Flatseal"
 
@@ -74,21 +75,21 @@ msgstr "适用于所有 AppImage 的共享设置"
 msgid "Initial release."
 msgstr "首个版本。"
 
-#: src/appseal.py:30
+#: src/appseal.py:31
 msgid "Usage: appseal --run FILE.AppImage [ARGUMENTS…]"
 msgstr "用法：appseal --run 文件.AppImage [参数…]"
 
-#: src/appseal.py:34
+#: src/appseal.py:35
 #, python-brace-format
 msgid "Appseal: file not found: {path}"
 msgstr "Appseal：未找到文件：{path}"
 
-#: src/appseal.py:39
+#: src/appseal.py:40
 #, python-brace-format
 msgid "Appseal: no permission to execute: {path}"
 msgstr "Appseal：没有执行权限：{path}"
 
-#: src/appseal.py:60
+#: src/appseal.py:61
 #, python-brace-format
 msgid ""
 "Protected: {protected}; menu entries hidden: {hidden}; skipped (no "
@@ -97,7 +98,7 @@ msgstr ""
 "已保护：{protected}；已隐藏的菜单项：{hidden}；已跳过（没有执行权限）："
 "{skipped}"
 
-#: src/appseal.py:71
+#: src/appseal.py:80
 #, python-brace-format
 msgid "GTK 4 / libadwaita not found: {error}"
 msgstr "未找到 GTK 4 / libadwaita：{error}"
@@ -387,90 +388,122 @@ msgstr "D-Bus 总线已关闭；门户会逐个接口地经过过滤器放行"
 msgid "Features"
 msgstr "功能"
 
-#: src/window.py:144
-msgid "Refresh list"
-msgstr "刷新列表"
-
-#: src/window.py:148
+#: src/window.py:122 src/window.py:266
 msgid "Search"
 msgstr "搜索"
 
-#: src/window.py:163
+#: src/window.py:123 src/window.py:260
+msgid "Refresh list"
+msgstr "刷新列表"
+
+#: src/window.py:124
+msgid "Close window"
+msgstr "关闭窗口"
+
+#: src/window.py:125
+msgid "Quit"
+msgstr "退出"
+
+#: src/window.py:126 src/window.py:242
+msgid "Keyboard Shortcuts"
+msgstr "键盘快捷键"
+
+#: src/window.py:148
+msgid "General"
+msgstr "常规"
+
+#: src/window.py:161 src/window.py:594
+msgid "All AppImages"
+msgstr "所有 AppImage"
+
+#: src/window.py:161
+msgid "Default shared settings"
+msgstr "默认共用设置"
+
+#: src/window.py:179
+msgid "Runs in the sandbox from the menu"
+msgstr "从菜单中在沙盒内运行"
+
+#: src/window.py:243
+msgid "About Appseal"
+msgstr "关于 Appseal"
+
+#: src/window.py:263
+msgid "Main Menu"
+msgstr "主菜单"
+
+#: src/window.py:282
 msgid "Permissions"
 msgstr "权限"
 
-#: src/window.py:166
+#: src/window.py:285
 msgid "Reset settings"
 msgstr "重置设置"
 
-#: src/window.py:173
+#: src/window.py:292
 msgid "Choose an AppImage"
 msgstr "选择一个 AppImage"
 
-#: src/window.py:174
+#: src/window.py:293
 msgid ""
 "Choose an app on the left, or “All AppImages” for shared settings. Changes "
 "are saved immediately."
 msgstr ""
 "在左侧选择一个应用，或选择“所有 AppImage”以使用共用设置。更改会立即保存。"
 
-#: src/window.py:193
+#: src/window.py:312
 msgid "Application"
 msgstr "应用"
 
-#: src/window.py:194
+#: src/window.py:313
 msgid "File"
 msgstr "文件"
 
-#: src/window.py:195
+#: src/window.py:314
 msgid "Sandbox in the applications menu"
 msgstr "应用程序菜单中的沙盒"
 
-#: src/window.py:197
-msgid "Run now"
-msgstr "立即运行"
-
-#: src/window.py:197
-msgid "With the current settings; output is written to the log"
-msgstr "使用当前设置；输出会写入日志"
-
-#: src/window.py:199
-msgid "Run"
-msgstr "运行"
-
-#: src/window.py:202
+#: src/window.py:316
 msgid "Launch log"
 msgstr "启动日志"
 
-#: src/window.py:203
+#: src/window.py:317
 msgid "Open"
 msgstr "打开"
 
-#: src/window.py:206
+#: src/window.py:320
 msgid "Application data"
 msgstr "应用数据"
 
-#: src/window.py:207
+#: src/window.py:321
 msgid "Private home folder, used when access to yours is off"
 msgstr "私有主文件夹，在对您的主文件夹的访问关闭时使用"
 
-#: src/window.py:208
+#: src/window.py:328
+msgid "Run"
+msgstr "运行"
+
+#: src/window.py:330
+msgid "With the current settings; output is written to the log"
+msgstr "使用当前设置；输出会写入日志"
+
+#: src/window.py:332
 msgid "Delete…"
 msgstr "删除…"
 
-#: src/window.py:217
+#: src/window.py:341
 msgid "Shared settings"
 msgstr "共用设置"
 
-#: src/window.py:218
+#: src/window.py:342
 msgid "Apply to all AppImages; an app’s own settings override them."
 msgstr "适用于所有 AppImage；应用自己的设置会覆盖它们。"
 
-#: src/window.py:220
+#: src/window.py:344
 msgid "Protect all AppImages automatically"
 msgstr "自动保护所有 AppImage"
 
-#: src/window.py:221
+#: src/window.py:345
 msgid ""
 "Every AppImage found gets a sandboxed menu entry, and the regular entries of "
 "the same app (AppImageLauncher, Gear Lever, etc.) are hidden. Can also be "
@@ -479,11 +512,11 @@ msgstr ""
 "每个找到的 AppImage 都会获得一个带沙盒的菜单项，同一应用的普通菜单项"
 "（AppImageLauncher、Gear Lever 等）会被隐藏。也可以只为某个应用关闭。"
 
-#: src/window.py:227
+#: src/window.py:351
 msgid "Open AppImages with Appseal"
 msgstr "使用 Appseal 打开 AppImage"
 
-#: src/window.py:228
+#: src/window.py:352
 msgid ""
 "Double-clicking in the file manager will run the file in the sandbox. File "
 "managers that execute the file directly bypass this."
@@ -491,165 +524,153 @@ msgstr ""
 "在文件管理器中双击将在沙盒中运行该文件。直接执行文件的文件管理器会绕过此设"
 "置。"
 
-#: src/window.py:230 src/window.py:526
+#: src/window.py:354 src/window.py:639
 msgid "Make default"
 msgstr "设为默认"
 
-#: src/window.py:236
+#: src/window.py:360
 msgid "Language"
 msgstr "语言"
 
-#: src/window.py:236
+#: src/window.py:360
 msgid "Takes effect after Appseal is restarted"
 msgstr "重启 Appseal 后生效"
 
-#: src/window.py:237
+#: src/window.py:361
 msgid "System default"
 msgstr "跟随系统"
 
-#: src/window.py:254
+#: src/window.py:378
 msgid "Restore the inherited value"
 msgstr "恢复继承的值"
 
-#: src/window.py:265
+#: src/window.py:389
 msgid "Session D-Bus: talk to…"
 msgstr "会话 D-Bus：允许通信的对象…"
 
-#: src/window.py:265
+#: src/window.py:389
 msgid "Names of services the app is allowed to access."
 msgstr "允许应用访问的服务名称。"
 
-#: src/window.py:268
+#: src/window.py:392
 msgid "Session D-Bus: own names"
 msgstr "会话 D-Bus：自有名称"
 
-#: src/window.py:268
+#: src/window.py:392
 msgid "For example, org.mpris.MediaPlayer2.* to control a media player."
 msgstr "例如，用 org.mpris.MediaPlayer2.* 来控制媒体播放器。"
 
-#: src/window.py:272
+#: src/window.py:396
 msgid "System D-Bus: talk to…"
 msgstr "系统 D-Bus：允许通信的对象…"
 
-#: src/window.py:272
+#: src/window.py:396
 msgid "The system bus is closed by default."
 msgstr "系统总线默认关闭。"
 
-#: src/window.py:317 src/window.py:482
-msgid "All AppImages"
-msgstr "所有 AppImage"
-
-#: src/window.py:317
-msgid "Default shared settings"
-msgstr "默认共用设置"
-
-#: src/window.py:322
+#: src/window.py:432
 msgid "Applications"
 msgstr "应用"
 
-#: src/window.py:328
+#: src/window.py:454
 msgid "No AppImages found"
 msgstr "未找到 AppImage"
 
-#: src/window.py:328
+#: src/window.py:454
 msgid "Put files in ~/AppImages"
 msgstr "请把文件放入 ~/AppImages"
 
-#: src/window.py:357
+#: src/window.py:483
 #, python-brace-format
 msgid ""
 "Protected automatically: {protected}; regular menu entries hidden: {hidden}"
 msgstr "已自动保护：{protected}；已隐藏的普通菜单项：{hidden}"
 
-#: src/window.py:360
+#: src/window.py:486
 #, python-brace-format
 msgid "Protected automatically: {protected}"
 msgstr "已自动保护：{protected}"
 
-#: src/window.py:362
+#: src/window.py:488
 #, python-brace-format
 msgid "Regular menu entries hidden: {hidden}"
 msgstr "已隐藏的普通菜单项：{hidden}"
 
-#: src/window.py:379
+#: src/window.py:504
 msgid ""
 "Auto-protection is off: new AppImages will not appear in the menu on their "
 "own"
 msgstr "自动保护已关闭：新的 AppImage 不会自动出现在菜单中"
 
-#: src/window.py:388
+#: src/window.py:513
 msgid "Restart Appseal to change the language"
 msgstr "请重启 Appseal 以更改语言"
 
-#: src/window.py:401
-msgid "Runs in the sandbox from the menu"
-msgstr "从菜单中在沙盒内运行"
-
-#: src/window.py:407
+#: src/window.py:520
 #, python-brace-format
 msgid "(copy: {path})"
 msgstr "（副本：{path}）"
 
-#: src/window.py:508
+#: src/window.py:621
 #, python-brace-format
 msgid "(+ {count} more)"
 msgstr "（另有 {count} 个）"
 
-#: src/window.py:517
+#: src/window.py:630
 msgid "Checking…"
 msgstr "正在检查…"
 
-#: src/window.py:526
+#: src/window.py:639
 msgid "Already the default"
 msgstr "已是默认"
 
-#: src/window.py:545
+#: src/window.py:658
 #, python-brace-format
 msgid "Installed: {path}"
 msgstr "已安装：{path}"
 
-#: src/window.py:546
+#: src/window.py:659
 msgid ""
 "Turned off by you: no menu entry is created, and none will be created "
 "automatically"
 msgstr "已被您关闭：不会创建菜单项，也不会自动创建"
 
-#: src/window.py:618
+#: src/window.py:731
 #, python-brace-format
 msgid "Could not save: {error}"
 msgstr "无法保存：{error}"
 
-#: src/window.py:631
+#: src/window.py:744
 #, python-brace-format
 msgid "{name}: exited with code {code}"
 msgstr "{name}：已退出，代码 {code}"
 
-#: src/window.py:633
+#: src/window.py:746
 msgid "Open log"
 msgstr "打开日志"
 
-#: src/window.py:644
+#: src/window.py:757
 msgid "No log yet: the app has not been launched from here"
 msgstr "还没有日志：应用尚未从这里启动过"
 
-#: src/window.py:652
+#: src/window.py:765
 msgid "Appears after launching with the “Run” button"
 msgstr "使用“运行”按钮启动后会出现"
 
-#: src/window.py:657
+#: src/window.py:770
 msgid "No saved data"
 msgstr "没有已保存的数据"
 
-#: src/window.py:658
+#: src/window.py:771
 #, python-brace-format
 msgid "Using {size} in {path}"
 msgstr "在 {path} 中占用 {size}"
 
-#: src/window.py:666
+#: src/window.py:779
 msgid "Delete application data?"
 msgstr "删除应用数据？"
 
-#: src/window.py:667
+#: src/window.py:780
 msgid ""
 "The settings and files the app saved in the sandbox’s private home folder "
 "will be deleted. Your own files are not affected. This cannot be undone."
@@ -657,80 +678,100 @@ msgstr ""
 "应用保存在沙盒私有主文件夹中的设置和文件将被删除。您自己的文件不受影响。此操"
 "作无法撤销。"
 
-#: src/window.py:669 src/window.py:778
+#: src/window.py:782 src/window.py:891
 msgid "Cancel"
 msgstr "取消"
 
-#: src/window.py:670
+#: src/window.py:783
 msgid "Delete"
 msgstr "删除"
 
-#: src/window.py:679
+#: src/window.py:793
 msgid "Application data deleted"
 msgstr "应用数据已删除"
 
-#: src/window.py:681
+#: src/window.py:795
 #, python-brace-format
 msgid "Could not delete: {error}"
 msgstr "无法删除：{error}"
 
-#: src/window.py:702 src/window.py:725
+#: src/window.py:815 src/window.py:838
 msgid "No permission to execute, and it could not be set"
 msgstr "没有执行权限，且无法设置"
 
-#: src/window.py:710
+#: src/window.py:823
 #, python-brace-format
 msgid "Menu entry created: {name}"
 msgstr "已创建菜单项：{name}"
 
-#: src/window.py:714
+#: src/window.py:827
 msgid "Sandbox turned off: the app runs as usual again"
 msgstr "沙盒已关闭：应用将恢复正常运行"
 
-#: src/window.py:717
+#: src/window.py:830
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "错误：{error}"
 
-#: src/window.py:733
+#: src/window.py:846
 #, python-brace-format
 msgid "Could not launch: {error}"
 msgstr "无法启动：{error}"
 
-#: src/window.py:735
+#: src/window.py:848
 msgid "Launched in the sandbox"
 msgstr "已在沙盒中启动"
 
-#: src/window.py:752
+#: src/window.py:865
 msgid "Appseal is now the handler for AppImage files"
 msgstr "Appseal 现已成为 AppImage 文件的处理程序"
 
-#: src/window.py:752
+#: src/window.py:865
 msgid "Could not set the handler"
 msgstr "无法设置处理程序"
 
-#: src/window.py:757
+#: src/window.py:870
 msgid "Choose a folder"
 msgstr "选择文件夹"
 
-#: src/window.py:774
+#: src/window.py:887
 msgid "Reset settings?"
 msgstr "重置设置？"
 
-#: src/window.py:775
+#: src/window.py:888
 msgid "Shared settings will return to their defaults."
 msgstr "共用设置将恢复为默认值。"
 
-#: src/window.py:776
+#: src/window.py:889
 msgid ""
 "This app’s settings will return to the shared values. The menu entry and app "
 "data will remain."
 msgstr "此应用的设置将恢复为共用值。菜单项和应用数据会保留。"
 
-#: src/window.py:779
+#: src/window.py:892
 msgid "Reset"
 msgstr "重置"
 
-#: src/window.py:791
+#: src/window.py:904
 msgid "Settings reset"
 msgstr "设置已重置"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:51
+msgid "Improves Appseal's main window and adds keyboard controls."
+msgstr "改进 Appseal 主窗口并添加键盘控制。"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:53
+msgid "Adds a main menu with keyboard shortcuts and an About dialog."
+msgstr "添加带有键盘快捷键和“关于”对话框的主菜单。"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:54
+msgid "Adds shortcuts for search, refreshing the AppImage list, closing the window and quitting."
+msgstr "添加用于搜索、刷新 AppImage 列表、关闭窗口和退出的快捷键。"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:55
+msgid "Improves sidebar and action-row presentation, and adds a symbolic application icon."
+msgstr "改进侧边栏和操作行的显示，并添加符号应用图标。"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:56
+msgid "Updates translations and adds GUI and AppStream metadata tests."
+msgstr "更新翻译，并添加图形界面和 AppStream 元数据测试。"

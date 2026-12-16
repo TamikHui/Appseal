@@ -28,3 +28,8 @@ foreach s : ['16', '22', '24', '32', '48', '64', '128', '256', '512']
     install_dir: get_option('datadir') / 'icons' / 'hicolor' / s + 'x' + s / 'apps'
   )
 endforeach
+# The symbolic icon (monochrome; the shell recolours it, for example in the notification area and the app switcher)
+install_data(
+  'icons/hicolor/symbolic/apps/io.github.tamikhui.Appseal-symbolic.svg',
+  install_dir: get_option('datadir') / 'icons' / 'hicolor' / 'symbolic' / 'apps'
+)

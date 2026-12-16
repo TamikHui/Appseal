@@ -129,11 +129,11 @@ class Base(unittest.TestCase):
 
     def select(self, name):
         for r in self.rows():
-            if getattr(r, "_raw_title", None) == name or (name == "global" and getattr(r, "_target", None)):
+            if getattr(r, "raw_title", None) == name or (name == "global" and getattr(r, "target", None)):
                 self.win.app_list.select_row(r)
                 pump(50)
                 return r
-        raise AssertionError(f"no row {name}: {[getattr(r, '_raw_title', None) for r in self.rows()]}")
+        raise AssertionError(f"no row {name}: {[getattr(r, 'raw_title', None) for r in self.rows()]}")
 
     def info(self, name):
         return am.get_appimage_info({"Alpha": self.a, "Beta": self.b}[name])
@@ -155,9 +155,9 @@ class WindowTests(Base):
     # ----------------------------------------------------------------- tests
 
     def test_sidebar_has_global_row_first_and_apps_by_clean_name(self):
-        titles = [getattr(r, "_raw_title", None) for r in self.rows()]
-        self.assertEqual(titles, [None, None, "Alpha", "Beta"])      # "All AppImages", a heading, 2 applications
-        self.assertEqual(self.rows()[0]._target, ("global",))
+        titles = [getattr(r, "raw_title", None) for r in self.rows()]
+        self.assertEqual(titles, [None, "Alpha", "Beta"])            # "All AppImages", 2 applications
+        self.assertEqual(self.rows()[0].target, ("global",))
         self.assertEqual(self.win.stack.get_visible_child_name(), "empty")
 
     def test_language_row_lists_endonyms_and_saves_choice(self):
@@ -304,9 +304,9 @@ class WindowTests(Base):
         self.win.search.set_text("bet")
         pump(500)                                                     # SearchEntry delays the signal itself
         visible = [r for r in self.rows() if r.get_child_visible() and r.get_mapped()]
-        names = {getattr(r, "_raw_title", None) for r in visible if hasattr(r, "_info")}
+        names = {getattr(r, "raw_title", None) for r in visible if hasattr(r, "info")}
         self.assertEqual(names, {"Beta"})
-        self.assertTrue(any(getattr(r, "_target", None) for r in visible))
+        self.assertTrue(any(getattr(r, "target", None) for r in visible))
         self.win.search.set_text("")
         pump(100)
 
@@ -325,7 +325,7 @@ class WindowTests(Base):
     def test_search_folders_are_editable_and_rescan_the_list(self):
         self.make("Extra/Zeta-1.0.AppImage")
         self.select("global")
-        titles = lambda: {getattr(r, "_raw_title", None) for r in self.rows() if getattr(r, "_info", None)}
+        titles = lambda: {getattr(r, "raw_title", None) for r in self.rows() if getattr(r, "info", None)}
         self.assertNotIn("Zeta", titles())
         self.assertFalse(self.win.ed_search._add("relative/path"))             # invalid input is rejected
         self.assertTrue(self.win.ed_search._add(str(self.home / "Extra")))
@@ -357,12 +357,12 @@ class WindowTests(Base):
         self.select("Alpha")
         self.assertTrue(self.win.btn_data.get_sensitive())
         self.assertIn("2.0 КБ", self.win.row_data.get_subtitle())
-        self.win.btn_data.emit("clicked")
+        self.win.btn_data.emit("activated")
         pump(300)
         self.assertTrue(self.click_dialog_button("Отмена"))
         pump(200)
         self.assertTrue(data.exists())                                           # cancel deletes nothing
-        self.win.btn_data.emit("clicked")
+        self.win.btn_data.emit("activated")
         pump(300)
         self.assertTrue(self.click_dialog_button("Удалить"))
         pump(300)
@@ -389,10 +389,10 @@ class WindowTests(Base):
         self.win._load_appimages()
         for _ in range(100):
             pump(100)
-            if any(getattr(r, "_raw_title", "") == "Fake App" for r in self.rows()):
+            if any(getattr(r, "raw_title", "") == "Fake App" for r in self.rows()):
                 break
-        row = next(r for r in self.rows() if getattr(r, "_raw_title", "") == "Fake App")
-        self.assertIsNotNone(row._pic.get_paintable())
+        row = next(r for r in self.rows() if getattr(r, "raw_title", "") == "Fake App")
+        self.assertIsNotNone(row.picture.get_paintable())
         # search works on the real name as well
         self.win.search.set_text("fake")
         pump(100)
@@ -410,6 +410,109 @@ class WindowTests(Base):
         self.assertEqual(self.profile("Alpha"), {"network": False})
         self.select("Alpha")
         self.assertFalse(self.win._switches["network"].get_active())
+
+
+    # ------------------------------------------------- menu, actions, shortcuts, typed rows
+
+    def test_sidebar_heading_sits_only_above_the_first_application(self):
+        rows = self.rows()
+        self.assertIsInstance(rows[0], self.window_mod.GlobalRow)
+        self.assertTrue(all(isinstance(r, self.window_mod.AppRow) for r in rows[1:]))
+        self.assertIsNone(rows[0].get_header())
+        heading = rows[1].get_header()
+        self.assertIsInstance(heading, Gtk.Label)
+        self.assertEqual(heading.get_label(), i18n._("Applications"))
+        self.assertIsNone(rows[2].get_header())
+
+    def test_rows_expose_typed_attributes(self):
+        glob, alpha = self.rows()[0], self.rows()[1]
+        self.assertEqual(glob.target, ("global",))
+        self.assertEqual(alpha.target[0], "app")
+        self.assertEqual(alpha.raw_title, "Alpha")
+        self.assertEqual(alpha.info["name"], "Alpha")
+        self.assertIsInstance(alpha.picture, Gtk.Picture)
+        alpha.set_raw_title("A<b>&")                                   # markup in names is escaped, the raw title kept
+        self.assertEqual(alpha.raw_title, "A<b>&")
+        self.assertEqual(alpha.get_title(), "A&lt;b&gt;&amp;")
+
+    def test_primary_menu_offers_about_and_shortcuts(self):
+        buttons = [w for w in walk(self.win) if isinstance(w, Gtk.MenuButton)]
+        self.assertEqual([b.get_icon_name() for b in buttons], ["open-menu-symbolic"])
+        self.assertTrue(buttons[0].get_primary())
+        self.assertEqual(buttons[0].get_tooltip_text(), i18n._("Main Menu"))
+        menu = buttons[0].get_menu_model()
+        actions = []
+        for i in range(menu.get_n_items()):
+            section = menu.get_item_link(i, "section")
+            actions += [section.get_item_attribute_value(j, "action", None).get_string()
+                        for j in range(section.get_n_items())]
+        want = ["win.about"]
+        if self.window_mod.HAVE_SHORTCUTS_DIALOG:
+            want.insert(0, "win.shortcuts")
+        self.assertEqual(actions, want)
+        for name in want:
+            self.assertIsNotNone(self.win.lookup_action(name.split(".")[1]), name)
+
+    def test_every_window_accelerator_has_an_action_and_parses(self):
+        for action, accels in self.window_mod.ACCELERATORS.items():
+            for accel in accels:
+                ok, key, _mods = Gtk.accelerator_parse(accel)
+                self.assertTrue(ok and key, f"{action}: bad accelerator {accel}")
+            scope, name = action.split(".")
+            if scope == "win" and (name != "shortcuts" or self.window_mod.HAVE_SHORTCUTS_DIALOG):
+                self.assertIsNotNone(self.win.lookup_action(name), action)
+
+    def test_shortcuts_table_matches_the_accelerators(self):
+        keys = {accels[0] for accels in self.window_mod.ACCELERATORS.values()}
+        self.assertEqual({accel for _title, accel in self.window_mod.SHORTCUTS}, keys)
+
+    def test_about_dialog_describes_the_application(self):
+        dialog = self.window_mod.build_about_dialog()
+        self.assertEqual(dialog.get_application_name(), "Appseal")
+        self.assertEqual(dialog.get_version(), paths.APP_VERSION)
+        self.assertEqual(dialog.get_application_icon(), paths.APP_ID)
+        self.assertEqual(dialog.get_license_type(), Gtk.License.GPL_3_0)
+
+    @unittest.skipUnless(HAVE_GTK and hasattr(Adw, "ShortcutsDialog"), "libadwaita 1.8+ is required")
+    def test_shortcuts_dialog_builds_in_every_language(self):
+        for lang in i18n.LANGUAGES:
+            with self.subTest(lang=lang):
+                i18n.setup(lang, compiled_localedir())
+                self.assertIsInstance(self.window_mod.build_shortcuts_dialog(), Adw.ShortcutsDialog)
+
+    def test_search_action_focuses_the_search_field(self):
+        self.win.activate_action("win.search", None)
+        pump(100)
+        focus = self.win.get_focus()
+        self.assertTrue(focus is self.win.search or focus.is_ancestor(self.win.search))
+
+    def test_refresh_action_rescans_the_list(self):
+        self.make("AppImages/Delta-4.0.AppImage")
+        titles = lambda: {getattr(r, "raw_title", None) for r in self.rows()}
+        self.assertNotIn("Delta", titles())
+        self.win.activate_action("win.refresh", None)
+        pump(100)
+        self.assertIn("Delta", titles())
+
+    def test_close_action_closes_the_window(self):
+        win = self.window_mod.AppsealWindow(application=self.app)
+        win.present()
+        pump(100)
+        win.activate_action("win.close", None)
+        pump(100)
+        self.assertFalse(win.get_visible())
+
+    def test_actions_are_button_rows_with_standard_styles(self):
+        self.assertIsInstance(self.win.btn_run, Adw.ButtonRow)
+        self.assertIsInstance(self.win.btn_data, Adw.ButtonRow)
+        for row in (self.win.btn_run, self.win.btn_data):
+            self.assertTrue(row.has_css_class("button"), "the built-in style class must survive")
+        self.assertTrue(self.win.btn_run.has_css_class("suggested-action"))
+        self.assertTrue(self.win.btn_data.has_css_class("destructive-action"))
+        self.select("Alpha")
+        self.assertTrue(self.win.g_actions.get_visible())
+        self.select("global")
+        self.assertFalse(self.win.g_actions.get_visible())
 
 
 @unittest.skipUnless(HAVE_GTK, "no GTK 4 / libadwaita / display")
@@ -435,7 +538,7 @@ class AutoProtectWindowTests(Base):
             i = self.info(name)
             self.assertTrue(sandbox.is_integrated(i["name"], i["hash"]), name)
         self.assertIn("NoDisplay=true", foreign.read_text())
-        self.assertTrue(all(r._shield.get_visible() for r in self.rows() if getattr(r, "_info", None)))
+        self.assertTrue(all(r.shield.get_visible() for r in self.rows() if getattr(r, "info", None)))
 
     def test_turning_integration_off_is_remembered_and_restores_menu(self):
         foreign = self.foreign_entry("alpha-manager.desktop", self.a)
@@ -481,7 +584,7 @@ class AdaptiveTests(Base):
 
     @staticmethod
     def row_by_title(win, title):
-        return next(r for r in win._rows() if getattr(r, "_raw_title", None) == title)
+        return next(r for r in win._rows() if getattr(r, "raw_title", None) == title)
 
     @staticmethod
     def back_button(win):

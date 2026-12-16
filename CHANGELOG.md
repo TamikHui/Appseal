@@ -1,5 +1,27 @@
 # CHANGELOG
 
+## [Unreleased]
+
+## [1.1.0] — 2026-12-16
+
+### Added
+- Main menu in the sidebar header with "Keyboard Shortcuts" (libadwaita 1.8+) and "About Appseal" (`Adw.AboutDialog`).
+- Keyboard shortcuts: `Ctrl+F` search, `Ctrl+R` / `F5` refresh the list, `Ctrl+W` close the window, `Ctrl+Q` quit, `Ctrl+?` the shortcuts dialog. The dialog and the accelerators are built from one table, and a test keeps them consistent.
+- Symbolic application icon (`io.github.tamikhui.Appseal-symbolic.svg`).
+- Tests: menu, actions, accelerators, About and shortcuts dialogs, section heading, button rows, and `tests/test_metadata.py` (version consistency, icons, installed modules).
+
+### Changed
+- AppStream metadata now includes the 1.1.0 release entry.
+- The minimum libadwaita version is 1.6 (`Adw.ButtonRow`, the `dimmed` style class). The Flatpak runtime already provides it; a source run on an older system prints a clear message.
+- "Run" and "Delete…" are now `Adw.ButtonRow` rows in their own group instead of coloured buttons inside ordinary rows.
+- The sidebar rows are typed classes (`GlobalRow`, `AppRow`) with public attributes (`info`, `raw_title`, `picture`, `shield`, `target`) instead of private attributes set on plain rows.
+- The "Applications" heading is a real list header (`Gtk.ListBox.set_header_func`), not a fake row.
+- The "Delete application data" confirmation uses the same `choose()` pattern as "Reset settings" and has a close response.
+- `dim-label` is replaced by `dimmed`.
+
+### Fixed
+- `po/appseal.pot` and all catalogs are updated: six new strings are translated into every language, and the unused "Run now" string is removed.
+
 ## [1.0.2] — 2026-12-13
 
 ### Added

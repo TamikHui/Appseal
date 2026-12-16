@@ -22,9 +22,9 @@ jobs:
       matrix:
         include:
           - arch: x86_64
-            runner: ubuntu-24.04
+            runner: ubuntu-26.04
           - arch: aarch64
-            runner: ubuntu-24.04-arm
+            runner: ubuntu-26.04-arm
     steps:
       - uses: actions/checkout@v4
 
@@ -42,4 +42,4 @@ jobs:
             xdg-dbus-proxy
 
       - name: Run backend, integration and GUI tests
-        run: xvfb-run -a python3 -W ignore::DeprecationWarning -m unittest discover -s tests -v
+        run: GTK_A11Y=none xvfb-run -a python3 -W ignore::DeprecationWarning -m unittest discover -s tests -v

@@ -63,24 +63,43 @@ def run_sync() -> int:
     return 0
 
 
+MIN_LIBADWAITA = (1, 6)      # Adw.ButtonRow and the `dimmed` style class
+
+
 def main_gui():
     import gi
     try:
         gi.require_version("Gtk", "4.0")
         gi.require_version("Adw", "1")
+        from gi.repository import Adw
+        found = (Adw.get_major_version(), Adw.get_minor_version())
+        if found < MIN_LIBADWAITA:
+            raise ValueError("libadwaita {found} is too old, {needed} or newer is required".format(
+                found=".".join(map(str, found)), needed=".".join(map(str, MIN_LIBADWAITA))))
     except ValueError as e:
         print(_("GTK 4 / libadwaita not found: {error}").format(error=e), file=sys.stderr)
         return 1
-    from gi.repository import Adw, Gio, Gtk
+    from gi.repository import Gio, Gtk
 
     from appseal_paths import APP_ID
-    from window import AppsealWindow
+    from window import ACCELERATORS, AppsealWindow
 
     class AppsealApp(Adw.Application):
         def __init__(self):
             flags = getattr(Gio.ApplicationFlags, "DEFAULT_FLAGS", Gio.ApplicationFlags.FLAGS_NONE)
             super().__init__(application_id=APP_ID, flags=flags)
+            self.connect("startup", self.on_startup)
             self.connect("activate", self.on_activate)
+
+        def on_startup(self, app):
+            quit_action = Gio.SimpleAction.new("quit", None)
+            quit_action.connect("activate", self.on_quit)
+            app.add_action(quit_action)
+            for action, accels in ACCELERATORS.items():
+                app.set_accels_for_action(action, accels)
+
+        def on_quit(self, _action, _param):
+            self.quit()
 
         def on_activate(self, app):
             # Launching again should raise the existing window, not create new ones.
