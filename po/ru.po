@@ -772,3 +772,23 @@ msgstr "Сбросить"
 #: src/window.py:904
 msgid "Settings reset"
 msgstr "Настройки сброшены"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:51
+msgid "Improves Appseal's main window and adds keyboard controls."
+msgstr "Улучшает главное окно Appseal и добавляет управление с клавиатуры."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:53
+msgid "Adds a main menu with keyboard shortcuts and an About dialog."
+msgstr "Добавляет главное меню с сочетаниями клавиш и диалогом «О программе»."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:54
+msgid "Adds shortcuts for search, refreshing the AppImage list, closing the window and quitting."
+msgstr "Добавляет сочетания клавиш для поиска, обновления списка AppImage, закрытия окна и выхода."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:55
+msgid "Improves sidebar and action-row presentation, and adds a symbolic application icon."
+msgstr "Улучшает отображение боковой панели и строк действий, а также добавляет символическую иконку приложения."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:56
+msgid "Updates translations and adds GUI and AppStream metadata tests."
+msgstr "Обновляет переводы и добавляет тесты графического интерфейса и метаданных AppStream."
