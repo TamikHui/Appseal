@@ -8,7 +8,7 @@ import pathlib
 import tempfile
 
 APP_ID = "io.github.tamikhui.Appseal"
-APP_VERSION = "1.0.2"             # keep in sync with project() in meson.build (a test checks it)
+APP_VERSION = "1.1.0"             # keep in sync with project() in meson.build (a test checks it)
 
 
 def home() -> pathlib.Path:
