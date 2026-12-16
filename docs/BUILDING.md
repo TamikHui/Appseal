@@ -108,7 +108,7 @@ Locally (for your computer's architecture): `tools/make-bundle.sh`, the result i
 If you need fast iteration without Flatpak:
 
 ```bash
-# Install the dependencies
+# Install the dependencies (libadwaita 1.6 or newer; the shortcuts dialog needs 1.8+ and is hidden without it)
 sudo dnf install meson ninja-build gettext python3-gobject gtk4 libadwaita
 
 # Build

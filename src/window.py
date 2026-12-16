@@ -109,6 +109,85 @@ COLLAPSE_CONDITION = "max-width: 550sp"
 MIN_WIDTH, MIN_HEIGHT = 360, 294
 
 
+# Keyboard shortcuts. The application installs them (Gtk.Application.set_accels_for_action); the same table
+# feeds the shortcuts dialog, so the two cannot drift apart.
+ACCELERATORS = {
+    "win.search": ["<Control>f"],
+    "win.refresh": ["<Control>r", "F5"],
+    "win.close": ["<Control>w"],
+    "app.quit": ["<Control>q"],
+    "win.shortcuts": ["<Control>question"],
+}
+SHORTCUTS = (   # (title, accelerator as shown in the dialog)
+    (N_("Search"), "<Control>f"),
+    (N_("Refresh list"), "<Control>r"),
+    (N_("Close window"), "<Control>w"),
+    (N_("Quit"), "<Control>q"),
+    (N_("Keyboard Shortcuts"), "<Control>question"),
+)
+HAVE_SHORTCUTS_DIALOG = hasattr(Adw, "ShortcutsDialog")      # libadwaita 1.8+; without it the menu item is hidden
+
+
+def build_about_dialog():
+    """The «About» dialog (Adw.AboutDialog)."""
+    return Adw.AboutDialog(
+        application_name="Appseal",
+        application_icon=paths.APP_ID,
+        developer_name="TamikHui",
+        developers=["TamikHui"],
+        version=paths.APP_VERSION,
+        comments=_("Sandbox permissions for AppImages, like Flatseal"),
+        website="https://github.com/TamikHui/Appseal",
+        issue_url="https://github.com/TamikHui/Appseal/issues",
+        license_type=Gtk.License.GPL_3_0)
+
+
+def build_shortcuts_dialog():
+    """The keyboard shortcuts dialog (Adw.ShortcutsDialog, libadwaita 1.8+)."""
+    dialog = Adw.ShortcutsDialog()
+    section = Adw.ShortcutsSection(title=_("General"))
+    for title, accel in SHORTCUTS:
+        section.add(Adw.ShortcutsItem(title=_(title), accelerator=accel))
+    dialog.add(section)
+    return dialog
+
+
+class GlobalRow(Adw.ActionRow):
+    """The pinned «All AppImages» row: the settings shared by every application."""
+    __gtype_name__ = "AppsealGlobalRow"
+    target = ("global",)
+
+    def __init__(self):
+        super().__init__(title=_("All AppImages"), subtitle=_("Default shared settings"), activatable=True)
+        self.add_prefix(Gtk.Image(icon_name="emblem-system-symbolic"))
+
+
+class AppRow(Adw.ActionRow):
+    """A sidebar row for one AppImage: its info, the title without markup escaping, the icon and the shield."""
+    __gtype_name__ = "AppsealAppRow"
+
+    def __init__(self, info, raw_title, protected):
+        super().__init__(title=GLib.markup_escape_text(raw_title), subtitle=GLib.markup_escape_text(info["path"]),
+                         subtitle_lines=1, title_lines=1, activatable=True)
+        self.info = info
+        self.raw_title = raw_title
+        self.picture = Gtk.Picture(can_shrink=True, content_fit=Gtk.ContentFit.CONTAIN, halign=Gtk.Align.CENTER,
+                                   valign=Gtk.Align.CENTER)
+        self.picture.set_size_request(32, 32)
+        self.add_prefix(self.picture)
+        self.shield = Gtk.Image(icon_name="security-high-symbolic", visible=protected,
+                                tooltip_text=_("Runs in the sandbox from the menu"))
+        self.add_suffix(self.shield)
+
+    @property
+    def target(self):
+        return ("app", self.info)
+
+    def set_raw_title(self, raw_title):
+        self.raw_title = raw_title
+        self.set_title(GLib.markup_escape_text(raw_title))
+
+
 class AppsealWindow(Adw.ApplicationWindow):
     __gtype_name__ = "AppsealWindow"
 
@@ -126,8 +205,45 @@ class AppsealWindow(Adw.ApplicationWindow):
         self._meta_generation = 0
         self._switches, self._undo, self._lists = {}, {}, {}
         self._build_ui()
+        self._install_actions()
         self.connect("close-request", self._on_close)
         self._load_appimages()
+
+    def _install_actions(self):
+        handlers = {"search": self._on_search_action, "refresh": self._on_refresh_action,
+                    "close": self._on_close_action, "about": self._on_about_action}
+        if HAVE_SHORTCUTS_DIALOG:
+            handlers["shortcuts"] = self._on_shortcuts_action
+        for name, handler in handlers.items():
+            action = Gio.SimpleAction.new(name, None)
+            action.connect("activate", handler)
+            self.add_action(action)
+
+    def _on_search_action(self, _action, _param):
+        self.split.set_show_content(False)       # on a narrow screen the search lives on the list page
+        self.search.grab_focus()
+
+    def _on_refresh_action(self, _action, _param):
+        self._load_appimages()
+
+    def _on_close_action(self, _action, _param):
+        self.close()
+
+    def _on_about_action(self, _action, _param):
+        build_about_dialog().present(self)
+
+    def _on_shortcuts_action(self, _action, _param):
+        build_shortcuts_dialog().present(self)
+
+    @staticmethod
+    def _primary_menu():
+        section = Gio.Menu()
+        if HAVE_SHORTCUTS_DIALOG:
+            section.append(_("Keyboard Shortcuts"), "win.shortcuts")
+        section.append(_("About Appseal"), "win.about")
+        menu = Gio.Menu()
+        menu.append_section(None, section)
+        return menu
 
     # ------------------------------------------------------------------ UI
 
@@ -142,13 +258,16 @@ class AppsealWindow(Adw.ApplicationWindow):
         stb = Adw.ToolbarView()
         sheader = Adw.HeaderBar()
         refresh = Gtk.Button(icon_name="view-refresh-symbolic", tooltip_text=_("Refresh list"))
-        refresh.connect("clicked", lambda *_: self._load_appimages())
+        refresh.connect("clicked", self._on_refresh_action, None)
         sheader.pack_start(refresh)
+        sheader.pack_end(Gtk.MenuButton(icon_name="open-menu-symbolic", primary=True, tooltip_text=_("Main Menu"),
+                                        menu_model=self._primary_menu()))
         stb.add_top_bar(sheader)
         self.search = Gtk.SearchEntry(placeholder_text=_("Search"), margin_start=8, margin_end=8, margin_bottom=6)
         self.search.connect("search-changed", lambda *_: self.app_list.invalidate_filter())
         self.app_list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE, css_classes=["navigation-sidebar"])
         self.app_list.set_filter_func(self._filter_row)
+        self.app_list.set_header_func(self._row_header)
         self.app_list.connect("row-selected", self._on_row_selected)
         # go to the settings only on a tap, not when a row is selected programmatically; tapping
         # an already selected row (after "Back") must open the settings too
@@ -194,23 +313,29 @@ class AppsealWindow(Adw.ApplicationWindow):
         self.row_file = Adw.ActionRow(title=_("File"), subtitle_selectable=True, subtitle_lines=2)
         self.sw_integrate = Adw.SwitchRow(title=_("Sandbox in the applications menu"))
         self.sw_integrate.connect("notify::active", self._on_integrate)
-        self.row_run = Adw.ActionRow(title=_("Run now"), subtitle=_("With the current settings; output "
-                                                                          "is written to the log"))
-        btn_run = Gtk.Button(label=_("Run"), valign=Gtk.Align.CENTER, css_classes=["suggested-action"])
-        btn_run.connect("clicked", self._on_run)
-        self.row_run.add_suffix(btn_run)
         self.row_log = Adw.ActionRow(title=_("Launch log"), subtitle_selectable=True, subtitle_lines=2)
         self.btn_log = Gtk.Button(label=_("Open"), valign=Gtk.Align.CENTER)
         self.btn_log.connect("clicked", lambda *_: self._open_log())
         self.row_log.add_suffix(self.btn_log)
         self.row_data = Adw.ActionRow(title=_("Application data"), subtitle_lines=2,
                                       subtitle=_("Private home folder, used when access to yours is off"))
-        self.btn_data = Gtk.Button(label=_("Delete…"), valign=Gtk.Align.CENTER, css_classes=["destructive-action"])
-        self.btn_data.connect("clicked", self._on_delete_data)
-        self.row_data.add_suffix(self.btn_data)
-        for r in (self.row_file, self.sw_integrate, self.row_run, self.row_log, self.row_data):
+        for r in (self.row_file, self.sw_integrate, self.row_log, self.row_data):
             self.g_app.add(r)
         page.add(self.g_app)
+
+        # actions are button rows (Adw.ButtonRow), not coloured buttons inside ordinary rows
+        self.g_actions = Adw.PreferencesGroup()
+        # add_css_class(), not css_classes=[...]: the constructor argument would replace the built-in `button` class
+        self.btn_run = Adw.ButtonRow(title=_("Run"), start_icon_name="media-playback-start-symbolic",
+                                     tooltip_text=_("With the current settings; output is written to the log"))
+        self.btn_run.add_css_class("suggested-action")
+        self.btn_run.connect("activated", self._on_run)
+        self.btn_data = Adw.ButtonRow(title=_("Delete…"), start_icon_name="user-trash-symbolic")
+        self.btn_data.add_css_class("destructive-action")
+        self.btn_data.connect("activated", self._on_delete_data)
+        self.g_actions.add(self.btn_run)
+        self.g_actions.add(self.btn_data)
+        page.add(self.g_actions)
 
         # --- shared settings only: auto-protection, file handler, language ---
         self.g_global = Adw.PreferencesGroup(
@@ -289,15 +414,24 @@ class AppsealWindow(Adw.ApplicationWindow):
     # ------------------------------------------------------------ list
 
     def _filter_row(self, row):
-        if getattr(row, "_pinned", False):
+        if isinstance(row, GlobalRow):
             return True
         q = self.search.get_text().strip().casefold()
         if not q:
             return True
-        info = getattr(row, "_info", None)
-        title = getattr(row, "_raw_title", None) or row.get_title()
+        info = getattr(row, "info", None)
+        title = getattr(row, "raw_title", None) or row.get_title()
         hay = " ".join(filter(None, [title, info["path"] if info else "", info["slug"] if info else ""]))
         return q in hay.casefold()
+
+    @staticmethod
+    def _row_header(row, before):
+        """The «Applications» section heading goes above the first row after the pinned «All AppImages» row."""
+        if isinstance(row, GlobalRow) or not (before is None or isinstance(before, GlobalRow)):
+            row.set_header(None)
+        elif row.get_header() is None:
+            row.set_header(Gtk.Label(label=_("Applications"), xalign=0, margin_start=12, margin_top=10,
+                                     margin_bottom=4, css_classes=["caption-heading", "dimmed"]))
 
     def _load_appimages(self):
         self._flush_now()
@@ -314,15 +448,8 @@ class AppsealWindow(Adw.ApplicationWindow):
             log.exception("Failed to scan AppImages")
             self._infos = []
 
-        g = Adw.ActionRow(title=_("All AppImages"), subtitle=_("Default shared settings"), activatable=True)
-        g.add_prefix(Gtk.Image(icon_name="emblem-system-symbolic"))
-        g._target, g._pinned = ("global",), True
+        g = GlobalRow()
         self.app_list.append(g)
-        head = Gtk.ListBoxRow(selectable=False, activatable=False, child=Gtk.Label(
-            label=_("Applications"), xalign=0, margin_start=12, margin_top=10, margin_bottom=4,
-            css_classes=["caption-heading", "dim-label"]))
-        head._pinned = True
-        self.app_list.append(head)
 
         if not self._infos:
             self.app_list.append(Adw.ActionRow(title=_("No AppImages found"), subtitle=_("Put files in "
@@ -363,9 +490,8 @@ class AppsealWindow(Adw.ApplicationWindow):
 
     def _refresh_shields(self):
         for row in self._rows():
-            info = getattr(row, "_info", None)
-            if info:
-                row._shield.set_visible(sandbox.is_integrated(info["name"], info["hash"]))
+            if isinstance(row, AppRow):
+                row.shield.set_visible(sandbox.is_integrated(row.info["name"], row.info["hash"]))
 
     def _on_auto(self, row, _pspec):
         if self._loading:
@@ -390,31 +516,19 @@ class AppsealWindow(Adw.ApplicationWindow):
     def _make_app_row(self, info):
         meta = appimage_meta.cached(info["hash"], info["path"])
         raw = (meta or {}).get("name") or info["name"]
-        row = Adw.ActionRow(title=GLib.markup_escape_text(raw),
-                            subtitle=GLib.markup_escape_text(info["path"]), subtitle_lines=1, title_lines=1,
-                            activatable=True)
-        row._raw_title = raw
-        pic = Gtk.Picture(can_shrink=True, content_fit=Gtk.ContentFit.CONTAIN, halign=Gtk.Align.CENTER,
-                          valign=Gtk.Align.CENTER)
-        pic.set_size_request(32, 32)
-        row.add_prefix(pic)
-        shield = Gtk.Image(icon_name="security-high-symbolic", tooltip_text=_("Runs in the sandbox from the "
-                                                                              "menu"),
-                           visible=sandbox.is_integrated(info["name"], info["hash"]))
-        row.add_suffix(shield)
-        row._info, row._pic, row._shield = info, pic, shield
+        row = AppRow(info, raw, sandbox.is_integrated(info["name"], info["hash"]))
         self._set_row_icon(row, meta)
         tip = info["path"] + "".join("\n" + _("(copy: {path})").format(path=c) for c in info["copies"])
         row.set_tooltip_text(tip)
         return row
 
     def _set_row_icon(self, row, meta):
-        icon = appimage_meta.icon_file(row._info["hash"], meta)
+        icon = appimage_meta.icon_file(row.info["hash"], meta)
         tex = _scaled_texture(icon) if icon else None
         if tex:
-            row._pic.set_paintable(tex)
+            row.picture.set_paintable(tex)
         else:
-            row._pic.set_paintable(Gtk.IconTheme.get_for_display(self.get_display()).lookup_icon(
+            row.picture.set_paintable(Gtk.IconTheme.get_for_display(self.get_display()).lookup_icon(
                 DEFAULT_ICON, None, 32, self.get_scale_factor(), Gtk.TextDirection.NONE, 0))
 
     def _rows(self):
@@ -447,12 +561,11 @@ class AppsealWindow(Adw.ApplicationWindow):
             return False
         meta = appimage_meta.cached(info["hash"], info["path"])
         for row in self._rows():
-            if getattr(row, "_info", None) and row._info["hash"] == info["hash"]:
-                row._raw_title = (meta or {}).get("name") or info["name"]
-                row.set_title(GLib.markup_escape_text(row._raw_title))
+            if isinstance(row, AppRow) and row.info["hash"] == info["hash"]:
+                row.set_raw_title((meta or {}).get("name") or info["name"])
                 self._set_row_icon(row, meta)
                 if self._target and self._target[0] == "app" and self._target[1]["hash"] == info["hash"]:
-                    self.content_page.set_title(row._raw_title)
+                    self.content_page.set_title(row.raw_title)
         if meta and sandbox.is_integrated(info["name"], info["hash"]):
             try:
                 profiles.apply(info)      # pull the name and icon into the menu entry
@@ -469,7 +582,7 @@ class AppsealWindow(Adw.ApplicationWindow):
 
     def _on_row_selected(self, lb, row):
         self._flush_now()
-        target = getattr(row, "_target", None) or (("app", row._info) if getattr(row, "_info", None) else None)
+        target = getattr(row, "target", None)
         if target is None:
             self._target = None
             self.stack.set_visible_child_name("empty")
@@ -484,7 +597,7 @@ class AppsealWindow(Adw.ApplicationWindow):
             info = target[1]
             self._overrides = dict(profiles.load_app(info["hash"]).overrides)
             self._parent = profiles.global_effective()
-            self.content_page.set_title(getattr(row, "_raw_title", info["name"]))
+            self.content_page.set_title(row.raw_title)
         self._populate()
         self.btn_reset.set_sensitive(True)
         self.stack.set_visible_child_name("prefs")
@@ -493,6 +606,7 @@ class AppsealWindow(Adw.ApplicationWindow):
         """Fills the widgets from self._overrides / self._parent without triggering a save."""
         is_app = self._target[0] == "app"
         self.g_app.set_visible(is_app)
+        self.g_actions.set_visible(is_app)
         self.g_global.set_visible(not is_app)
         self.ed_search.set_visible(not is_app)
         self._loading = True
@@ -670,9 +784,10 @@ class AppsealWindow(Adw.ApplicationWindow):
         dialog.add_response("delete", _("Delete"))
         dialog.set_response_appearance("delete", Adw.ResponseAppearance.DESTRUCTIVE)
         dialog.set_default_response("cancel")
+        dialog.set_close_response("cancel")
 
-        def done(dlg, response):
-            if response != "delete":
+        def done(dlg, result):
+            if dlg.choose_finish(result) != "delete":
                 return
             try:
                 shutil.rmtree(paths.appdata_dir(info["hash"]))
@@ -681,8 +796,7 @@ class AppsealWindow(Adw.ApplicationWindow):
                 self._toast(_("Could not delete: {error}").format(error=e))
             if self._target and self._target[0] == "app" and self._target[1]["hash"] == info["hash"]:
                 self._update_log_and_data_rows()
-        dialog.connect("response", done)
-        dialog.present(self)
+        dialog.choose(self, None, done)
 
     def _on_search_dirs(self, dirs):
         settings.set_search_dirs(dirs)
