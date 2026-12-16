@@ -46,6 +46,17 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.1.0" date="2026-12-16">
+      <description>
+        <p>Improves Appseal's main window and adds keyboard controls.</p>
+        <ul>
+          <li>Adds a main menu with keyboard shortcuts and an About dialog.</li>
+          <li>Adds shortcuts for search, refreshing the AppImage list, closing the window and quitting.</li>
+          <li>Improves sidebar and action-row presentation, and adds a symbolic application icon.</li>
+          <li>Updates translations and adds GUI and AppStream metadata tests.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.0.2" date="2026-12-13"/>
     <release version="1.0.1" date="2026-12-06"/>
     <release version="1.0.0" date="2026-12-02">
