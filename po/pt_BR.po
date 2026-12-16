@@ -779,3 +779,23 @@ msgstr "Redefinir"
 #: src/window.py:904
 msgid "Settings reset"
 msgstr "Configurações redefinidas"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:51
+msgid "Improves Appseal's main window and adds keyboard controls."
+msgstr "Melhora a janela principal do Appseal e adiciona controles pelo teclado."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:53
+msgid "Adds a main menu with keyboard shortcuts and an About dialog."
+msgstr "Adiciona um menu principal com atalhos de teclado e uma caixa de diálogo «Sobre»."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:54
+msgid "Adds shortcuts for search, refreshing the AppImage list, closing the window and quitting."
+msgstr "Adiciona atalhos para pesquisar, atualizar a lista de AppImages, fechar a janela e sair."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:55
+msgid "Improves sidebar and action-row presentation, and adds a symbolic application icon."
+msgstr "Melhora a apresentação da barra lateral e das linhas de ação, além de adicionar um ícone simbólico do aplicativo."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:56
+msgid "Updates translations and adds GUI and AppStream metadata tests."
+msgstr "Atualiza as traduções e adiciona testes da interface gráfica e dos metadados do AppStream."
