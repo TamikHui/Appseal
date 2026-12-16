@@ -758,3 +758,23 @@ msgstr "重設"
 #: src/window.py:904
 msgid "Settings reset"
 msgstr "設定已重設"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:51
+msgid "Improves Appseal's main window and adds keyboard controls."
+msgstr "改善 Appseal 主視窗並加入鍵盤控制。"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:53
+msgid "Adds a main menu with keyboard shortcuts and an About dialog."
+msgstr "加入包含鍵盤快捷鍵與「關於」對話框的主選單。"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:54
+msgid "Adds shortcuts for search, refreshing the AppImage list, closing the window and quitting."
+msgstr "加入搜尋、重新整理 AppImage 清單、關閉視窗及結束程式的快捷鍵。"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:55
+msgid "Improves sidebar and action-row presentation, and adds a symbolic application icon."
+msgstr "改善側邊欄與動作列的呈現方式，並加入符號應用程式圖示。"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:56
+msgid "Updates translations and adds GUI and AppStream metadata tests."
+msgstr "更新翻譯，並加入圖形介面與 AppStream 中繼資料測試。"
