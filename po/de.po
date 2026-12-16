@@ -784,3 +784,23 @@ msgstr "Zurücksetzen"
 #: src/window.py:904
 msgid "Settings reset"
 msgstr "Einstellungen zurückgesetzt"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:51
+msgid "Improves Appseal's main window and adds keyboard controls."
+msgstr "Verbessert das Appseal-Hauptfenster und ergänzt Tastatursteuerungen."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:53
+msgid "Adds a main menu with keyboard shortcuts and an About dialog."
+msgstr "Fügt ein Hauptmenü mit Tastenkürzeln und einem Info-Dialog hinzu."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:54
+msgid "Adds shortcuts for search, refreshing the AppImage list, closing the window and quitting."
+msgstr "Ergänzt Tastenkürzel für die Suche, das Aktualisieren der AppImage-Liste, das Schließen des Fensters und das Beenden."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:55
+msgid "Improves sidebar and action-row presentation, and adds a symbolic application icon."
+msgstr "Verbessert die Darstellung der Seitenleiste und Aktionszeilen und ergänzt ein symbolisches Anwendungssymbol."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:56
+msgid "Updates translations and adds GUI and AppStream metadata tests."
+msgstr "Aktualisiert die Übersetzungen und ergänzt Tests für die grafische Oberfläche und die AppStream-Metadaten."
