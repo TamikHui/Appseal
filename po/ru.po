@@ -812,3 +812,7 @@ msgstr "Appseal видит только те папки, к которым ем�
 #: data/io.github.tamikhui.Appseal.metainfo.xml.in:58
 msgid "Warns when a saved search folder is not accessible to the Flatpak."
 msgstr "Предупреждает, если сохранённая папка поиска недоступна для Flatpak."
+
+#: src/window.py:165
+msgid "Close"
+msgstr "Закрыть"

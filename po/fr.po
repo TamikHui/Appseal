@@ -826,3 +826,7 @@ msgstr "Appseal ne voit que les dossiers auxquels il a accès. Accordez l’acc�
 #: data/io.github.tamikhui.Appseal.metainfo.xml.in:58
 msgid "Warns when a saved search folder is not accessible to the Flatpak."
 msgstr "Avertit lorsqu’un dossier de recherche enregistré est inaccessible pour Flatpak."
+
+#: src/window.py:165
+msgid "Close"
+msgstr "Fermer"

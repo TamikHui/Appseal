@@ -825,3 +825,7 @@ msgstr "Appseal vede solo le cartelle a cui ha accesso. Concedi l’accesso in F
 #: data/io.github.tamikhui.Appseal.metainfo.xml.in:58
 msgid "Warns when a saved search folder is not accessible to the Flatpak."
 msgstr "Avvisa quando una cartella di ricerca salvata non è accessibile a Flatpak."
+
+#: src/window.py:165
+msgid "Close"
+msgstr "Chiudi"

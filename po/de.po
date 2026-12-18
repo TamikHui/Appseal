@@ -824,3 +824,7 @@ msgstr "Appseal sieht nur Ordner, auf die es Zugriff hat. Erteilen Sie den Zugri
 #: data/io.github.tamikhui.Appseal.metainfo.xml.in:58
 msgid "Warns when a saved search folder is not accessible to the Flatpak."
 msgstr "Warnt, wenn ein gespeicherter Suchordner für Flatpak nicht zugänglich ist."
+
+#: src/window.py:165
+msgid "Close"
+msgstr "Schließen"

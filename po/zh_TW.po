@@ -798,3 +798,7 @@ msgstr "Appseal 只能看到已授予存取權限的資料夾。請在 Flatseal 
 #: data/io.github.tamikhui.Appseal.metainfo.xml.in:58
 msgid "Warns when a saved search folder is not accessible to the Flatpak."
 msgstr "當已儲存的搜尋資料夾無法被 Flatpak 存取時發出警告。"
+
+#: src/window.py:165
+msgid "Close"
+msgstr "關閉"

@@ -812,3 +812,7 @@ msgstr "Appseal はアクセスを許可されたフォルダしか参照でき�
 #: data/io.github.tamikhui.Appseal.metainfo.xml.in:58
 msgid "Warns when a saved search folder is not accessible to the Flatpak."
 msgstr "保存済みの検索フォルダに Flatpak からアクセスできない場合に警告します。"
+
+#: src/window.py:165
+msgid "Close"
+msgstr "閉じる"

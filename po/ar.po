@@ -803,3 +803,7 @@ msgstr "لا يرى Appseal إلا المجلدات التي مُنح حق ال�
 #: data/io.github.tamikhui.Appseal.metainfo.xml.in:58
 msgid "Warns when a saved search folder is not accessible to the Flatpak."
 msgstr "ينبّه عندما يكون مجلد بحث محفوظ غير متاح لـ Flatpak."
+
+#: src/window.py:165
+msgid "Close"
+msgstr "إغلاق"
