@@ -46,6 +46,14 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.2.0" date="2026-12-19">
+      <description>
+        <p>Improves folder-access diagnostics for AppImage search locations in Flatpak.</p>
+        <ul>
+          <li>Warns when a saved search folder is not accessible and shows commands to grant access.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.1.0" date="2026-12-16">
       <description>
         <p>Improves Appseal's main window and adds keyboard controls.</p>
@@ -54,7 +62,6 @@
           <li>Adds shortcuts for search, refreshing the AppImage list, closing the window and quitting.</li>
           <li>Improves sidebar and action-row presentation, and adds a symbolic application icon.</li>
           <li>Updates translations and adds GUI and AppStream metadata tests.</li>
-          <li>Warns when a saved search folder is not accessible to the Flatpak.</li>
         </ul>
       </description>
     </release>
