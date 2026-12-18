@@ -1,13 +1,14 @@
 import logging
 import os
 import shutil
+import shlex
 import threading
 
 import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
 
 try:
     gi.require_version("GdkPixbuf", "2.0")
@@ -22,7 +23,7 @@ import mimeassoc  # noqa: E402
 import settings  # noqa: E402
 import profiles  # noqa: E402
 import sandbox  # noqa: E402
-from appimage_manager import list_appimage_infos  # noqa: E402
+from appimage_manager import list_appimage_infos, unreachable_search_dirs  # noqa: E402
 from i18n import _, C_, N_  # noqa: E402
 import i18n  # noqa: E402
 from permissions import BOOL_FIELDS, Permissions, apply_overrides  # noqa: E402
@@ -152,6 +153,22 @@ def build_shortcuts_dialog():
     return dialog
 
 
+
+def build_missing_folders_dialog(folders):
+    """Lists the saved search folders the Flatpak cannot see, with a command that grants each of them."""
+    commands = "\n".join("flatpak override --user --filesystem={} {}".format(shlex.quote(os.path.expanduser(f)),
+                                                                            paths.APP_ID) for f in folders)
+    dialog = Adw.AlertDialog(
+        heading=_("Folders without access"),
+        body=_("Appseal can only see folders it was granted. Grant them in Flatseal or with the commands below, "
+               "then refresh the list. A folder that no longer exists can be removed from the search folders."))
+    dialog.add_response("close", _("Close"))
+    dialog.set_close_response("close")
+    dialog.set_extra_child(Gtk.Label(label=commands, selectable=True, wrap=True, wrap_mode=Pango.WrapMode.CHAR,
+                                     xalign=0, css_classes=["monospace"]))
+    return dialog
+
+
 class GlobalRow(Adw.ActionRow):
     """The pinned «All AppImages» row: the settings shared by every application."""
     __gtype_name__ = "AppsealGlobalRow"
@@ -263,6 +280,11 @@ class AppsealWindow(Adw.ApplicationWindow):
         sheader.pack_end(Gtk.MenuButton(icon_name="open-menu-symbolic", primary=True, tooltip_text=_("Main Menu"),
                                         menu_model=self._primary_menu()))
         stb.add_top_bar(sheader)
+        # a saved search folder the Flatpak cannot see: the list would silently miss its AppImages
+        self._missing_dirs = []
+        self.banner = Adw.Banner(title=_("Some search folders are not accessible"), button_label=_("Details"))
+        self.banner.connect("button-clicked", self._on_missing_folders)
+        stb.add_top_bar(self.banner)
         self.search = Gtk.SearchEntry(placeholder_text=_("Search"), margin_start=8, margin_end=8, margin_bottom=6)
         self.search.connect("search-changed", lambda *_: self.app_list.invalidate_filter())
         self.app_list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE, css_classes=["navigation-sidebar"])
@@ -447,6 +469,8 @@ class AppsealWindow(Adw.ApplicationWindow):
         except Exception:
             log.exception("Failed to scan AppImages")
             self._infos = []
+        self._missing_dirs = unreachable_search_dirs(settings.search_dirs()) if paths.is_flatpak() else []
+        self.banner.set_revealed(bool(self._missing_dirs))
 
         g = GlobalRow()
         self.app_list.append(g)
@@ -797,6 +821,9 @@ class AppsealWindow(Adw.ApplicationWindow):
             if self._target and self._target[0] == "app" and self._target[1]["hash"] == info["hash"]:
                 self._update_log_and_data_rows()
         dialog.choose(self, None, done)
+
+    def _on_missing_folders(self, _banner):
+        build_missing_folders_dialog(self._missing_dirs).present(self)
 
     def _on_search_dirs(self, dirs):
         settings.set_search_dirs(dirs)

@@ -806,3 +806,27 @@ msgstr "Améliore la présentation de la barre latérale et des lignes d’actio
 #: data/io.github.tamikhui.Appseal.metainfo.xml.in:56
 msgid "Updates translations and adds GUI and AppStream metadata tests."
 msgstr "Met à jour les traductions et ajoute des tests de l’interface graphique et des métadonnées AppStream."
+
+#: src/window.py:281
+msgid "Some search folders are not accessible"
+msgstr "Certains dossiers de recherche sont inaccessibles"
+
+#: src/window.py:281
+msgid "Details"
+msgstr "Détails"
+
+#: src/window.py:176
+msgid "Folders without access"
+msgstr "Dossiers sans accès"
+
+#: src/window.py:177
+msgid "Appseal can only see folders it was granted. Grant them in Flatseal or with the commands below, then refresh the list. A folder that no longer exists can be removed from the search folders."
+msgstr "Appseal ne voit que les dossiers auxquels il a accès. Accordez l’accès dans Flatseal ou avec les commandes ci-dessous, puis actualisez la liste. Un dossier qui n’existe plus peut être retiré des dossiers de recherche."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:58
+msgid "Warns when a saved search folder is not accessible to the Flatpak."
+msgstr "Avertit lorsqu’un dossier de recherche enregistré est inaccessible pour Flatpak."
+
+#: src/window.py:165
+msgid "Close"
+msgstr "Fermer"

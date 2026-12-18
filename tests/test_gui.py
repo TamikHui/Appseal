@@ -10,6 +10,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest import mock
 
 SRC = pathlib.Path(__file__).resolve().parent.parent / "src"
 sys.path.insert(0, str(SRC))
@@ -479,6 +480,38 @@ class WindowTests(Base):
             with self.subTest(lang=lang):
                 i18n.setup(lang, compiled_localedir())
                 self.assertIsInstance(self.window_mod.build_shortcuts_dialog(), Adw.ShortcutsDialog)
+
+    def rescan(self):
+        self.win._load_appimages()
+        pump(100)
+
+    def test_banner_warns_about_saved_search_folders_the_flatpak_cannot_see(self):
+        folder = self.home / "Disk" / "AppImages"
+        settings.set_search_dirs([str(folder)])
+        with mock.patch.object(paths, "is_flatpak", return_value=True):
+            self.rescan()
+            self.assertTrue(self.win.banner.get_revealed())
+            self.assertEqual(self.win._missing_dirs, [str(folder)])
+            folder.mkdir(parents=True)                                   # the folder became visible
+            self.rescan()
+            self.assertFalse(self.win.banner.get_revealed())
+            self.assertEqual(self.win._missing_dirs, [])
+
+    def test_no_banner_outside_flatpak(self):
+        settings.set_search_dirs([str(self.home / "Nowhere")])
+        with mock.patch.object(paths, "is_flatpak", return_value=False):
+            self.rescan()
+            self.assertFalse(self.win.banner.get_revealed())
+
+    def test_missing_folders_dialog_has_a_command_for_every_folder(self):
+        dialog = self.window_mod.build_missing_folders_dialog(["/mnt/My Disk/AppImages", "~/Games"])
+        self.assertIsInstance(dialog, Adw.AlertDialog)
+        lines = dialog.get_extra_child().get_label().split("\n")
+        self.assertEqual(lines, [
+            f"flatpak override --user --filesystem='/mnt/My Disk/AppImages' {paths.APP_ID}",
+            f"flatpak override --user --filesystem={self.home}/Games {paths.APP_ID}"])
+        self.assertTrue(dialog.get_extra_child().get_selectable())
+        self.assertEqual(dialog.get_close_response(), "close")
 
     def test_search_action_focuses_the_search_field(self):
         self.win.activate_action("win.search", None)
