@@ -770,23 +770,23 @@ msgstr "Sıfırla"
 msgid "Settings reset"
 msgstr "Ayarlar sıfırlandı"
 
-#: data/io.github.tamikhui.Appseal.metainfo.xml.in:51
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:59
 msgid "Improves Appseal's main window and adds keyboard controls."
 msgstr "Appseal ana penceresini iyileştirir ve klavye denetimleri ekler."
 
-#: data/io.github.tamikhui.Appseal.metainfo.xml.in:53
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:61
 msgid "Adds a main menu with keyboard shortcuts and an About dialog."
 msgstr "Klavye kısayolları ve Hakkında iletişim kutusu içeren bir ana menü ekler."
 
-#: data/io.github.tamikhui.Appseal.metainfo.xml.in:54
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:62
 msgid "Adds shortcuts for search, refreshing the AppImage list, closing the window and quitting."
 msgstr "Arama, AppImage listesini yenileme, pencereyi kapatma ve çıkış için kısayollar ekler."
 
-#: data/io.github.tamikhui.Appseal.metainfo.xml.in:55
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:63
 msgid "Improves sidebar and action-row presentation, and adds a symbolic application icon."
 msgstr "Yan çubuğun ve eylem satırlarının sunumunu iyileştirir ve sembolik bir uygulama simgesi ekler."
 
-#: data/io.github.tamikhui.Appseal.metainfo.xml.in:56
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:64
 msgid "Updates translations and adds GUI and AppStream metadata tests."
 msgstr "Çevirileri günceller; grafik arayüzü ve AppStream üst verileri için testler ekler."
 
@@ -806,10 +806,14 @@ msgstr "Erişimi olmayan klasörler"
 msgid "Appseal can only see folders it was granted. Grant them in Flatseal or with the commands below, then refresh the list. A folder that no longer exists can be removed from the search folders."
 msgstr "Appseal yalnızca erişim verilen klasörleri görebilir. Flatseal üzerinden veya aşağıdaki komutlarla erişim verin ve listeyi yenileyin. Artık var olmayan bir klasör arama klasörlerinden kaldırılabilir."
 
-#: data/io.github.tamikhui.Appseal.metainfo.xml.in:58
-msgid "Warns when a saved search folder is not accessible to the Flatpak."
-msgstr "Kayıtlı bir arama klasörüne Flatpak erişemediğinde uyarır."
-
 #: src/window.py:165
 msgid "Close"
 msgstr "Kapat"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:51
+msgid "Improves folder-access diagnostics for AppImage search locations in Flatpak."
+msgstr "Flatpak içindeki AppImage arama klasörleri için erişim tanılamasını iyileştirir."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:53
+msgid "Warns when a saved search folder is not accessible and shows commands to grant access."
+msgstr "Kaydedilmiş bir arama klasörüne erişilemediğinde uyarır ve erişim izni vermek için komutları gösterir."

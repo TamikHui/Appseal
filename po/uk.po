@@ -771,23 +771,23 @@ msgstr "Скинути"
 msgid "Settings reset"
 msgstr "Налаштування скинуто"
 
-#: data/io.github.tamikhui.Appseal.metainfo.xml.in:51
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:59
 msgid "Improves Appseal's main window and adds keyboard controls."
 msgstr "Покращує головне вікно Appseal і додає керування з клавіатури."
 
-#: data/io.github.tamikhui.Appseal.metainfo.xml.in:53
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:61
 msgid "Adds a main menu with keyboard shortcuts and an About dialog."
 msgstr "Додає головне меню зі сполученнями клавіш і діалогом «Про програму»."
 
-#: data/io.github.tamikhui.Appseal.metainfo.xml.in:54
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:62
 msgid "Adds shortcuts for search, refreshing the AppImage list, closing the window and quitting."
 msgstr "Додає сполучення клавіш для пошуку, оновлення списку AppImage, закриття вікна та виходу."
 
-#: data/io.github.tamikhui.Appseal.metainfo.xml.in:55
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:63
 msgid "Improves sidebar and action-row presentation, and adds a symbolic application icon."
 msgstr "Покращує вигляд бічної панелі й рядків дій, а також додає символічну піктограму програми."
 
-#: data/io.github.tamikhui.Appseal.metainfo.xml.in:56
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:64
 msgid "Updates translations and adds GUI and AppStream metadata tests."
 msgstr "Оновлює переклади та додає тести графічного інтерфейсу й метаданих AppStream."
 
@@ -807,10 +807,14 @@ msgstr "Теки без доступу"
 msgid "Appseal can only see folders it was granted. Grant them in Flatseal or with the commands below, then refresh the list. A folder that no longer exists can be removed from the search folders."
 msgstr "Appseal бачить лише ті теки, до яких йому надано доступ. Надайте доступ у Flatseal або командами нижче й оновіть список. Теку, якої більше немає, можна прибрати зі списку тек пошуку."
 
-#: data/io.github.tamikhui.Appseal.metainfo.xml.in:58
-msgid "Warns when a saved search folder is not accessible to the Flatpak."
-msgstr "Попереджає, якщо збережена тека пошуку недоступна для Flatpak."
-
 #: src/window.py:165
 msgid "Close"
 msgstr "Закрити"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:51
+msgid "Improves folder-access diagnostics for AppImage search locations in Flatpak."
+msgstr "Покращує діагностику доступу до тек пошуку AppImage у Flatpak."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:53
+msgid "Warns when a saved search folder is not accessible and shows commands to grant access."
+msgstr "Попереджає, якщо збережена тека пошуку недоступна, і показує команди для надання доступу."
