@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- A banner in the sidebar warns when a saved search folder is not accessible to the Flatpak (outside the granted permissions, or deleted). Its details dialog lists a `flatpak override` command for each folder.
+
 ## [1.1.0] — 2026-12-16
 
 ### Added

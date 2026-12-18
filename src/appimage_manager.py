@@ -94,6 +94,12 @@ def _scan(directory: pathlib.Path):
             continue
 
 
+
+def unreachable_search_dirs(dirs):
+    """The saved search folders that cannot be read. In the Flatpak that is a folder outside the granted
+    --filesystem paths (the sandbox does not show it at all) or a folder that was deleted."""
+    return [d for d in dirs if not os.path.isdir(os.path.expanduser(d))]
+
 def find_appimages(extra_dirs=None):
     dirs = list(SEARCH_DIRS)
     xdg = _xdg_download_dir()

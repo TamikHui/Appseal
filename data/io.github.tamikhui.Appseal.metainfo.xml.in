@@ -54,6 +54,7 @@
           <li>Adds shortcuts for search, refreshing the AppImage list, closing the window and quitting.</li>
           <li>Improves sidebar and action-row presentation, and adds a symbolic application icon.</li>
           <li>Updates translations and adds GUI and AppStream metadata tests.</li>
+          <li>Warns when a saved search folder is not accessible to the Flatpak.</li>
         </ul>
       </description>
     </release>

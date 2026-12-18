@@ -1273,6 +1273,16 @@ class SearchDirsTests(FakeHome):
         self.assertNotIn("Doom-1.0.AppImage", [p.name for p in am.find_appimages(extra_dirs=[])])   # an explicit list wins
 
 
+
+class UnreachableDirsTests(FakeHome):
+    def test_only_folders_that_cannot_be_read_are_reported(self):
+        (self.home / "Games").mkdir()
+        gone = str(self.home / "Gone")
+        self.assertEqual(am.unreachable_search_dirs([str(self.home / "Games"), gone, "~/Missing", "~/"]),
+                         [gone, "~/Missing"])
+        self.assertEqual(am.unreachable_search_dirs([]), [])
+
+
 class AutoProtectTests(FakeHome):
     def test_defaults_and_persistence(self):
         self.assertEqual(settings.load(), {"auto_protect": True, "opted_out": [], "search_dirs": [], "language": ""})
