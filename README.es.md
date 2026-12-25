@@ -17,7 +17,7 @@
 </p>
 
 
-[English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · **Español** · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [Українська](README.uk.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+[English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · **Español** · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
 Un gestor gráfico de sandbox para AppImage, en el espíritu de [Flatseal](https://github.com/tchx84/Flatseal).
 Cada AppImage se inicia mediante [bubblewrap](https://github.com/containers/bubblewrap) con exactamente los permisos que usted le haya dado.
@@ -42,12 +42,12 @@ Cada AppImage se inicia mediante [bubblewrap](https://github.com/containers/bubb
 - Filtro de llamadas al sistema (seccomp), `/tmp` aislado y elección de sandboxes anidados.
 - Los cambios se aplican al instante. Appseal mantiene el script de arranque en `~/.local/bin` y la entrada del menú de aplicaciones.
 - Los ajustes se conservan al mover el AppImage a otra carpeta.
-- Interfaz en 15 idiomas; por defecto se usa el idioma del sistema (véase [Idiomas](#idiomas)).
+- Interfaz en 18 idiomas; por defecto se usa el idioma del sistema (véase [Idiomas](#idiomas)).
 - Ventana adaptable: funciona en pantallas desde 360 px, también en teléfonos. En una pantalla estrecha, la lista de aplicaciones y los ajustes se muestran por turnos; en una ancha, uno junto al otro.
 
 ## Idiomas
 
-Ruso, portugués de Brasil, portugués de Portugal, italiano, inglés, alemán, francés, polaco, árabe, ucraniano, turco, español, japonés, chino simplificado y chino tradicional.
+Ruso, portugués de Brasil, portugués de Portugal, italiano, inglés, alemán, francés, polaco, árabe, ucraniano, turco, español, japonés, chino simplificado y chino tradicional. También están disponibles el coreano, el neerlandés y el vietnamita.
 
 - **Por defecto:** Appseal usa el idioma del sistema (`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`). Si no hay traducción para él, la interfaz queda en inglés.
 - **Elección manual:** Todos los AppImage → Ajustes comunes → Idioma. Los nombres de los idiomas se muestran en su propio idioma. La elección surte efecto tras reiniciar; «Predeterminado del sistema» restablece la selección automática.

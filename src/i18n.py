@@ -32,9 +32,12 @@ LANGUAGES = {
     "pl": "Polski",
     "ar": "العربية",
     "uk": "Українська",
+    "vi": "Tiếng Việt",
     "tr": "Türkçe",
     "es": "Español",
     "ja": "日本語",
+    "ko": "한국어",
+    "nl": "Nederlands",
     "zh_CN": "简体中文",
     "zh_TW": "繁體中文",
 }

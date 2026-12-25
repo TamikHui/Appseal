@@ -16,7 +16,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg" alt="GPL-3.0-or-later license"></a>
 </p>
 
-[English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [Українська](README.uk.md) · [Polski](README.pl.md) · **Türkçe** · [العربية](README.ar.md)
+[English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [Polski](README.pl.md) · **Türkçe** · [العربية](README.ar.md)
 
 Appseal, [Flatseal](https://github.com/tchx84/Flatseal) tarzında, AppImage uygulamalarının korumalı alan izinlerini yönetmek için grafiksel bir araçtır. Her AppImage, [bubblewrap](https://github.com/containers/bubblewrap) üzerinden yalnızca sizin verdiğiniz izinlerle başlatılır.
 
@@ -40,12 +40,12 @@ Appseal, [Flatseal](https://github.com/tchx84/Flatseal) tarzında, AppImage uygu
 - Sistem çağrısı filtresi (seccomp), yalıtılmış `/tmp` ve iç içe korumalı alan seçenekleri.
 - Değişiklikler anında uygulanır. Appseal, `~/.local/bin` konumundaki başlatma betiğini ve uygulama menüsü girdisini sizin için güncel tutar.
 - Bir AppImage’ı başka bir klasöre taşıdığınızda ayarları korunur.
-- Arayüz 15 dilde kullanılabilir; varsayılan olarak sistem dili seçilir (bkz. [Diller](#diller)).
+- Arayüz 18 dilde kullanılabilir; varsayılan olarak sistem dili seçilir (bkz. [Diller](#diller)).
 - Uyarlanabilir pencere: telefonlar dâhil, en az 360 px genişliğindeki ekranlarda çalışır. Dar ekranda uygulama listesi ve ayarlar alt alta, geniş ekranda yan yana gösterilir.
 
 ## Diller
 
-Rusça, Brezilya Portekizcesi, Avrupa Portekizcesi, İtalyanca, İngilizce, Almanca, Fransızca, Lehçe, Arapça, Ukraynaca, Türkçe, İspanyolca, Japonca, Basitleştirilmiş Çince ve Geleneksel Çince.
+Rusça, Brezilya Portekizcesi, Avrupa Portekizcesi, İtalyanca, İngilizce, Almanca, Fransızca, Lehçe, Arapça, Ukraynaca, Türkçe, İspanyolca, Japonca, Basitleştirilmiş Çince ve Geleneksel Çince. Korece, Felemenkçe ve Vietnamca da kullanılabilir.
 
 - **Varsayılan:** Appseal sistem dilini (`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`) kullanır. Bu dil için çeviri yoksa arayüz İngilizce gösterilir.
 - **Elle seçme:** Tüm AppImage’lar → Ortak ayarlar → Dil. Dil adları kendi dillerinde gösterilir. Seçim, Appseal yeniden başlatıldıktan sonra geçerli olur; otomatik seçime dönmek için «Sistem varsayılanı» seçeneğini kullanın.

@@ -16,7 +16,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg" alt="GPL-3.0-or-later license"></a>
 </p>
 
-**English** · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [Українська](README.uk.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+**English** · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
 Appseal is a graphical permission manager for **AppImage applications**. It launches each AppImage through [bubblewrap](https://github.com/containers/bubblewrap) using the permissions you choose.
 
@@ -42,7 +42,7 @@ Think of [Flatseal](https://github.com/tchx84/Flatseal), but for AppImage: Flats
 - **Add extra isolation.** Use a seccomp system-call filter, an isolated `/tmp` and nested sandboxes.
 - **Apply changes immediately.** Appseal maintains launcher scripts in `~/.local/bin` and application-menu entries.
 - **Keep settings when files move.** Profiles are associated with the application, not its current folder.
-- **Use it in your language.** The interface supports 15 languages and follows the system language by default.
+- **Use it in your language.** The interface supports 18 languages and follows the system language by default.
 - **Use a responsive interface.** The window adapts to screens from 360 px wide, including narrow and mobile-sized displays.
 
 ## Installation
@@ -86,7 +86,7 @@ These permissions are granted to Appseal itself. Installing Appseal therefore me
 
 ## Languages
 
-Russian, Brazilian Portuguese, European Portuguese, Italian, English, German, French, Polish, Arabic, Ukrainian, Turkish, Spanish, Japanese, Simplified Chinese and Traditional Chinese.
+Russian, Brazilian Portuguese, European Portuguese, Italian, English, German, French, Polish, Arabic, Ukrainian, Turkish, Spanish, Japanese, Simplified Chinese and Traditional Chinese. Korean, Dutch and Vietnamese are also available.
 
 - **Automatic:** Appseal uses the system language (`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`). If there is no translation for it, the interface is in English.
 - **Manual:** All AppImages → Shared settings → Language. Language names are shown in their own language. The choice takes effect after a restart; "System default" restores automatic selection.

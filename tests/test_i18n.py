@@ -31,13 +31,16 @@ def linguas():
 
 class CatalogTests(unittest.TestCase):
     def test_every_requested_language_is_present(self):
-        wanted = {"ru", "pt_BR", "pt_PT", "it", "en", "de", "fr", "pl", "ar", "uk", "tr", "es", "ja", "zh_CN", "zh_TW"}
+        wanted = {"ru", "pt_BR", "pt_PT", "it", "en", "de", "fr", "pl", "ar", "uk", "tr", "es", "ja", "ko", "nl", "vi", "zh_CN", "zh_TW"}
         self.assertEqual(set(i18n.LANGUAGES), wanted)
         self.assertEqual(set(linguas()), wanted - {i18n.SOURCE_LANGUAGE})
 
     def test_language_names_are_written_in_their_own_language(self):
         self.assertEqual(i18n.LANGUAGES["ru"], "Русский")
         self.assertEqual(i18n.LANGUAGES["ja"], "日本語")
+        self.assertEqual(i18n.LANGUAGES["ko"], "한국어")
+        self.assertEqual(i18n.LANGUAGES["nl"], "Nederlands")
+        self.assertEqual(i18n.LANGUAGES["vi"], "Tiếng Việt")
         self.assertEqual(i18n.LANGUAGES["pt_BR"], "Português (Brasil)")
         self.assertEqual(i18n.LANGUAGES["pt_PT"], "Português (Portugal)")
         self.assertEqual(i18n.LANGUAGES["it"], "Italiano")
@@ -165,7 +168,7 @@ class ResolveTests(unittest.TestCase):
         cases = {
             "ru_RU.UTF-8": "ru", "ru": "ru", "pt_BR.UTF-8": "pt_BR", "pt_PT": "pt_PT", "pt": "pt_BR", "it_IT.UTF-8": "it", "en_GB.UTF-8": "en",
             "de_AT.UTF-8": "de", "fr_CA": "fr", "es_MX.UTF-8": "es", "ar_EG.UTF-8": "ar", "uk_UA.UTF-8": "uk",
-            "tr_TR": "tr", "ja_JP.UTF-8": "ja", "pl_PL": "pl",
+            "tr_TR": "tr", "ja_JP.UTF-8": "ja", "ko_KR.UTF-8": "ko", "nl_NL.UTF-8": "nl", "vi_VN.UTF-8": "vi", "pl_PL": "pl",
             "zh_CN.UTF-8": "zh_CN", "zh_SG": "zh_CN", "zh": "zh_CN", "zh_Hans_CN": "zh_CN",
             "zh_TW.UTF-8": "zh_TW", "zh_HK.UTF-8": "zh_TW", "zh_MO": "zh_TW", "zh_Hant": "zh_TW",
             "pt-BR": "pt_BR", "pt-PT": "pt_PT", "ru_RU@euro": "ru",

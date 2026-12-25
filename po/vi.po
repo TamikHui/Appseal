@@ -1,0 +1,785 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the appseal package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: appseal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 12:39+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Vietnamese <LL@li.org>\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data/io.github.tamikhui.Appseal.desktop.in:3
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:6
+msgid "Appseal"
+msgstr "Appseal"
+
+#: data/io.github.tamikhui.Appseal.desktop.in:4 src/window.py:139
+msgid "Sandbox permissions for AppImages, like Flatseal"
+msgstr "Quyền sandbox cho AppImage, giống Flatseal"
+
+#: data/io.github.tamikhui.Appseal.desktop.in:10
+msgid "appimage;sandbox;bwrap;bubblewrap;permissions;"
+msgstr "appimage;sandbox;bwrap;bubblewrap;quyền;"
+
+#: data/io.github.tamikhui.Appseal.Run.desktop.in:3
+msgid "Appseal (run in sandbox)"
+msgstr "Appseal (chạy trong sandbox)"
+
+#: data/io.github.tamikhui.Appseal.Run.desktop.in:4
+msgid "Run an AppImage inside its Appseal sandbox"
+msgstr "Chạy một AppImage bên trong sandbox của Appseal"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:7
+msgid "Manage AppImage sandbox permissions like Flatseal"
+msgstr "Quản lý quyền sandbox của AppImage như Flatseal"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:10
+msgid ""
+"Appseal is a graphical tool for managing the sandbox permissions of AppImage "
+"applications, in the spirit of Flatseal. Each AppImage is launched through "
+"bubblewrap with exactly the access you allow: home folder or selected user "
+"folders, network, display and audio sockets, GPU, KVM, USB and cameras, plus "
+"filtered access to desktop portals."
+msgstr "Appseal là công cụ đồ họa để quản lý quyền sandbox cho các ứng dụng AppImage, theo tinh thần của Flatseal. Mỗi AppImage được khởi chạy thông qua bubblewrap với đúng những quyền bạn cho phép: thư mục chính hoặc các thư mục người dùng được chọn, mạng, socket màn hình và âm thanh, GPU, KVM, USB và camera, cùng quyền truy cập có lọc vào các cổng thông tin máy tính để bàn."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:17
+msgid ""
+"Permissions are stored per application, with global defaults for all "
+"AppImages, and changes are applied instantly: Appseal keeps a launcher "
+"script and a menu entry up to date. Moving an AppImage to another folder "
+"keeps its settings."
+msgstr "Quyền được lưu riêng cho từng ứng dụng, cùng với các thiết lập mặc định dùng chung cho mọi AppImage. Thay đổi được áp dụng ngay lập tức: Appseal luôn cập nhật tập lệnh khởi chạy và mục trong menu. Khi di chuyển AppImage sang thư mục khác, các thiết lập vẫn được giữ nguyên."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:41
+msgid "Per-application file system permissions"
+msgstr "Quyền hệ thống tệp cho từng ứng dụng"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:45
+msgid "Shared settings that apply to all AppImages"
+msgstr "Thiết lập dùng chung áp dụng cho mọi AppImage"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:52
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:57
+msgid "Initial release."
+msgstr "Bản phát hành đầu tiên."
+
+#: src/appseal.py:31
+msgid "Usage: appseal --run FILE.AppImage [ARGUMENTS…]"
+msgstr "Cách dùng: appseal --run FILE.AppImage [ARGUMENTS…]"
+
+#: src/appseal.py:35
+#, python-brace-format
+msgid "Appseal: file not found: {path}"
+msgstr "Appseal: không tìm thấy tệp: {path}"
+
+#: src/appseal.py:40
+#, python-brace-format
+msgid "Appseal: no permission to execute: {path}"
+msgstr "Appseal: không có quyền thực thi: {path}"
+
+#: src/appseal.py:61
+#, python-brace-format
+msgid ""
+"Protected: {protected}; menu entries hidden: {hidden}; skipped (no "
+"permission to execute): {skipped}"
+msgstr "Được tự động bảo vệ: {protected}; mục menu đã ẩn: {hidden}; đã bỏ qua (không có quyền thực thi): {skipped}"
+
+#: src/appseal.py:80
+#, python-brace-format
+msgid "GTK 4 / libadwaita not found: {error}"
+msgstr "Không tìm thấy GTK 4 / libadwaita: {error}"
+
+#: src/editors.py:77
+msgid "Choose folder…"
+msgstr "Chọn thư mục…"
+
+#: src/editors.py:100
+msgid "from global settings"
+msgstr "từ thiết lập dùng chung"
+
+#: src/editors.py:110
+msgid "Allow writing"
+msgstr "Cho phép ghi"
+
+#: src/editors.py:114
+msgid "Remove"
+msgstr "Gỡ bỏ"
+
+#: src/editors.py:153
+msgid "Custom folders"
+msgstr "Thư mục tùy chỉnh"
+
+#: src/editors.py:153
+msgid ""
+"Extra access to folders. ~ is the home folder; the pencil allows writing."
+msgstr "Quyền truy cập bổ sung vào thư mục. ~ là thư mục chính; biểu tượng bút chì cho phép ghi."
+
+#: src/editors.py:154
+msgid "Path, e.g. ~/Music"
+msgstr "Đường dẫn, ví dụ ~/Music"
+
+#: src/editors.py:155
+msgid "read and write"
+msgstr "đọc và ghi"
+
+#: src/editors.py:155
+msgid "read only"
+msgstr "chỉ đọc"
+
+#: src/editors.py:166
+msgid "AppImage search folders"
+msgstr "Thư mục tìm kiếm AppImage"
+
+#: src/editors.py:167
+#, python-brace-format
+msgid "In addition to {dirs}. ~ is the home folder."
+msgstr "Bổ sung ngoài {dirs}. ~ là thư mục chính."
+
+#: src/editors.py:168
+msgid "Path, e.g. ~/Games"
+msgstr "Đường dẫn, ví dụ ~/Games"
+
+#: src/editors.py:173
+msgid "Environment variables"
+msgstr "Biến môi trường"
+
+#: src/editors.py:173
+msgid "NAME=value"
+msgstr "NAME=value"
+
+#: src/editors.py:178
+msgid "Name, e.g. org.freedesktop.Notifications"
+msgstr "Tên, ví dụ org.freedesktop.Notifications"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "B"
+msgstr "B"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "KB"
+msgstr "KB"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "MB"
+msgstr "MB"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "GB"
+msgstr "GB"
+
+#: src/window.py:60
+msgid "Home folder"
+msgstr "Thư mục chính"
+
+#: src/window.py:60
+msgid ""
+"The whole ~. Off (default): the app gets its own private HOME and receives "
+"files through the file chooser dialog"
+msgstr "Toàn bộ thư mục ~. Tắt (mặc định): ứng dụng có HOME riêng tư và nhận tệp thông qua hộp thoại chọn tệp."
+
+#: src/window.py:61
+msgid "Downloads"
+msgstr "Tải xuống"
+
+#: src/window.py:61
+msgid "XDG downloads folder (follows the system language)"
+msgstr "Thư mục tải xuống XDG (theo ngôn ngữ hệ thống)"
+
+#: src/window.py:62
+msgid "Pictures"
+msgstr "Hình ảnh"
+
+#: src/window.py:62
+msgid "XDG pictures folder"
+msgstr "Thư mục hình ảnh XDG"
+
+#: src/window.py:63
+msgid "Videos"
+msgstr "Video"
+
+#: src/window.py:63
+msgid ""
+"XDG videos folder. Needed if the app saves its result next to the source "
+"file (then it is better to turn off “Portal: file chooser”)"
+msgstr "Thư mục video XDG. Cần thiết nếu ứng dụng lưu kết quả cạnh tệp nguồn. Trong trường hợp đó, tốt hơn hết là tắt “Cổng thông tin: trình chọn tệp”."
+
+#: src/window.py:64
+msgid "Music"
+msgstr "Nhạc"
+
+#: src/window.py:64
+msgid "XDG music folder"
+msgstr "Thư mục nhạc XDG"
+
+#: src/window.py:65
+msgid "Documents"
+msgstr "Tài liệu"
+
+#: src/window.py:65
+msgid "XDG documents folder"
+msgstr "Thư mục tài liệu XDG"
+
+#: src/window.py:66 src/window.py:87
+msgid "Network"
+msgstr "Mạng"
+
+#: src/window.py:66
+msgid "Allow network access"
+msgstr "Cho phép truy cập mạng"
+
+#: src/window.py:67
+msgid "Wayland socket"
+msgstr "Socket Wayland"
+
+#: src/window.py:68
+msgid "Gives access to all windows of the X server — Wayland is safer"
+msgstr "Cho phép truy cập tất cả cửa sổ của máy chủ X — Wayland an toàn hơn."
+
+#: src/window.py:69
+msgid "Sound"
+msgstr "Âm thanh"
+
+#: src/window.py:70
+msgid "Screen recording and modern audio"
+msgstr "Ghi màn hình và âm thanh hiện đại"
+
+#: src/window.py:74
+msgid "Cameras"
+msgstr "Camera"
+
+#: src/window.py:75
+msgid "Portal: appearance"
+msgstr "Cổng thông tin: giao diện"
+
+#: src/window.py:75
+msgid "The system’s light/dark scheme and fonts"
+msgstr "Giao diện sáng/tối và phông chữ của hệ thống"
+
+#: src/window.py:76
+msgid "Portal: notifications"
+msgstr "Cổng thông tin: thông báo"
+
+#: src/window.py:76
+msgid "Showing notifications"
+msgstr "Hiển thị thông báo"
+
+#: src/window.py:77
+msgid "Portal: open link"
+msgstr "Cổng thông tin: mở liên kết"
+
+#: src/window.py:77
+msgid "Opening links in the host browser"
+msgstr "Mở liên kết bằng trình duyệt trên máy chủ"
+
+#: src/window.py:78
+msgid "Portal: file chooser"
+msgstr "Cổng thông tin: trình chọn tệp"
+
+#: src/window.py:78
+msgid ""
+"The system shows the “Open” and “Save” dialogs; the app only receives the "
+"files you pick. New files cannot be created next to the chosen one — for "
+"such apps, turn this off and grant access to the needed folder"
+msgstr "Hệ thống hiển thị hộp thoại “Mở” và “Lưu”; ứng dụng chỉ nhận các tệp bạn chọn. Không thể tạo tệp mới cạnh tệp đã chọn. Với những ứng dụng như vậy, hãy tắt tùy chọn này và cấp quyền truy cập vào thư mục cần thiết."
+
+#: src/window.py:79
+msgid "File manager: show in folder"
+msgstr "Trình quản lý tệp: hiển thị trong thư mục"
+
+#: src/window.py:79
+msgid ""
+"The “Show in folder” button: the app can ask the system file manager to "
+"highlight a file. It cannot read or open files this way"
+msgstr "Nút “Hiển thị trong thư mục”: ứng dụng có thể yêu cầu trình quản lý tệp của hệ thống đánh dấu một tệp. Cách này không cho phép ứng dụng đọc hoặc mở tệp."
+
+#: src/window.py:80
+msgid "System call filter"
+msgstr "Bộ lọc lời gọi hệ thống"
+
+#: src/window.py:80
+msgid "seccomp: blocks dangerous kernel calls"
+msgstr "seccomp: chặn các lời gọi kernel nguy hiểm"
+
+#: src/window.py:81
+msgid "Nested sandboxes"
+msgstr "Sandbox lồng nhau"
+
+#: src/window.py:81
+msgid ""
+"Needed by Chromium/Electron; turn off for stricter isolation if the app "
+"works without them"
+msgstr "Cần thiết cho Chromium/Electron; hãy tắt để cô lập nghiêm ngặt hơn nếu ứng dụng vẫn hoạt động mà không cần tính năng này."
+
+#: src/window.py:82
+msgid "Strict /etc"
+msgstr "/etc nghiêm ngặt"
+
+#: src/window.py:82
+msgid "Only the needed files are visible, not the whole /etc"
+msgstr "Chỉ hiển thị các tệp cần thiết, không hiển thị toàn bộ /etc."
+
+#: src/window.py:83
+msgid "Temporary files on disk"
+msgstr "Tệp tạm trên ổ đĩa"
+
+#: src/window.py:83
+msgid ""
+"AppImage extraction and /var/tmp go to ~/.cache/appseal/tmp instead of RAM"
+msgstr "Tệp giải nén AppImage và /var/tmp được lưu trong ~/.cache/appseal/tmp thay vì RAM."
+
+#: src/window.py:86
+msgid "File system"
+msgstr "Hệ thống tệp"
+
+#: src/window.py:86
+msgid "Access to files"
+msgstr "Quyền truy cập tệp"
+
+#: src/window.py:87
+msgid "Internet access"
+msgstr "Truy cập Internet"
+
+#: src/window.py:88
+msgid "Sockets"
+msgstr "Socket"
+
+#: src/window.py:89
+msgid "Devices"
+msgstr "Thiết bị"
+
+#: src/window.py:90
+msgid "Portals"
+msgstr "Cổng thông tin"
+
+#: src/window.py:90
+msgid ""
+"D-Bus buses are closed; portals are let through a filter, interface by "
+"interface"
+msgstr "Các bus D-Bus bị đóng; cổng thông tin được cho phép qua bộ lọc theo từng giao diện."
+
+#: src/window.py:91
+msgid "Features"
+msgstr "Tính năng"
+
+#: src/window.py:122 src/window.py:266
+msgid "Search"
+msgstr "Tìm kiếm"
+
+#: src/window.py:123 src/window.py:260
+msgid "Refresh list"
+msgstr "Làm mới danh sách"
+
+#: src/window.py:124
+msgid "Close window"
+msgstr "Đóng cửa sổ"
+
+#: src/window.py:125
+msgid "Quit"
+msgstr "Thoát"
+
+#: src/window.py:126 src/window.py:242
+msgid "Keyboard Shortcuts"
+msgstr "Phím tắt"
+
+#: src/window.py:148
+msgid "General"
+msgstr "Chung"
+
+#: src/window.py:161 src/window.py:594
+msgid "All AppImages"
+msgstr "Tất cả AppImage"
+
+#: src/window.py:161
+msgid "Default shared settings"
+msgstr "Thiết lập dùng chung mặc định"
+
+#: src/window.py:179
+msgid "Runs in the sandbox from the menu"
+msgstr "Chạy trong sandbox từ menu"
+
+#: src/window.py:243
+msgid "About Appseal"
+msgstr "Giới thiệu về Appseal"
+
+#: src/window.py:263
+msgid "Main Menu"
+msgstr "Menu chính"
+
+#: src/window.py:282
+msgid "Permissions"
+msgstr "Quyền"
+
+#: src/window.py:285
+msgid "Reset settings"
+msgstr "Đặt lại thiết lập"
+
+#: src/window.py:292
+msgid "Choose an AppImage"
+msgstr "Chọn một AppImage"
+
+#: src/window.py:293
+msgid ""
+"Choose an app on the left, or “All AppImages” for shared settings. Changes "
+"are saved immediately."
+msgstr "Chọn ứng dụng ở bên trái hoặc chọn “Tất cả AppImage” để xem thiết lập dùng chung. Các thay đổi được lưu ngay lập tức."
+
+#: src/window.py:312
+msgid "Application"
+msgstr "Ứng dụng"
+
+#: src/window.py:313
+msgid "File"
+msgstr "Tệp"
+
+#: src/window.py:314
+msgid "Sandbox in the applications menu"
+msgstr "Sandbox trong menu ứng dụng"
+
+#: src/window.py:316
+msgid "Launch log"
+msgstr "Nhật ký chạy"
+
+#: src/window.py:317
+msgid "Open"
+msgstr "Mở"
+
+#: src/window.py:320
+msgid "Application data"
+msgstr "Dữ liệu ứng dụng"
+
+#: src/window.py:321
+msgid "Private home folder, used when access to yours is off"
+msgstr "Thư mục chính riêng tư được dùng khi quyền truy cập vào thư mục chính của bạn bị tắt"
+
+#: src/window.py:328
+msgid "Run"
+msgstr "Chạy"
+
+#: src/window.py:330
+msgid "With the current settings; output is written to the log"
+msgstr "Chạy với thiết lập hiện tại; đầu ra được ghi vào nhật ký."
+
+#: src/window.py:332
+msgid "Delete…"
+msgstr "Xóa…"
+
+#: src/window.py:341
+msgid "Shared settings"
+msgstr "Thiết lập dùng chung"
+
+#: src/window.py:342
+msgid "Apply to all AppImages; an app’s own settings override them."
+msgstr "Áp dụng cho mọi AppImage; thiết lập riêng của ứng dụng sẽ được ưu tiên."
+
+#: src/window.py:344
+msgid "Protect all AppImages automatically"
+msgstr "Tự động bảo vệ mọi AppImage"
+
+#: src/window.py:345
+msgid ""
+"Every AppImage found gets a sandboxed menu entry, and the regular entries of "
+"the same app (AppImageLauncher, Gear Lever, etc.) are hidden. Can also be "
+"turned off for a single app."
+msgstr "Mỗi AppImage được tìm thấy sẽ có mục menu chạy trong sandbox và các mục menu thông thường của cùng ứng dụng (AppImageLauncher, Gear Lever, v.v.) sẽ bị ẩn. Có thể tắt tùy chọn này cho từng ứng dụng."
+
+#: src/window.py:351
+msgid "Open AppImages with Appseal"
+msgstr "Mở AppImage bằng Appseal"
+
+#: src/window.py:352
+msgid ""
+"Double-clicking in the file manager will run the file in the sandbox. File "
+"managers that execute the file directly bypass this."
+msgstr "Nhấp đúp trong trình quản lý tệp sẽ chạy tệp trong sandbox. Các trình quản lý tệp thực thi trực tiếp tệp sẽ bỏ qua cơ chế này."
+
+#: src/window.py:354 src/window.py:639
+msgid "Make default"
+msgstr "Đặt làm mặc định"
+
+#: src/window.py:360
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+#: src/window.py:360
+msgid "Takes effect after Appseal is restarted"
+msgstr "Có hiệu lực sau khi khởi động lại Appseal."
+
+#: src/window.py:361
+msgid "System default"
+msgstr "Mặc định hệ thống"
+
+#: src/window.py:378
+msgid "Restore the inherited value"
+msgstr "Khôi phục giá trị được kế thừa"
+
+#: src/window.py:389
+msgid "Session D-Bus: talk to…"
+msgstr "Session D-Bus: cho phép truy cập dịch vụ…"
+
+#: src/window.py:389
+msgid "Names of services the app is allowed to access."
+msgstr "Tên các dịch vụ mà ứng dụng được phép truy cập."
+
+#: src/window.py:392
+msgid "Session D-Bus: own names"
+msgstr "Session D-Bus: tên sở hữu"
+
+#: src/window.py:392
+msgid "For example, org.mpris.MediaPlayer2.* to control a media player."
+msgstr "Ví dụ: org.mpris.MediaPlayer2.* để điều khiển trình phát đa phương tiện."
+
+#: src/window.py:396
+msgid "System D-Bus: talk to…"
+msgstr "System D-Bus: cho phép truy cập dịch vụ…"
+
+#: src/window.py:396
+msgid "The system bus is closed by default."
+msgstr "Mặc định, system bus bị đóng."
+
+#: src/window.py:432
+msgid "Applications"
+msgstr "Ứng dụng"
+
+#: src/window.py:454
+msgid "No AppImages found"
+msgstr "Không tìm thấy AppImage nào"
+
+#: src/window.py:454
+msgid "Put files in ~/AppImages"
+msgstr "Đặt tệp vào ~/AppImages."
+
+#: src/window.py:483
+#, python-brace-format
+msgid ""
+"Protected automatically: {protected}; regular menu entries hidden: {hidden}"
+msgstr "Được tự động bảo vệ: {protected}; mục menu thông thường đã ẩn: {hidden}"
+
+#: src/window.py:486
+#, python-brace-format
+msgid "Protected automatically: {protected}"
+msgstr "Được tự động bảo vệ: {protected}"
+
+#: src/window.py:488
+#, python-brace-format
+msgid "Regular menu entries hidden: {hidden}"
+msgstr "Mục menu thông thường đã ẩn: {hidden}"
+
+#: src/window.py:504
+msgid ""
+"Auto-protection is off: new AppImages will not appear in the menu on their "
+"own"
+msgstr "Tính năng tự động bảo vệ đang tắt: AppImage mới sẽ không tự xuất hiện trong menu."
+
+#: src/window.py:513
+msgid "Restart Appseal to change the language"
+msgstr "Khởi động lại Appseal để thay đổi ngôn ngữ."
+
+#: src/window.py:520
+#, python-brace-format
+msgid "(copy: {path})"
+msgstr "(bản sao: {path})"
+
+#: src/window.py:621
+#, python-brace-format
+msgid "(+ {count} more)"
+msgstr "(còn thêm {count} mục)"
+
+#: src/window.py:630
+msgid "Checking…"
+msgstr "Đang kiểm tra…"
+
+#: src/window.py:639
+msgid "Already the default"
+msgstr "Đã là mặc định"
+
+#: src/window.py:658
+#, python-brace-format
+msgid "Installed: {path}"
+msgstr "Đã cài đặt: {path}"
+
+#: src/window.py:659
+msgid ""
+"Turned off by you: no menu entry is created, and none will be created "
+"automatically"
+msgstr "Bạn đã tắt: mục menu sẽ không được tạo và cũng sẽ không được tự động tạo."
+
+#: src/window.py:731
+#, python-brace-format
+msgid "Could not save: {error}"
+msgstr "Không thể lưu: {error}"
+
+#: src/window.py:744
+#, python-brace-format
+msgid "{name}: exited with code {code}"
+msgstr "{name}: thoát với mã {code}"
+
+#: src/window.py:746
+msgid "Open log"
+msgstr "Mở nhật ký"
+
+#: src/window.py:757
+msgid "No log yet: the app has not been launched from here"
+msgstr "Chưa có nhật ký: ứng dụng chưa được khởi chạy từ đây."
+
+#: src/window.py:765
+msgid "Appears after launching with the “Run” button"
+msgstr "Xuất hiện sau khi khởi chạy bằng nút “Chạy”."
+
+#: src/window.py:770
+msgid "No saved data"
+msgstr "Không có dữ liệu đã lưu"
+
+#: src/window.py:771
+#, python-brace-format
+msgid "Using {size} in {path}"
+msgstr "Đang dùng {size} trong {path}"
+
+#: src/window.py:779
+msgid "Delete application data?"
+msgstr "Xóa dữ liệu ứng dụng?"
+
+#: src/window.py:780
+msgid ""
+"The settings and files the app saved in the sandbox’s private home folder "
+"will be deleted. Your own files are not affected. This cannot be undone."
+msgstr "Các thiết lập và tệp mà ứng dụng đã lưu trong thư mục chính riêng tư của sandbox sẽ bị xóa. Các tệp của bạn không bị ảnh hưởng. Không thể hoàn tác thao tác này."
+
+#: src/window.py:782 src/window.py:891
+msgid "Cancel"
+msgstr "Hủy"
+
+#: src/window.py:783
+msgid "Delete"
+msgstr "Xóa"
+
+#: src/window.py:793
+msgid "Application data deleted"
+msgstr "Đã xóa dữ liệu ứng dụng"
+
+#: src/window.py:795
+#, python-brace-format
+msgid "Could not delete: {error}"
+msgstr "Không thể xóa: {error}"
+
+#: src/window.py:815 src/window.py:838
+msgid "No permission to execute, and it could not be set"
+msgstr "Không có quyền thực thi và không thể thiết lập quyền đó"
+
+#: src/window.py:823
+#, python-brace-format
+msgid "Menu entry created: {name}"
+msgstr "Đã tạo mục menu: {name}"
+
+#: src/window.py:827
+msgid "Sandbox turned off: the app runs as usual again"
+msgstr "Đã tắt sandbox: ứng dụng sẽ chạy bình thường trở lại."
+
+#: src/window.py:830
+#, python-brace-format
+msgid "Error: {error}"
+msgstr "Lỗi: {error}"
+
+#: src/window.py:846
+#, python-brace-format
+msgid "Could not launch: {error}"
+msgstr "Không thể khởi chạy: {error}"
+
+#: src/window.py:848
+msgid "Launched in the sandbox"
+msgstr "Đã khởi chạy trong sandbox"
+
+#: src/window.py:865
+msgid "Appseal is now the handler for AppImage files"
+msgstr "Appseal hiện là trình xử lý cho các tệp AppImage"
+
+#: src/window.py:865
+msgid "Could not set the handler"
+msgstr "Không thể thiết lập trình xử lý"
+
+#: src/window.py:870
+msgid "Choose a folder"
+msgstr "Chọn thư mục"
+
+#: src/window.py:887
+msgid "Reset settings?"
+msgstr "Đặt lại thiết lập?"
+
+#: src/window.py:888
+msgid "Shared settings will return to their defaults."
+msgstr "Thiết lập dùng chung sẽ được khôi phục về mặc định."
+
+#: src/window.py:889
+msgid ""
+"This app’s settings will return to the shared values. The menu entry and app "
+"data will remain."
+msgstr "Thiết lập của ứng dụng này sẽ được khôi phục theo các giá trị dùng chung. Mục menu và dữ liệu ứng dụng sẽ được giữ lại."
+
+#: src/window.py:892
+msgid "Reset"
+msgstr "Đặt lại"
+
+#: src/window.py:904
+msgid "Settings reset"
+msgstr "Đã đặt lại thiết lập"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:59
+msgid "Improves Appseal's main window and adds keyboard controls."
+msgstr "Cải thiện cửa sổ chính của Appseal và bổ sung thao tác bằng bàn phím."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:61
+msgid "Adds a main menu with keyboard shortcuts and an About dialog."
+msgstr "Bổ sung menu chính với các phím tắt và hộp thoại Giới thiệu."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:62
+msgid "Adds shortcuts for search, refreshing the AppImage list, closing the window and quitting."
+msgstr "Bổ sung phím tắt để tìm kiếm, làm mới danh sách AppImage, đóng cửa sổ và thoát."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:63
+msgid "Improves sidebar and action-row presentation, and adds a symbolic application icon."
+msgstr "Cải thiện cách hiển thị thanh bên và các hàng thao tác, đồng thời bổ sung biểu tượng ứng dụng dạng biểu tượng."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:64
+msgid "Updates translations and adds GUI and AppStream metadata tests."
+msgstr "Cập nhật bản dịch và bổ sung kiểm thử giao diện đồ họa cùng siêu dữ liệu AppStream."
+
+#: src/window.py:281
+msgid "Some search folders are not accessible"
+msgstr "Một số thư mục tìm kiếm không thể truy cập"
+
+#: src/window.py:281
+msgid "Details"
+msgstr "Chi tiết"
+
+#: src/window.py:176
+msgid "Folders without access"
+msgstr "Thư mục không có quyền truy cập"
+
+#: src/window.py:177
+msgid "Appseal can only see folders it was granted. Grant them in Flatseal or with the commands below, then refresh the list. A folder that no longer exists can be removed from the search folders."
+msgstr "Appseal chỉ có thể thấy những thư mục đã được cấp quyền truy cập. Hãy cấp quyền trong Flatseal hoặc bằng các lệnh bên dưới, sau đó làm mới danh sách. Có thể xóa thư mục không còn tồn tại khỏi danh sách thư mục tìm kiếm."
+
+#: src/window.py:165
+msgid "Close"
+msgstr "Đóng"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:51
+msgid "Improves folder-access diagnostics for AppImage search locations in Flatpak."
+msgstr "Cải thiện chẩn đoán quyền truy cập thư mục cho các vị trí tìm kiếm AppImage trong Flatpak."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:53
+msgid "Warns when a saved search folder is not accessible and shows commands to grant access."
+msgstr "Cảnh báo khi không thể truy cập thư mục tìm kiếm đã lưu và hiển thị các lệnh để cấp quyền truy cập."
+
