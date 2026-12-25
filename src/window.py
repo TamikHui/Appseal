@@ -345,19 +345,23 @@ class AppsealWindow(Adw.ApplicationWindow):
             self.g_app.add(r)
         page.add(self.g_app)
 
-        # actions are button rows (Adw.ButtonRow), not coloured buttons inside ordinary rows
+        # Keep the frequent, safe action prominent and on its own.
         self.g_actions = Adw.PreferencesGroup()
-        # add_css_class(), not css_classes=[...]: the constructor argument would replace the built-in `button` class
         self.btn_run = Adw.ButtonRow(title=_("Run"), start_icon_name="media-playback-start-symbolic",
                                      tooltip_text=_("With the current settings; output is written to the log"))
         self.btn_run.add_css_class("suggested-action")
         self.btn_run.connect("activated", self._on_run)
+        self.g_actions.add(self.btn_run)
+        page.add(self.g_actions)
+
+        # Destructive action is separated from Run and placed at the end of the page.
+        self.g_danger = Adw.PreferencesGroup(
+            description=_("Only the app’s private sandbox data is deleted. The original AppImage file "
+                          "and its menu integration are kept."))
         self.btn_data = Adw.ButtonRow(title=_("Delete…"), start_icon_name="user-trash-symbolic")
         self.btn_data.add_css_class("destructive-action")
         self.btn_data.connect("activated", self._on_delete_data)
-        self.g_actions.add(self.btn_run)
-        self.g_actions.add(self.btn_data)
-        page.add(self.g_actions)
+        self.g_danger.add(self.btn_data)
 
         # --- shared settings only: auto-protection, file handler, language ---
         self.g_global = Adw.PreferencesGroup(
@@ -431,6 +435,7 @@ class AppsealWindow(Adw.ApplicationWindow):
                 for f in ("dbus_session_talk", "dbus_session_own", "dbus_system_talk"):
                     page.add(ed[f])
         page.add(ed["env_vars"])
+        page.add(self.g_danger)
         return page
 
     # ------------------------------------------------------------ list
@@ -631,6 +636,7 @@ class AppsealWindow(Adw.ApplicationWindow):
         is_app = self._target[0] == "app"
         self.g_app.set_visible(is_app)
         self.g_actions.set_visible(is_app)
+        self.g_danger.set_visible(is_app)
         self.g_global.set_visible(not is_app)
         self.ed_search.set_visible(not is_app)
         self._loading = True

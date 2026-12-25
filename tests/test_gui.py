@@ -544,8 +544,12 @@ class WindowTests(Base):
         self.assertTrue(self.win.btn_data.has_css_class("destructive-action"))
         self.select("Alpha")
         self.assertTrue(self.win.g_actions.get_visible())
+        self.assertTrue(self.win.g_danger.get_visible())
+        self.assertIs(self.win.btn_run.get_parent(), self.win.g_actions)
+        self.assertIs(self.win.btn_data.get_parent(), self.win.g_danger)
         self.select("global")
         self.assertFalse(self.win.g_actions.get_visible())
+        self.assertFalse(self.win.g_danger.get_visible())
 
 
 @unittest.skipUnless(HAVE_GTK, "no GTK 4 / libadwaita / display")
