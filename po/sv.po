@@ -1,0 +1,785 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the appseal package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: appseal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 12:39+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Swedish <LL@li.org>\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data/io.github.tamikhui.Appseal.desktop.in:3
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:6
+msgid "Appseal"
+msgstr "Appseal"
+
+#: data/io.github.tamikhui.Appseal.desktop.in:4 src/window.py:139
+msgid "Sandbox permissions for AppImages, like Flatseal"
+msgstr "Sandlådebehörigheter för AppImage, precis som Flatseal"
+
+#: data/io.github.tamikhui.Appseal.desktop.in:10
+msgid "appimage;sandbox;bwrap;bubblewrap;permissions;"
+msgstr "appimage;sandlåda;bwrap;bubblewrap;behörigheter;"
+
+#: data/io.github.tamikhui.Appseal.Run.desktop.in:3
+msgid "Appseal (run in sandbox)"
+msgstr "Appseal (kör i sandlåda)"
+
+#: data/io.github.tamikhui.Appseal.Run.desktop.in:4
+msgid "Run an AppImage inside its Appseal sandbox"
+msgstr "Kör en AppImage i dess Appseal-sandlåda"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:7
+msgid "Manage AppImage sandbox permissions like Flatseal"
+msgstr "Hantera sandlådebehörigheter för AppImage precis som med Flatseal"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:10
+msgid ""
+"Appseal is a graphical tool for managing the sandbox permissions of AppImage "
+"applications, in the spirit of Flatseal. Each AppImage is launched through "
+"bubblewrap with exactly the access you allow: home folder or selected user "
+"folders, network, display and audio sockets, GPU, KVM, USB and cameras, plus "
+"filtered access to desktop portals."
+msgstr "Appseal är ett grafiskt verktyg för att hantera sandlådebehörigheter för AppImage-program, i samma anda som Flatseal. Varje AppImage startas via bubblewrap med exakt den åtkomst du tillåter: hemkatalogen eller utvalda användarkataloger, nätverk, skärm- och ljudsocklar, GPU, KVM, USB och kameror samt filtrerad åtkomst till skrivbordsportaler."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:17
+msgid ""
+"Permissions are stored per application, with global defaults for all "
+"AppImages, and changes are applied instantly: Appseal keeps a launcher "
+"script and a menu entry up to date. Moving an AppImage to another folder "
+"keeps its settings."
+msgstr "Behörigheter sparas per program, med gemensamma standardinställningar för alla AppImages, och ändringar tillämpas direkt: Appseal håller ett startskript och en menypost uppdaterade. Om du flyttar en AppImage till en annan katalog finns inställningarna kvar."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:41
+msgid "Per-application file system permissions"
+msgstr "Filsystembehörigheter per program"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:45
+msgid "Shared settings that apply to all AppImages"
+msgstr "Gemensamma inställningar som gäller alla AppImages"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:52
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:57
+msgid "Initial release."
+msgstr "Första utgåvan."
+
+#: src/appseal.py:31
+msgid "Usage: appseal --run FILE.AppImage [ARGUMENTS…]"
+msgstr "Användning: appseal --run FILE.AppImage [ARGUMENTS…]"
+
+#: src/appseal.py:35
+#, python-brace-format
+msgid "Appseal: file not found: {path}"
+msgstr "Appseal: filen hittades inte: {path}"
+
+#: src/appseal.py:40
+#, python-brace-format
+msgid "Appseal: no permission to execute: {path}"
+msgstr "Appseal: ingen behörighet att köra: {path}"
+
+#: src/appseal.py:61
+#, python-brace-format
+msgid ""
+"Protected: {protected}; menu entries hidden: {hidden}; skipped (no "
+"permission to execute): {skipped}"
+msgstr "Automatiskt skyddade: {protected}; dolda menyposter: {hidden}; hoppas över (saknar körbehörighet): {skipped}"
+
+#: src/appseal.py:80
+#, python-brace-format
+msgid "GTK 4 / libadwaita not found: {error}"
+msgstr "GTK 4 / libadwaita hittades inte: {error}"
+
+#: src/editors.py:77
+msgid "Choose folder…"
+msgstr "Välj katalog…"
+
+#: src/editors.py:100
+msgid "from global settings"
+msgstr "från gemensamma inställningar"
+
+#: src/editors.py:110
+msgid "Allow writing"
+msgstr "Tillåt skrivning"
+
+#: src/editors.py:114
+msgid "Remove"
+msgstr "Ta bort"
+
+#: src/editors.py:153
+msgid "Custom folders"
+msgstr "Egna kataloger"
+
+#: src/editors.py:153
+msgid ""
+"Extra access to folders. ~ is the home folder; the pencil allows writing."
+msgstr "Extra åtkomst till kataloger. ~ är hemkatalogen; pennan ger skrivbehörighet."
+
+#: src/editors.py:154
+msgid "Path, e.g. ~/Music"
+msgstr "Sökväg, t.ex. ~/Music"
+
+#: src/editors.py:155
+msgid "read and write"
+msgstr "läsa och skriva"
+
+#: src/editors.py:155
+msgid "read only"
+msgstr "endast läsa"
+
+#: src/editors.py:166
+msgid "AppImage search folders"
+msgstr "Sökkataloger för AppImage"
+
+#: src/editors.py:167
+#, python-brace-format
+msgid "In addition to {dirs}. ~ is the home folder."
+msgstr "Utöver {dirs}. ~ är hemkatalogen."
+
+#: src/editors.py:168
+msgid "Path, e.g. ~/Games"
+msgstr "Sökväg, t.ex. ~/Games"
+
+#: src/editors.py:173
+msgid "Environment variables"
+msgstr "Miljövariabler"
+
+#: src/editors.py:173
+msgid "NAME=value"
+msgstr "NAME=value"
+
+#: src/editors.py:178
+msgid "Name, e.g. org.freedesktop.Notifications"
+msgstr "Namn, t.ex. org.freedesktop.Notifications"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "B"
+msgstr "B"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "KB"
+msgstr "KB"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "MB"
+msgstr "MB"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "GB"
+msgstr "GB"
+
+#: src/window.py:60
+msgid "Home folder"
+msgstr "Hemkatalog"
+
+#: src/window.py:60
+msgid ""
+"The whole ~. Off (default): the app gets its own private HOME and receives "
+"files through the file chooser dialog"
+msgstr "Hela ~. Av (standard): programmet får en egen privat HOME-katalog och tar emot filer via filväljardialogen."
+
+#: src/window.py:61
+msgid "Downloads"
+msgstr "Hämtningar"
+
+#: src/window.py:61
+msgid "XDG downloads folder (follows the system language)"
+msgstr "XDG-katalogen för hämtningar (följer systemspråket)"
+
+#: src/window.py:62
+msgid "Pictures"
+msgstr "Bilder"
+
+#: src/window.py:62
+msgid "XDG pictures folder"
+msgstr "XDG-katalogen för bilder"
+
+#: src/window.py:63
+msgid "Videos"
+msgstr "Videor"
+
+#: src/window.py:63
+msgid ""
+"XDG videos folder. Needed if the app saves its result next to the source "
+"file (then it is better to turn off “Portal: file chooser”)"
+msgstr "XDG-katalogen för videor. Behövs om programmet sparar resultatet bredvid källfilen (då är det bättre att stänga av ”Portal: filväljare”)."
+
+#: src/window.py:64
+msgid "Music"
+msgstr "Musik"
+
+#: src/window.py:64
+msgid "XDG music folder"
+msgstr "XDG-katalogen för musik"
+
+#: src/window.py:65
+msgid "Documents"
+msgstr "Dokument"
+
+#: src/window.py:65
+msgid "XDG documents folder"
+msgstr "XDG-katalogen för dokument"
+
+#: src/window.py:66 src/window.py:87
+msgid "Network"
+msgstr "Nätverk"
+
+#: src/window.py:66
+msgid "Allow network access"
+msgstr "Tillåt nätverksåtkomst"
+
+#: src/window.py:67
+msgid "Wayland socket"
+msgstr "Wayland-socket"
+
+#: src/window.py:68
+msgid "Gives access to all windows of the X server — Wayland is safer"
+msgstr "Ger åtkomst till alla fönster på X-servern — Wayland är säkrare"
+
+#: src/window.py:69
+msgid "Sound"
+msgstr "Ljud"
+
+#: src/window.py:70
+msgid "Screen recording and modern audio"
+msgstr "Skärminspelning och modernt ljud"
+
+#: src/window.py:74
+msgid "Cameras"
+msgstr "Kameror"
+
+#: src/window.py:75
+msgid "Portal: appearance"
+msgstr "Portal: utseende"
+
+#: src/window.py:75
+msgid "The system’s light/dark scheme and fonts"
+msgstr "Systemets ljusa/mörka färgschema och teckensnitt"
+
+#: src/window.py:76
+msgid "Portal: notifications"
+msgstr "Portal: aviseringar"
+
+#: src/window.py:76
+msgid "Showing notifications"
+msgstr "Visa aviseringar"
+
+#: src/window.py:77
+msgid "Portal: open link"
+msgstr "Portal: öppna länk"
+
+#: src/window.py:77
+msgid "Opening links in the host browser"
+msgstr "Öppna länkar i värddatorns webbläsare"
+
+#: src/window.py:78
+msgid "Portal: file chooser"
+msgstr "Portal: filväljare"
+
+#: src/window.py:78
+msgid ""
+"The system shows the “Open” and “Save” dialogs; the app only receives the "
+"files you pick. New files cannot be created next to the chosen one — for "
+"such apps, turn this off and grant access to the needed folder"
+msgstr "Systemet visar dialogrutorna ”Öppna” och ”Spara”; programmet får bara de filer du väljer. Nya filer kan inte skapas bredvid den valda filen — för sådana program bör du stänga av detta och ge åtkomst till den katalog som behövs."
+
+#: src/window.py:79
+msgid "File manager: show in folder"
+msgstr "Filhanterare: visa i katalog"
+
+#: src/window.py:79
+msgid ""
+"The “Show in folder” button: the app can ask the system file manager to "
+"highlight a file. It cannot read or open files this way"
+msgstr "Knappen ”Visa i katalog”: programmet kan be systemets filhanterare att markera en fil. Det går inte att läsa eller öppna filer på det här sättet."
+
+#: src/window.py:80
+msgid "System call filter"
+msgstr "Systemanropsfilter"
+
+#: src/window.py:80
+msgid "seccomp: blocks dangerous kernel calls"
+msgstr "seccomp: blockerar farliga anrop till kärnan"
+
+#: src/window.py:81
+msgid "Nested sandboxes"
+msgstr "Överlappande sandlådor"
+
+#: src/window.py:81
+msgid ""
+"Needed by Chromium/Electron; turn off for stricter isolation if the app "
+"works without them"
+msgstr "Behövs av Chromium/Electron; stäng av för striktare isolering om programmet fungerar utan dem."
+
+#: src/window.py:82
+msgid "Strict /etc"
+msgstr "Strikt /etc"
+
+#: src/window.py:82
+msgid "Only the needed files are visible, not the whole /etc"
+msgstr "Endast nödvändiga filer är synliga, inte hela /etc"
+
+#: src/window.py:83
+msgid "Temporary files on disk"
+msgstr "Tillfälliga filer på disk"
+
+#: src/window.py:83
+msgid ""
+"AppImage extraction and /var/tmp go to ~/.cache/appseal/tmp instead of RAM"
+msgstr "AppImage-extrahering och /var/tmp hamnar i ~/.cache/appseal/tmp i stället för i RAM."
+
+#: src/window.py:86
+msgid "File system"
+msgstr "Filsystem"
+
+#: src/window.py:86
+msgid "Access to files"
+msgstr "Åtkomst till filer"
+
+#: src/window.py:87
+msgid "Internet access"
+msgstr "Internetåtkomst"
+
+#: src/window.py:88
+msgid "Sockets"
+msgstr "Socketar"
+
+#: src/window.py:89
+msgid "Devices"
+msgstr "Enheter"
+
+#: src/window.py:90
+msgid "Portals"
+msgstr "Portaler"
+
+#: src/window.py:90
+msgid ""
+"D-Bus buses are closed; portals are let through a filter, interface by "
+"interface"
+msgstr "D-Bus-bussarna är stängda; portaler släpps igenom ett filter, gränssnitt för gränssnitt."
+
+#: src/window.py:91
+msgid "Features"
+msgstr "Funktioner"
+
+#: src/window.py:122 src/window.py:266
+msgid "Search"
+msgstr "Sök"
+
+#: src/window.py:123 src/window.py:260
+msgid "Refresh list"
+msgstr "Uppdatera listan"
+
+#: src/window.py:124
+msgid "Close window"
+msgstr "Stäng fönstret"
+
+#: src/window.py:125
+msgid "Quit"
+msgstr "Avsluta"
+
+#: src/window.py:126 src/window.py:242
+msgid "Keyboard Shortcuts"
+msgstr "Tangentbordsgenvägar"
+
+#: src/window.py:148
+msgid "General"
+msgstr "Allmänt"
+
+#: src/window.py:161 src/window.py:594
+msgid "All AppImages"
+msgstr "Alla AppImages"
+
+#: src/window.py:161
+msgid "Default shared settings"
+msgstr "Gemensamma standardinställningar"
+
+#: src/window.py:179
+msgid "Runs in the sandbox from the menu"
+msgstr "Körs i sandlådan från menyn"
+
+#: src/window.py:243
+msgid "About Appseal"
+msgstr "Om Appseal"
+
+#: src/window.py:263
+msgid "Main Menu"
+msgstr "Huvudmeny"
+
+#: src/window.py:282
+msgid "Permissions"
+msgstr "Behörigheter"
+
+#: src/window.py:285
+msgid "Reset settings"
+msgstr "Återställ inställningar"
+
+#: src/window.py:292
+msgid "Choose an AppImage"
+msgstr "Välj en AppImage"
+
+#: src/window.py:293
+msgid ""
+"Choose an app on the left, or “All AppImages” for shared settings. Changes "
+"are saved immediately."
+msgstr "Välj ett program till vänster, eller ”Alla AppImages” för gemensamma inställningar. Ändringar sparas direkt."
+
+#: src/window.py:312
+msgid "Application"
+msgstr "Program"
+
+#: src/window.py:313
+msgid "File"
+msgstr "Fil"
+
+#: src/window.py:314
+msgid "Sandbox in the applications menu"
+msgstr "Sandlåda i programmenyn"
+
+#: src/window.py:316
+msgid "Launch log"
+msgstr "Startlogg"
+
+#: src/window.py:317
+msgid "Open"
+msgstr "Öppna"
+
+#: src/window.py:320
+msgid "Application data"
+msgstr "Programdata"
+
+#: src/window.py:321
+msgid "Private home folder, used when access to yours is off"
+msgstr "Privat hemkatalog som används när åtkomst till din egen hemkatalog är avstängd"
+
+#: src/window.py:328
+msgid "Run"
+msgstr "Kör"
+
+#: src/window.py:330
+msgid "With the current settings; output is written to the log"
+msgstr "Med de aktuella inställningarna; utdata skrivs till loggen"
+
+#: src/window.py:332
+msgid "Delete…"
+msgstr "Ta bort…"
+
+#: src/window.py:341
+msgid "Shared settings"
+msgstr "Gemensamma inställningar"
+
+#: src/window.py:342
+msgid "Apply to all AppImages; an app’s own settings override them."
+msgstr "Gäller alla AppImages; ett programs egna inställningar åsidosätter dem."
+
+#: src/window.py:344
+msgid "Protect all AppImages automatically"
+msgstr "Skydda alla AppImages automatiskt"
+
+#: src/window.py:345
+msgid ""
+"Every AppImage found gets a sandboxed menu entry, and the regular entries of "
+"the same app (AppImageLauncher, Gear Lever, etc.) are hidden. Can also be "
+"turned off for a single app."
+msgstr "Varje AppImage som hittas får en menypost för sandlådan och de vanliga menyposterna för samma program (AppImageLauncher, Gear Lever m.fl.) döljs. Funktionen kan också stängas av för ett enskilt program."
+
+#: src/window.py:351
+msgid "Open AppImages with Appseal"
+msgstr "Öppna AppImages med Appseal"
+
+#: src/window.py:352
+msgid ""
+"Double-clicking in the file manager will run the file in the sandbox. File "
+"managers that execute the file directly bypass this."
+msgstr "Dubbelklick i filhanteraren kör filen i sandlådan. Filhanterare som kör filen direkt kringgår detta."
+
+#: src/window.py:354 src/window.py:639
+msgid "Make default"
+msgstr "Ange som standard"
+
+#: src/window.py:360
+msgid "Language"
+msgstr "Språk"
+
+#: src/window.py:360
+msgid "Takes effect after Appseal is restarted"
+msgstr "Börjar gälla när Appseal startas om"
+
+#: src/window.py:361
+msgid "System default"
+msgstr "Systemstandard"
+
+#: src/window.py:378
+msgid "Restore the inherited value"
+msgstr "Återställ det ärvda värdet"
+
+#: src/window.py:389
+msgid "Session D-Bus: talk to…"
+msgstr "Sessionens D-Bus: tillåt åtkomst till…"
+
+#: src/window.py:389
+msgid "Names of services the app is allowed to access."
+msgstr "Namn på tjänster som programmet får åtkomst till."
+
+#: src/window.py:392
+msgid "Session D-Bus: own names"
+msgstr "Sessionens D-Bus: egna namn"
+
+#: src/window.py:392
+msgid "For example, org.mpris.MediaPlayer2.* to control a media player."
+msgstr "Till exempel org.mpris.MediaPlayer2.* för att styra en mediaspelare."
+
+#: src/window.py:396
+msgid "System D-Bus: talk to…"
+msgstr "Systemets D-Bus: tillåt åtkomst till…"
+
+#: src/window.py:396
+msgid "The system bus is closed by default."
+msgstr "Systembussen är stängd som standard."
+
+#: src/window.py:432
+msgid "Applications"
+msgstr "Program"
+
+#: src/window.py:454
+msgid "No AppImages found"
+msgstr "Inga AppImages hittades"
+
+#: src/window.py:454
+msgid "Put files in ~/AppImages"
+msgstr "Lägg filer i ~/AppImages"
+
+#: src/window.py:483
+#, python-brace-format
+msgid ""
+"Protected automatically: {protected}; regular menu entries hidden: {hidden}"
+msgstr "Automatiskt skyddade: {protected}; vanliga menyposter dolda: {hidden}"
+
+#: src/window.py:486
+#, python-brace-format
+msgid "Protected automatically: {protected}"
+msgstr "Automatiskt skyddade: {protected}"
+
+#: src/window.py:488
+#, python-brace-format
+msgid "Regular menu entries hidden: {hidden}"
+msgstr "Vanliga menyposter dolda: {hidden}"
+
+#: src/window.py:504
+msgid ""
+"Auto-protection is off: new AppImages will not appear in the menu on their "
+"own"
+msgstr "Automatiskt skydd är av: nya AppImages visas inte automatiskt i menyn"
+
+#: src/window.py:513
+msgid "Restart Appseal to change the language"
+msgstr "Starta om Appseal för att ändra språk"
+
+#: src/window.py:520
+#, python-brace-format
+msgid "(copy: {path})"
+msgstr "(kopia: {path})"
+
+#: src/window.py:621
+#, python-brace-format
+msgid "(+ {count} more)"
+msgstr "(ytterligare {count})"
+
+#: src/window.py:630
+msgid "Checking…"
+msgstr "Kontrollerar…"
+
+#: src/window.py:639
+msgid "Already the default"
+msgstr "Redan standard"
+
+#: src/window.py:658
+#, python-brace-format
+msgid "Installed: {path}"
+msgstr "Installerad: {path}"
+
+#: src/window.py:659
+msgid ""
+"Turned off by you: no menu entry is created, and none will be created "
+"automatically"
+msgstr "Avstängt av dig: ingen menypost skapas och ingen kommer att skapas automatiskt"
+
+#: src/window.py:731
+#, python-brace-format
+msgid "Could not save: {error}"
+msgstr "Kunde inte spara: {error}"
+
+#: src/window.py:744
+#, python-brace-format
+msgid "{name}: exited with code {code}"
+msgstr "{name}: avslutades med kod {code}"
+
+#: src/window.py:746
+msgid "Open log"
+msgstr "Öppna logg"
+
+#: src/window.py:757
+msgid "No log yet: the app has not been launched from here"
+msgstr "Ingen logg ännu: programmet har inte startats härifrån"
+
+#: src/window.py:765
+msgid "Appears after launching with the “Run” button"
+msgstr "Visas när programmet har startats med knappen ”Kör”"
+
+#: src/window.py:770
+msgid "No saved data"
+msgstr "Inga sparade data"
+
+#: src/window.py:771
+#, python-brace-format
+msgid "Using {size} in {path}"
+msgstr "Använder {size} i {path}"
+
+#: src/window.py:779
+msgid "Delete application data?"
+msgstr "Ta bort programdata?"
+
+#: src/window.py:780
+msgid ""
+"The settings and files the app saved in the sandbox’s private home folder "
+"will be deleted. Your own files are not affected. This cannot be undone."
+msgstr "Inställningarna och filerna som programmet sparat i sandlådans privata hemkatalog kommer att tas bort. Dina egna filer påverkas inte. Detta kan inte ångras."
+
+#: src/window.py:782 src/window.py:891
+msgid "Cancel"
+msgstr "Avbryt"
+
+#: src/window.py:783
+msgid "Delete"
+msgstr "Ta bort"
+
+#: src/window.py:793
+msgid "Application data deleted"
+msgstr "Programdata har tagits bort"
+
+#: src/window.py:795
+#, python-brace-format
+msgid "Could not delete: {error}"
+msgstr "Kunde inte ta bort: {error}"
+
+#: src/window.py:815 src/window.py:838
+msgid "No permission to execute, and it could not be set"
+msgstr "Saknar körbehörighet och den kunde inte heller ställas in"
+
+#: src/window.py:823
+#, python-brace-format
+msgid "Menu entry created: {name}"
+msgstr "Menypost skapad: {name}"
+
+#: src/window.py:827
+msgid "Sandbox turned off: the app runs as usual again"
+msgstr "Sandlådan har stängts av: programmet körs som vanligt igen"
+
+#: src/window.py:830
+#, python-brace-format
+msgid "Error: {error}"
+msgstr "Fel: {error}"
+
+#: src/window.py:846
+#, python-brace-format
+msgid "Could not launch: {error}"
+msgstr "Kunde inte starta: {error}"
+
+#: src/window.py:848
+msgid "Launched in the sandbox"
+msgstr "Startat i sandlådan"
+
+#: src/window.py:865
+msgid "Appseal is now the handler for AppImage files"
+msgstr "Appseal är nu standardhanterare för AppImage-filer"
+
+#: src/window.py:865
+msgid "Could not set the handler"
+msgstr "Kunde inte ange filhanteraren"
+
+#: src/window.py:870
+msgid "Choose a folder"
+msgstr "Välj en katalog"
+
+#: src/window.py:887
+msgid "Reset settings?"
+msgstr "Återställa inställningarna?"
+
+#: src/window.py:888
+msgid "Shared settings will return to their defaults."
+msgstr "Gemensamma inställningar återställs till sina standardvärden."
+
+#: src/window.py:889
+msgid ""
+"This app’s settings will return to the shared values. The menu entry and app "
+"data will remain."
+msgstr "Inställningarna för det här programmet återställs till de gemensamma värdena. Menyposten och programdata finns kvar."
+
+#: src/window.py:892
+msgid "Reset"
+msgstr "Återställ"
+
+#: src/window.py:904
+msgid "Settings reset"
+msgstr "Inställningarna har återställts"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:59
+msgid "Improves Appseal's main window and adds keyboard controls."
+msgstr "Förbättrar Appseals huvudfönster och lägger till tangentbordsstyrning."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:61
+msgid "Adds a main menu with keyboard shortcuts and an About dialog."
+msgstr "Lägger till en huvudmeny med tangentbordsgenvägar och en dialogruta med information om programmet."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:62
+msgid "Adds shortcuts for search, refreshing the AppImage list, closing the window and quitting."
+msgstr "Lägger till genvägar för sökning, uppdatering av AppImage-listan, stängning av fönstret och avslut."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:63
+msgid "Improves sidebar and action-row presentation, and adds a symbolic application icon."
+msgstr "Förbättrar visningen av sidofältet och åtgärdsraderna samt lägger till en symbolisk programikon."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:64
+msgid "Updates translations and adds GUI and AppStream metadata tests."
+msgstr "Uppdaterar översättningar och lägger till tester för det grafiska gränssnittet och AppStream-metadata."
+
+#: src/window.py:281
+msgid "Some search folders are not accessible"
+msgstr "Vissa sökkataloger är inte åtkomliga"
+
+#: src/window.py:281
+msgid "Details"
+msgstr "Information"
+
+#: src/window.py:176
+msgid "Folders without access"
+msgstr "Kataloger utan åtkomst"
+
+#: src/window.py:177
+msgid "Appseal can only see folders it was granted. Grant them in Flatseal or with the commands below, then refresh the list. A folder that no longer exists can be removed from the search folders."
+msgstr "Appseal kan bara se kataloger som det har beviljats åtkomst till. Ge åtkomst i Flatseal eller med kommandona nedan och uppdatera sedan listan. En katalog som inte längre finns kan tas bort från sökkatalogerna."
+
+#: src/window.py:165
+msgid "Close"
+msgstr "Stäng"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:51
+msgid "Improves folder-access diagnostics for AppImage search locations in Flatpak."
+msgstr "Förbättrar diagnostiken av katalogåtkomst för AppImage-sökplatser i Flatpak."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:53
+msgid "Warns when a saved search folder is not accessible and shows commands to grant access."
+msgstr "Varna när en sparad sökkatalog inte är åtkomlig och visa kommandon för att ge åtkomst."
+

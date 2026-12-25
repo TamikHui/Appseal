@@ -16,7 +16,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg" alt="GPL-3.0-or-later license"></a>
 </p>
 
-[English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · **Polski** · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+[English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · **Polski** · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
 Graficzny menedżer piaskownicy dla AppImage, wzorowany na [Flatseal](https://github.com/tchx84/Flatseal).
 Każdy AppImage jest uruchamiany przez [bubblewrap](https://github.com/containers/bubblewrap) i otrzymuje dokładnie te uprawnienia, które mu przyznasz.
@@ -41,12 +41,12 @@ Każdy AppImage jest uruchamiany przez [bubblewrap](https://github.com/container
 - Filtr wywołań systemowych (seccomp), izolowany katalog `/tmp` i możliwość wyboru zagnieżdżonych piaskownic.
 - Zmiany są stosowane natychmiast. Appseal sam aktualizuje skrypt uruchamiający w `~/.local/bin` oraz wpis w menu aplikacji.
 - Ustawienia pozostają zachowane po przeniesieniu AppImage do innego folderu.
-- Interfejs w 18 językach; domyślnie używany jest język systemu (zob. [Języki](#języki)).
+- Interfejs w 20 językach; domyślnie używany jest język systemu (zob. [Języki](#języki)).
 - Adaptacyjne okno: działa na ekranach o szerokości od 360 px, także na telefonach. Na wąskim ekranie lista aplikacji i ustawienia są wyświetlane kolejno, a na szerokim — obok siebie.
 
 ## Języki
 
-Rosyjski, brazylijski portugalski, europejski portugalski, włoski, angielski, niemiecki, francuski, polski, arabski, ukraiński, turecki, hiszpański, japoński, chiński uproszczony i chiński tradycyjny. Dostępne są również koreański, niderlandzki i wietnamski.
+Rosyjski, brazylijski portugalski, europejski portugalski, włoski, angielski, niemiecki, francuski, polski, arabski, ukraiński, turecki, hiszpański, japoński, chiński uproszczony i chiński tradycyjny. Dostępne są również koreański, niderlandzki i wietnamski. Dostępne są również szwedzki i fiński.
 
 - **Domyślnie:** Appseal korzysta z języka systemu (`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`). Jeśli tłumaczenie dla niego nie istnieje, interfejs jest wyświetlany po angielsku.
 - **Wybór ręczny:** Wszystkie AppImage → Ustawienia wspólne → Język. Nazwy języków są wyświetlane w ich własnych językach. Zmiana zaczyna obowiązywać po ponownym uruchomieniu Appseal; opcja „Jak w systemie” przywraca automatyczny wybór.

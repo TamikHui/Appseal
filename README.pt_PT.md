@@ -17,7 +17,7 @@
 </p>
 
 
-[English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · **Português (Portugal)** · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+[English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · **Português (Portugal)** · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
 Um gestor gráfico de ambientes isolados (sandbox) para AppImage, inspirado no [Flatseal](https://github.com/tchx84/Flatseal).
 Cada AppImage é iniciado através do [bubblewrap](https://github.com/containers/bubblewrap) com as permissões que conceder.
@@ -42,12 +42,12 @@ Cada AppImage é iniciado através do [bubblewrap](https://github.com/containers
 - Filtro de chamadas de sistema (seccomp), `/tmp` isolada e escolha de sandboxes aninhadas.
 - As alterações são aplicadas de imediato. O Appseal mantém atualizado o script de arranque em `~/.local/bin` e a entrada no menu de aplicações.
 - As definições são mantidas quando move um AppImage para outra pasta.
-- Interface em 18 idiomas; por predefinição, é utilizado o idioma do sistema (consulte [Idiomas](#idiomas)).
+- Interface em 20 idiomas; por predefinição, é utilizado o idioma do sistema (consulte [Idiomas](#idiomas)).
 - Janela adaptável: funciona em ecrãs com pelo menos 360 px de largura, incluindo telemóveis. Em ecrãs estreitos, a lista de aplicações e as definições são apresentadas uma de cada vez; em ecrãs largos, lado a lado.
 
 ## Idiomas
 
-Russo, português do Brasil, português de Portugal, italiano, inglês, alemão, francês, polaco, árabe, ucraniano, turco, espanhol, japonês, chinês simplificado e chinês tradicional. Coreano, neerlandês e vietnamita também estão disponíveis.
+Russo, português do Brasil, português de Portugal, italiano, inglês, alemão, francês, polaco, árabe, ucraniano, turco, espanhol, japonês, chinês simplificado e chinês tradicional. Coreano, neerlandês e vietnamita também estão disponíveis. O sueco e o finlandês também estão disponíveis.
 
 - **Predefinição:** o Appseal utiliza o idioma do sistema (`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`). Se não existir tradução para esse idioma, a interface é apresentada em inglês.
 - **Escolha manual:** Todos os AppImages → Definições partilhadas → Idioma. Os nomes dos idiomas são apresentados no próprio idioma. A escolha produz efeito após reiniciar o Appseal; «Predefinição do sistema» repõe a seleção automática.

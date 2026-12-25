@@ -16,7 +16,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg" alt="Giấy phép GPL-3.0-or-later"></a>
 </p>
 
-[English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md) · [Українська](README.uk.md) · **Tiếng Việt** · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+[English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md) · [Українська](README.uk.md) · **Tiếng Việt** · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
 Appseal là trình quản lý quyền đồ họa dành cho **các ứng dụng AppImage**. Ứng dụng khởi chạy từng AppImage thông qua [bubblewrap](https://github.com/containers/bubblewrap) với các quyền mà bạn lựa chọn.
 
@@ -42,7 +42,7 @@ Hãy hình dung đây là [Flatseal](https://github.com/tchx84/Flatseal), nhưng
 - **Tăng cường cô lập.** Sử dụng bộ lọc lời gọi hệ thống seccomp, thư mục `/tmp` riêng và các sandbox lồng nhau.
 - **Áp dụng thay đổi ngay lập tức.** Appseal duy trì các tập lệnh khởi chạy trong `~/.local/bin` và các mục trong menu ứng dụng.
 - **Giữ nguyên thiết lập khi di chuyển tệp.** Hồ sơ gắn với ứng dụng chứ không gắn với thư mục hiện tại.
-- **Hỗ trợ 18 ngôn ngữ.** Mặc định sử dụng ngôn ngữ của hệ thống.
+- **Hỗ trợ 20 ngôn ngữ.** Mặc định sử dụng ngôn ngữ của hệ thống.
 - **Giao diện thích ứng.** Cửa sổ phù hợp với màn hình rộng từ 360 px, kể cả màn hình hẹp và kích thước tương tự thiết bị di động.
 
 ## Cài đặt
@@ -86,7 +86,7 @@ Các quyền này được cấp cho chính Appseal. Vì vậy, khi cài đặt 
 
 ## Ngôn ngữ
 
-Tiếng Nga, tiếng Bồ Đào Nha Brazil, tiếng Bồ Đào Nha châu Âu, tiếng Ý, tiếng Anh, tiếng Đức, tiếng Pháp, tiếng Ba Lan, tiếng Ả Rập, tiếng Ukraina, tiếng Thổ Nhĩ Kỳ, tiếng Tây Ban Nha, tiếng Nhật, tiếng Hàn, tiếng Hà Lan, tiếng Việt, tiếng Trung giản thể và tiếng Trung phồn thể.
+Tiếng Nga, tiếng Bồ Đào Nha Brazil, tiếng Bồ Đào Nha châu Âu, tiếng Ý, tiếng Anh, tiếng Đức, tiếng Pháp, tiếng Ba Lan, tiếng Ả Rập, tiếng Ukraina, tiếng Thổ Nhĩ Kỳ, tiếng Tây Ban Nha, tiếng Nhật, tiếng Hàn, tiếng Hà Lan, tiếng Việt, tiếng Trung giản thể và tiếng Trung phồn thể. Tiếng Thụy Điển và tiếng Phần Lan cũng được hỗ trợ.
 
 - **Tự động:** Appseal sử dụng ngôn ngữ hệ thống (`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`). Nếu không có bản dịch cho ngôn ngữ đó, giao diện sẽ hiển thị bằng tiếng Anh.
 - **Thủ công:** Tất cả AppImage → Thiết lập dùng chung → Ngôn ngữ. Tên ngôn ngữ được hiển thị bằng chính ngôn ngữ đó. Lựa chọn có hiệu lực sau khi khởi động lại Appseal; chọn “Mặc định hệ thống” để quay lại chế độ tự động.

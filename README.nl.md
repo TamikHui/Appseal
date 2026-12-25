@@ -16,7 +16,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg" alt="GPL-3.0-or-later-licentie"></a>
 </p>
 
-[English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Nederlands** · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+[English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Nederlands** · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
 Appseal is een grafische beheerder van machtigingen voor **AppImage-toepassingen**. Elke AppImage wordt via [bubblewrap](https://github.com/containers/bubblewrap) gestart met de machtigingen die u kiest.
 
@@ -42,7 +42,7 @@ Zie het als [Flatseal](https://github.com/tchx84/Flatseal), maar dan voor AppIma
 - **Voeg extra isolatie toe.** Gebruik een seccomp-systeemaanroepfilter, een geïsoleerde `/tmp` en geneste sandboxen.
 - **Pas wijzigingen direct toe.** Appseal houdt startscripts in `~/.local/bin` en items in het toepassingsmenu actueel.
 - **Behoud instellingen wanneer bestanden worden verplaatst.** Profielen zijn gekoppeld aan de toepassing, niet aan de huidige map.
-- **Beschikbaar in 18 talen.** Standaard wordt de systeemtaal gebruikt.
+- **Beschikbaar in 20 talen.** Standaard wordt de systeemtaal gebruikt.
 - **Responsieve interface.** Het venster past zich aan schermen vanaf 360 px breed aan, ook aan smalle en mobiele schermen.
 
 ## Installatie
@@ -86,7 +86,7 @@ Deze machtigingen worden aan Appseal zelf verleend. Door Appseal te installeren 
 
 ## Talen
 
-Russisch, Braziliaans Portugees, Europees Portugees, Italiaans, Engels, Duits, Frans, Pools, Arabisch, Oekraïens, Turks, Spaans, Japans, Koreaans, Nederlands, Vietnamees, vereenvoudigd Chinees en traditioneel Chinees.
+Russisch, Braziliaans Portugees, Europees Portugees, Italiaans, Engels, Duits, Frans, Pools, Arabisch, Oekraïens, Turks, Spaans, Japans, Koreaans, Nederlands, Vietnamees, vereenvoudigd Chinees en traditioneel Chinees. Zweeds en Fins zijn ook beschikbaar.
 
 - **Automatisch:** Appseal gebruikt de systeemtaal (`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`). Als er geen vertaling voor beschikbaar is, wordt de interface in het Engels weergegeven.
 - **Handmatig:** Alle AppImages → Gedeelde instellingen → Taal. Taalnamen worden in hun eigen taal weergegeven. De keuze wordt actief nadat Appseal opnieuw is gestart; met ‘Systeemstandaard’ keert u terug naar de automatische selectie.

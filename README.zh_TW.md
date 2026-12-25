@@ -17,7 +17,7 @@
 </p>
 
 
-[English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · **繁體中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+[English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · **繁體中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
 Appseal 是一款用於管理 AppImage 沙箱權限的圖形化工具，理念類似於 [Flatseal](https://github.com/tchx84/Flatseal)。
 每個 AppImage 都透過 [bubblewrap](https://github.com/containers/bubblewrap) 啟動，且僅具備您授予的權限。
@@ -42,12 +42,12 @@ Appseal 是一款用於管理 AppImage 沙箱權限的圖形化工具，理念�
 - 提供系統呼叫過濾器（seccomp）、隔離的 `/tmp`，以及巢狀沙箱選項。
 - 設定變更會立即生效。Appseal 會自動維護位於 `~/.local/bin` 的啟動指令碼，以及應用程式選單項目。
 - 將 AppImage 移至其他資料夾後，原有設定仍會保留。
-- 介面支援 18 種語言，預設使用系統語言（請參閱[語言](#語言)）。
+- 介面支援 20 種語言，預設使用系統語言（請參閱[語言](#語言)）。
 - 自適應視窗：支援寬度至少 360 px 的螢幕，包括手機。窄螢幕上會依序顯示應用程式清單與設定；寬螢幕上則會並排顯示。
 
 ## 語言
 
-俄語、巴西葡萄牙語、歐洲葡萄牙語、義大利語、英語、德語、法語、波蘭語、阿拉伯語、烏克蘭語、土耳其語、西班牙語、日語、簡體中文和繁體中文。另有韓語、荷蘭語和越南語。
+俄語、巴西葡萄牙語、歐洲葡萄牙語、義大利語、英語、德語、法語、波蘭語、阿拉伯語、烏克蘭語、土耳其語、西班牙語、日語、簡體中文和繁體中文。另有韓語、荷蘭語和越南語。此外也支援瑞典語和芬蘭語。
 
 - **預設：** Appseal 使用系統語言（`LANGUAGE`、`LC_ALL`、`LC_MESSAGES`、`LANG`）。若沒有該語言的翻譯，介面會以英語顯示。
 - **手動選擇：**「所有 AppImage」→「共用設定」→「語言」。語言名稱會以該語言本身顯示。變更後需重新啟動 Appseal 才會生效；選擇「跟隨系統」即可恢復自動選擇。

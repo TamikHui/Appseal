@@ -1,0 +1,785 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the appseal package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: appseal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 12:39+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Finnish <LL@li.org>\n"
+"Language: fi\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data/io.github.tamikhui.Appseal.desktop.in:3
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:6
+msgid "Appseal"
+msgstr "Appseal"
+
+#: data/io.github.tamikhui.Appseal.desktop.in:4 src/window.py:139
+msgid "Sandbox permissions for AppImages, like Flatseal"
+msgstr "AppImage-sovellusten hiekkalaatikon käyttöoikeudet, kuten Flatsealissa"
+
+#: data/io.github.tamikhui.Appseal.desktop.in:10
+msgid "appimage;sandbox;bwrap;bubblewrap;permissions;"
+msgstr "appimage;hiekkalaatikko;bwrap;bubblewrap;oikeudet;"
+
+#: data/io.github.tamikhui.Appseal.Run.desktop.in:3
+msgid "Appseal (run in sandbox)"
+msgstr "Appseal (suorita hiekkalaatikossa)"
+
+#: data/io.github.tamikhui.Appseal.Run.desktop.in:4
+msgid "Run an AppImage inside its Appseal sandbox"
+msgstr "Suorita AppImage sen Appseal-hiekkalaatikossa"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:7
+msgid "Manage AppImage sandbox permissions like Flatseal"
+msgstr "Hallitse AppImage-sovellusten hiekkalaatikon käyttöoikeuksia kuten Flatsealissa"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:10
+msgid ""
+"Appseal is a graphical tool for managing the sandbox permissions of AppImage "
+"applications, in the spirit of Flatseal. Each AppImage is launched through "
+"bubblewrap with exactly the access you allow: home folder or selected user "
+"folders, network, display and audio sockets, GPU, KVM, USB and cameras, plus "
+"filtered access to desktop portals."
+msgstr "Appseal on graafinen työkalu AppImage-sovellusten hiekkalaatikon käyttöoikeuksien hallintaan Flatsealin tapaan. Jokainen AppImage käynnistetään bubblewrapin kautta täsmälleen niillä käyttöoikeuksilla, jotka sallit: kotikansio tai valitut käyttäjäkansiot, verkko, näytön ja äänen socket-yhteydet, GPU, KVM, USB ja kamerat sekä suodatettu pääsy työpöytäportaaleihin."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:17
+msgid ""
+"Permissions are stored per application, with global defaults for all "
+"AppImages, and changes are applied instantly: Appseal keeps a launcher "
+"script and a menu entry up to date. Moving an AppImage to another folder "
+"keeps its settings."
+msgstr "Käyttöoikeudet tallennetaan sovelluskohtaisesti, ja kaikille AppImage-sovelluksille voi määrittää yhteiset oletusarvot. Muutokset otetaan käyttöön heti: Appseal pitää käynnistyskomentosarjan ja valikkokohteen ajan tasalla. Asetukset säilyvät, vaikka AppImage siirrettäisiin toiseen kansioon."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:41
+msgid "Per-application file system permissions"
+msgstr "Sovelluskohtaiset tiedostojärjestelmän käyttöoikeudet"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:45
+msgid "Shared settings that apply to all AppImages"
+msgstr "Kaikkiin AppImage-sovelluksiin vaikuttavat yhteiset asetukset"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:52
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:57
+msgid "Initial release."
+msgstr "Ensimmäinen julkaisu."
+
+#: src/appseal.py:31
+msgid "Usage: appseal --run FILE.AppImage [ARGUMENTS…]"
+msgstr "Käyttö: appseal --run FILE.AppImage [ARGUMENTS…]"
+
+#: src/appseal.py:35
+#, python-brace-format
+msgid "Appseal: file not found: {path}"
+msgstr "Appseal: tiedostoa ei löydy: {path}"
+
+#: src/appseal.py:40
+#, python-brace-format
+msgid "Appseal: no permission to execute: {path}"
+msgstr "Appseal: ei suoritusoikeutta: {path}"
+
+#: src/appseal.py:61
+#, python-brace-format
+msgid ""
+"Protected: {protected}; menu entries hidden: {hidden}; skipped (no "
+"permission to execute): {skipped}"
+msgstr "Automaattisesti suojattu: {protected}; valikkokohteita piilotettu: {hidden}; ohitettu (ei suoritusoikeutta): {skipped}"
+
+#: src/appseal.py:80
+#, python-brace-format
+msgid "GTK 4 / libadwaita not found: {error}"
+msgstr "GTK 4 / libadwaita ei löytynyt: {error}"
+
+#: src/editors.py:77
+msgid "Choose folder…"
+msgstr "Valitse kansio…"
+
+#: src/editors.py:100
+msgid "from global settings"
+msgstr "yhteisistä asetuksista"
+
+#: src/editors.py:110
+msgid "Allow writing"
+msgstr "Salli kirjoittaminen"
+
+#: src/editors.py:114
+msgid "Remove"
+msgstr "Poista"
+
+#: src/editors.py:153
+msgid "Custom folders"
+msgstr "Mukautetut kansiot"
+
+#: src/editors.py:153
+msgid ""
+"Extra access to folders. ~ is the home folder; the pencil allows writing."
+msgstr "Lisää käyttöoikeuksia kansioihin. ~ tarkoittaa kotikansiota; kynäkuvakkeella voi sallia kirjoittamisen."
+
+#: src/editors.py:154
+msgid "Path, e.g. ~/Music"
+msgstr "Polku, esim. ~/Music"
+
+#: src/editors.py:155
+msgid "read and write"
+msgstr "luku ja kirjoitus"
+
+#: src/editors.py:155
+msgid "read only"
+msgstr "vain luku"
+
+#: src/editors.py:166
+msgid "AppImage search folders"
+msgstr "AppImage-hakukansiot"
+
+#: src/editors.py:167
+#, python-brace-format
+msgid "In addition to {dirs}. ~ is the home folder."
+msgstr "Kansioiden {dirs} lisäksi. ~ tarkoittaa kotikansiota."
+
+#: src/editors.py:168
+msgid "Path, e.g. ~/Games"
+msgstr "Polku, esim. ~/Games"
+
+#: src/editors.py:173
+msgid "Environment variables"
+msgstr "Ympäristömuuttujat"
+
+#: src/editors.py:173
+msgid "NAME=value"
+msgstr "NAME=value"
+
+#: src/editors.py:178
+msgid "Name, e.g. org.freedesktop.Notifications"
+msgstr "Nimi, esim. org.freedesktop.Notifications"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "B"
+msgstr "B"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "KB"
+msgstr "KB"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "MB"
+msgstr "MB"
+
+#: src/window.py:49
+msgctxt "size unit"
+msgid "GB"
+msgstr "GB"
+
+#: src/window.py:60
+msgid "Home folder"
+msgstr "Kotikansio"
+
+#: src/window.py:60
+msgid ""
+"The whole ~. Off (default): the app gets its own private HOME and receives "
+"files through the file chooser dialog"
+msgstr "Koko ~. Pois (oletus): sovellus saa oman yksityisen HOME-kansion ja vastaanottaa tiedostoja tiedostonvalintaikkunan kautta."
+
+#: src/window.py:61
+msgid "Downloads"
+msgstr "Lataukset"
+
+#: src/window.py:61
+msgid "XDG downloads folder (follows the system language)"
+msgstr "XDG-latauskansio (käyttää järjestelmän kieltä)"
+
+#: src/window.py:62
+msgid "Pictures"
+msgstr "Kuvat"
+
+#: src/window.py:62
+msgid "XDG pictures folder"
+msgstr "XDG-kuvakansio"
+
+#: src/window.py:63
+msgid "Videos"
+msgstr "Videot"
+
+#: src/window.py:63
+msgid ""
+"XDG videos folder. Needed if the app saves its result next to the source "
+"file (then it is better to turn off “Portal: file chooser”)"
+msgstr "XDG-videokansio. Tarvitaan, jos sovellus tallentaa tuloksen lähdetiedoston viereen (tällöin on parempi poistaa käytöstä ”Portaali: tiedostonvalitsin”)."
+
+#: src/window.py:64
+msgid "Music"
+msgstr "Musiikki"
+
+#: src/window.py:64
+msgid "XDG music folder"
+msgstr "XDG-musiikkikansio"
+
+#: src/window.py:65
+msgid "Documents"
+msgstr "Asiakirjat"
+
+#: src/window.py:65
+msgid "XDG documents folder"
+msgstr "XDG-asiakirjakansio"
+
+#: src/window.py:66 src/window.py:87
+msgid "Network"
+msgstr "Verkko"
+
+#: src/window.py:66
+msgid "Allow network access"
+msgstr "Salli verkkoyhteys"
+
+#: src/window.py:67
+msgid "Wayland socket"
+msgstr "Wayland-socket"
+
+#: src/window.py:68
+msgid "Gives access to all windows of the X server — Wayland is safer"
+msgstr "Antaa pääsyn kaikkiin X-palvelimen ikkunoihin — Wayland on turvallisempi"
+
+#: src/window.py:69
+msgid "Sound"
+msgstr "Ääni"
+
+#: src/window.py:70
+msgid "Screen recording and modern audio"
+msgstr "Näytön tallennus ja moderni ääni"
+
+#: src/window.py:74
+msgid "Cameras"
+msgstr "Kamerat"
+
+#: src/window.py:75
+msgid "Portal: appearance"
+msgstr "Portaali: ulkoasu"
+
+#: src/window.py:75
+msgid "The system’s light/dark scheme and fonts"
+msgstr "Järjestelmän vaalea/tumma teema ja kirjasimet"
+
+#: src/window.py:76
+msgid "Portal: notifications"
+msgstr "Portaali: ilmoitukset"
+
+#: src/window.py:76
+msgid "Showing notifications"
+msgstr "Ilmoitusten näyttäminen"
+
+#: src/window.py:77
+msgid "Portal: open link"
+msgstr "Portaali: avaa linkki"
+
+#: src/window.py:77
+msgid "Opening links in the host browser"
+msgstr "Linkkien avaaminen isäntäkoneen selaimessa"
+
+#: src/window.py:78
+msgid "Portal: file chooser"
+msgstr "Portaali: tiedostonvalitsin"
+
+#: src/window.py:78
+msgid ""
+"The system shows the “Open” and “Save” dialogs; the app only receives the "
+"files you pick. New files cannot be created next to the chosen one — for "
+"such apps, turn this off and grant access to the needed folder"
+msgstr "Järjestelmä näyttää ”Avaa”- ja ”Tallenna”-valintaikkunat; sovellus saa vain valitsemasi tiedostot. Uusia tiedostoja ei voi luoda valitun tiedoston viereen — tällaisissa sovelluksissa poista tämä käytöstä ja anna pääsy tarvittavaan kansioon."
+
+#: src/window.py:79
+msgid "File manager: show in folder"
+msgstr "Tiedostonhallinta: näytä kansiossa"
+
+#: src/window.py:79
+msgid ""
+"The “Show in folder” button: the app can ask the system file manager to "
+"highlight a file. It cannot read or open files this way"
+msgstr "”Näytä kansiossa” -painike: sovellus voi pyytää järjestelmän tiedostonhallintaa korostamaan tiedoston. Tällä tavoin tiedostoja ei voi lukea tai avata."
+
+#: src/window.py:80
+msgid "System call filter"
+msgstr "Järjestelmäkutsujen suodatin"
+
+#: src/window.py:80
+msgid "seccomp: blocks dangerous kernel calls"
+msgstr "seccomp: estää vaaralliset ytimen kutsut"
+
+#: src/window.py:81
+msgid "Nested sandboxes"
+msgstr "Sisäkkäiset hiekkalaatikot"
+
+#: src/window.py:81
+msgid ""
+"Needed by Chromium/Electron; turn off for stricter isolation if the app "
+"works without them"
+msgstr "Tarvitaan Chromiumille/Electronille; poista käytöstä tiukempaa eristystä varten, jos sovellus toimii ilmankin."
+
+#: src/window.py:82
+msgid "Strict /etc"
+msgstr "Tiukka /etc"
+
+#: src/window.py:82
+msgid "Only the needed files are visible, not the whole /etc"
+msgstr "Näkyvissä ovat vain tarvittavat tiedostot, eivät koko /etc-kansio."
+
+#: src/window.py:83
+msgid "Temporary files on disk"
+msgstr "Väliaikaistiedostot levyllä"
+
+#: src/window.py:83
+msgid ""
+"AppImage extraction and /var/tmp go to ~/.cache/appseal/tmp instead of RAM"
+msgstr "AppImagen purku ja /var/tmp tallennetaan RAM-muistin sijaan kansioon ~/.cache/appseal/tmp."
+
+#: src/window.py:86
+msgid "File system"
+msgstr "Tiedostojärjestelmä"
+
+#: src/window.py:86
+msgid "Access to files"
+msgstr "Tiedostojen käyttöoikeudet"
+
+#: src/window.py:87
+msgid "Internet access"
+msgstr "Internet-yhteys"
+
+#: src/window.py:88
+msgid "Sockets"
+msgstr "Socket-yhteydet"
+
+#: src/window.py:89
+msgid "Devices"
+msgstr "Laitteet"
+
+#: src/window.py:90
+msgid "Portals"
+msgstr "Portaalit"
+
+#: src/window.py:90
+msgid ""
+"D-Bus buses are closed; portals are let through a filter, interface by "
+"interface"
+msgstr "D-Bus-väylät on suljettu; portaalit päästetään suodattimen läpi käyttöliittymä kerrallaan."
+
+#: src/window.py:91
+msgid "Features"
+msgstr "Ominaisuudet"
+
+#: src/window.py:122 src/window.py:266
+msgid "Search"
+msgstr "Haku"
+
+#: src/window.py:123 src/window.py:260
+msgid "Refresh list"
+msgstr "Päivitä luettelo"
+
+#: src/window.py:124
+msgid "Close window"
+msgstr "Sulje ikkuna"
+
+#: src/window.py:125
+msgid "Quit"
+msgstr "Lopeta"
+
+#: src/window.py:126 src/window.py:242
+msgid "Keyboard Shortcuts"
+msgstr "Pikanäppäimet"
+
+#: src/window.py:148
+msgid "General"
+msgstr "Yleiset"
+
+#: src/window.py:161 src/window.py:594
+msgid "All AppImages"
+msgstr "Kaikki AppImage-sovellukset"
+
+#: src/window.py:161
+msgid "Default shared settings"
+msgstr "Yhteiset oletusasetukset"
+
+#: src/window.py:179
+msgid "Runs in the sandbox from the menu"
+msgstr "Käynnistyy hiekkalaatikossa valikosta"
+
+#: src/window.py:243
+msgid "About Appseal"
+msgstr "Tietoja Appsealista"
+
+#: src/window.py:263
+msgid "Main Menu"
+msgstr "Päävalikko"
+
+#: src/window.py:282
+msgid "Permissions"
+msgstr "Käyttöoikeudet"
+
+#: src/window.py:285
+msgid "Reset settings"
+msgstr "Palauta asetukset"
+
+#: src/window.py:292
+msgid "Choose an AppImage"
+msgstr "Valitse AppImage"
+
+#: src/window.py:293
+msgid ""
+"Choose an app on the left, or “All AppImages” for shared settings. Changes "
+"are saved immediately."
+msgstr "Valitse sovellus vasemmalta tai valitse ”Kaikki AppImage-sovellukset” nähdäksesi yhteiset asetukset. Muutokset tallennetaan heti."
+
+#: src/window.py:312
+msgid "Application"
+msgstr "Sovellus"
+
+#: src/window.py:313
+msgid "File"
+msgstr "Tiedosto"
+
+#: src/window.py:314
+msgid "Sandbox in the applications menu"
+msgstr "Hiekkalaatikko sovellusvalikossa"
+
+#: src/window.py:316
+msgid "Launch log"
+msgstr "Käynnistysloki"
+
+#: src/window.py:317
+msgid "Open"
+msgstr "Avaa"
+
+#: src/window.py:320
+msgid "Application data"
+msgstr "Sovelluksen tiedot"
+
+#: src/window.py:321
+msgid "Private home folder, used when access to yours is off"
+msgstr "Yksityinen kotikansio, jota käytetään, kun oman kotikansiosi käyttöoikeus on poistettu käytöstä"
+
+#: src/window.py:328
+msgid "Run"
+msgstr "Suorita"
+
+#: src/window.py:330
+msgid "With the current settings; output is written to the log"
+msgstr "Nykyisillä asetuksilla; tuloste kirjoitetaan lokiin"
+
+#: src/window.py:332
+msgid "Delete…"
+msgstr "Poista…"
+
+#: src/window.py:341
+msgid "Shared settings"
+msgstr "Yhteiset asetukset"
+
+#: src/window.py:342
+msgid "Apply to all AppImages; an app’s own settings override them."
+msgstr "Koskee kaikkia AppImage-sovelluksia; sovelluksen omat asetukset ohittavat nämä."
+
+#: src/window.py:344
+msgid "Protect all AppImages automatically"
+msgstr "Suojaa kaikki AppImage-sovellukset automaattisesti"
+
+#: src/window.py:345
+msgid ""
+"Every AppImage found gets a sandboxed menu entry, and the regular entries of "
+"the same app (AppImageLauncher, Gear Lever, etc.) are hidden. Can also be "
+"turned off for a single app."
+msgstr "Jokainen löydetty AppImage saa hiekkalaatikossa suoritettavan valikkokohteen, ja saman sovelluksen tavalliset valikkokohteet (AppImageLauncher, Gear Lever jne.) piilotetaan. Asetuksen voi poistaa käytöstä myös yksittäiseltä sovellukselta."
+
+#: src/window.py:351
+msgid "Open AppImages with Appseal"
+msgstr "Avaa AppImage-tiedostot Appsealilla"
+
+#: src/window.py:352
+msgid ""
+"Double-clicking in the file manager will run the file in the sandbox. File "
+"managers that execute the file directly bypass this."
+msgstr "Tiedoston kaksoisnapsauttaminen tiedostonhallinnassa käynnistää sen hiekkalaatikossa. Tiedoston suoraan suorittavat tiedostonhallinnat ohittavat tämän."
+
+#: src/window.py:354 src/window.py:639
+msgid "Make default"
+msgstr "Aseta oletukseksi"
+
+#: src/window.py:360
+msgid "Language"
+msgstr "Kieli"
+
+#: src/window.py:360
+msgid "Takes effect after Appseal is restarted"
+msgstr "Tulee voimaan, kun Appseal käynnistetään uudelleen"
+
+#: src/window.py:361
+msgid "System default"
+msgstr "Järjestelmän oletus"
+
+#: src/window.py:378
+msgid "Restore the inherited value"
+msgstr "Palauta peritty arvo"
+
+#: src/window.py:389
+msgid "Session D-Bus: talk to…"
+msgstr "Istunnon D-Bus: sallitut palvelut…"
+
+#: src/window.py:389
+msgid "Names of services the app is allowed to access."
+msgstr "Palveluiden nimet, joihin sovelluksella on lupa päästä."
+
+#: src/window.py:392
+msgid "Session D-Bus: own names"
+msgstr "Istunnon D-Bus: omat nimet"
+
+#: src/window.py:392
+msgid "For example, org.mpris.MediaPlayer2.* to control a media player."
+msgstr "Esimerkiksi org.mpris.MediaPlayer2.* mediasoittimen ohjaamiseen."
+
+#: src/window.py:396
+msgid "System D-Bus: talk to…"
+msgstr "Järjestelmän D-Bus: sallitut palvelut…"
+
+#: src/window.py:396
+msgid "The system bus is closed by default."
+msgstr "Järjestelmäväylä on oletusarvoisesti suljettu."
+
+#: src/window.py:432
+msgid "Applications"
+msgstr "Sovellukset"
+
+#: src/window.py:454
+msgid "No AppImages found"
+msgstr "AppImage-sovelluksia ei löytynyt"
+
+#: src/window.py:454
+msgid "Put files in ~/AppImages"
+msgstr "Lisää tiedostot kansioon ~/AppImages"
+
+#: src/window.py:483
+#, python-brace-format
+msgid ""
+"Protected automatically: {protected}; regular menu entries hidden: {hidden}"
+msgstr "Automaattisesti suojattu: {protected}; tavallisia valikkokohteita piilotettu: {hidden}"
+
+#: src/window.py:486
+#, python-brace-format
+msgid "Protected automatically: {protected}"
+msgstr "Automaattisesti suojattu: {protected}"
+
+#: src/window.py:488
+#, python-brace-format
+msgid "Regular menu entries hidden: {hidden}"
+msgstr "Tavallisia valikkokohteita piilotettu: {hidden}"
+
+#: src/window.py:504
+msgid ""
+"Auto-protection is off: new AppImages will not appear in the menu on their "
+"own"
+msgstr "Automaattinen suojaus on pois käytöstä: uudet AppImage-sovellukset eivät ilmesty valikkoon itsestään"
+
+#: src/window.py:513
+msgid "Restart Appseal to change the language"
+msgstr "Käynnistä Appseal uudelleen vaihtaaksesi kieltä"
+
+#: src/window.py:520
+#, python-brace-format
+msgid "(copy: {path})"
+msgstr "(kopio: {path})"
+
+#: src/window.py:621
+#, python-brace-format
+msgid "(+ {count} more)"
+msgstr "(lisäksi {count})"
+
+#: src/window.py:630
+msgid "Checking…"
+msgstr "Tarkistetaan…"
+
+#: src/window.py:639
+msgid "Already the default"
+msgstr "Jo oletusarvo"
+
+#: src/window.py:658
+#, python-brace-format
+msgid "Installed: {path}"
+msgstr "Asennettu: {path}"
+
+#: src/window.py:659
+msgid ""
+"Turned off by you: no menu entry is created, and none will be created "
+"automatically"
+msgstr "Poistettu käytöstä: valikkokohtaa ei luoda eikä sitä luoda automaattisestikaan"
+
+#: src/window.py:731
+#, python-brace-format
+msgid "Could not save: {error}"
+msgstr "Tallentaminen epäonnistui: {error}"
+
+#: src/window.py:744
+#, python-brace-format
+msgid "{name}: exited with code {code}"
+msgstr "{name}: päättyi koodilla {code}"
+
+#: src/window.py:746
+msgid "Open log"
+msgstr "Avaa loki"
+
+#: src/window.py:757
+msgid "No log yet: the app has not been launched from here"
+msgstr "Lokia ei vielä ole: sovellusta ei ole käynnistetty tästä"
+
+#: src/window.py:765
+msgid "Appears after launching with the “Run” button"
+msgstr "Näkyy, kun sovellus on käynnistetty ”Suorita”-painikkeella"
+
+#: src/window.py:770
+msgid "No saved data"
+msgstr "Ei tallennettuja tietoja"
+
+#: src/window.py:771
+#, python-brace-format
+msgid "Using {size} in {path}"
+msgstr "Käytössä {size} sijainnissa {path}"
+
+#: src/window.py:779
+msgid "Delete application data?"
+msgstr "Poistetaanko sovelluksen tiedot?"
+
+#: src/window.py:780
+msgid ""
+"The settings and files the app saved in the sandbox’s private home folder "
+"will be deleted. Your own files are not affected. This cannot be undone."
+msgstr "Hiekkalaatikon yksityiseen kotikansioon tallennetut sovelluksen asetukset ja tiedostot poistetaan. Omat tiedostosi eivät muutu. Tätä ei voi kumota."
+
+#: src/window.py:782 src/window.py:891
+msgid "Cancel"
+msgstr "Peruuta"
+
+#: src/window.py:783
+msgid "Delete"
+msgstr "Poista"
+
+#: src/window.py:793
+msgid "Application data deleted"
+msgstr "Sovelluksen tiedot poistettu"
+
+#: src/window.py:795
+#, python-brace-format
+msgid "Could not delete: {error}"
+msgstr "Poistaminen epäonnistui: {error}"
+
+#: src/window.py:815 src/window.py:838
+msgid "No permission to execute, and it could not be set"
+msgstr "Suoritusoikeutta ei ole eikä sitä voitu asettaa"
+
+#: src/window.py:823
+#, python-brace-format
+msgid "Menu entry created: {name}"
+msgstr "Valikkokohta luotu: {name}"
+
+#: src/window.py:827
+msgid "Sandbox turned off: the app runs as usual again"
+msgstr "Hiekkalaatikko poistettu käytöstä: sovellus toimii jälleen tavalliseen tapaan"
+
+#: src/window.py:830
+#, python-brace-format
+msgid "Error: {error}"
+msgstr "Virhe: {error}"
+
+#: src/window.py:846
+#, python-brace-format
+msgid "Could not launch: {error}"
+msgstr "Käynnistäminen epäonnistui: {error}"
+
+#: src/window.py:848
+msgid "Launched in the sandbox"
+msgstr "Käynnistetty hiekkalaatikossa"
+
+#: src/window.py:865
+msgid "Appseal is now the handler for AppImage files"
+msgstr "Appseal on nyt AppImage-tiedostojen käsittelijä"
+
+#: src/window.py:865
+msgid "Could not set the handler"
+msgstr "Käsittelijän asettaminen epäonnistui"
+
+#: src/window.py:870
+msgid "Choose a folder"
+msgstr "Valitse kansio"
+
+#: src/window.py:887
+msgid "Reset settings?"
+msgstr "Palautetaanko asetukset?"
+
+#: src/window.py:888
+msgid "Shared settings will return to their defaults."
+msgstr "Yhteiset asetukset palautetaan oletusarvoihinsa."
+
+#: src/window.py:889
+msgid ""
+"This app’s settings will return to the shared values. The menu entry and app "
+"data will remain."
+msgstr "Tämän sovelluksen asetukset palautetaan yhteisiin arvoihin. Valikkokohta ja sovelluksen tiedot säilyvät."
+
+#: src/window.py:892
+msgid "Reset"
+msgstr "Palauta"
+
+#: src/window.py:904
+msgid "Settings reset"
+msgstr "Asetukset palautettu"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:59
+msgid "Improves Appseal's main window and adds keyboard controls."
+msgstr "Parantaa Appsealin pääikkunaa ja lisää näppäimistöohjauksen."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:61
+msgid "Adds a main menu with keyboard shortcuts and an About dialog."
+msgstr "Lisää päävalikon, jossa on pikanäppäimet, sekä Tietoja-valintaikkunan."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:62
+msgid "Adds shortcuts for search, refreshing the AppImage list, closing the window and quitting."
+msgstr "Lisää pikanäppäimet hakuun, AppImage-luettelon päivittämiseen, ikkunan sulkemiseen ja ohjelmasta poistumiseen."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:63
+msgid "Improves sidebar and action-row presentation, and adds a symbolic application icon."
+msgstr "Parantaa sivupalkin ja toimintorivien esitystapaa sekä lisää symbolisen sovelluskuvakkeen."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:64
+msgid "Updates translations and adds GUI and AppStream metadata tests."
+msgstr "Päivittää käännökset ja lisää graafisen käyttöliittymän sekä AppStream-metatietojen testit."
+
+#: src/window.py:281
+msgid "Some search folders are not accessible"
+msgstr "Jotkin hakukansiot eivät ole käytettävissä"
+
+#: src/window.py:281
+msgid "Details"
+msgstr "Tiedot"
+
+#: src/window.py:176
+msgid "Folders without access"
+msgstr "Kansiot, joihin ei ole käyttöoikeutta"
+
+#: src/window.py:177
+msgid "Appseal can only see folders it was granted. Grant them in Flatseal or with the commands below, then refresh the list. A folder that no longer exists can be removed from the search folders."
+msgstr "Appseal näkee vain kansiot, joihin sille on annettu käyttöoikeus. Anna käyttöoikeus Flatsealissa tai alla olevilla komennoilla ja päivitä sitten luettelo. Hakukansioista voi poistaa kansion, jota ei enää ole."
+
+#: src/window.py:165
+msgid "Close"
+msgstr "Sulje"
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:51
+msgid "Improves folder-access diagnostics for AppImage search locations in Flatpak."
+msgstr "Parantaa Flatpakissa käytettävien AppImage-hakusijaintien kansio-oikeuksien diagnostiikkaa."
+
+#: data/io.github.tamikhui.Appseal.metainfo.xml.in:53
+msgid "Warns when a saved search folder is not accessible and shows commands to grant access."
+msgstr "Varoittaa, kun tallennettuun hakukansioon ei ole pääsyä, ja näyttää komennot käyttöoikeuden myöntämiseen."
+

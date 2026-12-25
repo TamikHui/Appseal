@@ -16,7 +16,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg" alt="GPL-3.0-or-later 라이선스"></a>
 </p>
 
-[English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · **한국어** · [Nederlands](README.nl.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+[English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · **한국어** · [Nederlands](README.nl.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
 Appseal은 **AppImage 애플리케이션**의 권한을 관리하는 그래픽 도구입니다. 선택한 권한에 따라 각 AppImage를 [bubblewrap](https://github.com/containers/bubblewrap)을 통해 실행합니다.
 
@@ -42,7 +42,7 @@ Appseal은 **AppImage 애플리케이션**의 권한을 관리하는 그래픽 �
 - **격리를 강화합니다.** seccomp 시스템 호출 필터, 격리된 `/tmp`, 중첩 샌드박스를 사용할 수 있습니다.
 - **변경 사항이 즉시 적용됩니다.** Appseal은 `~/.local/bin`의 실행 스크립트와 애플리케이션 메뉴 항목을 최신 상태로 유지합니다.
 - **파일을 옮겨도 설정이 유지됩니다.** 프로필은 현재 폴더가 아니라 애플리케이션에 연결됩니다.
-- **18개 언어를 지원합니다.** 기본적으로 시스템 언어를 사용합니다.
+- **20개 언어를 지원합니다.** 기본적으로 시스템 언어를 사용합니다.
 - **화면 크기에 맞춰 표시됩니다.** 360 px 너비의 좁은 화면과 모바일 크기 화면에도 창이 맞춰집니다.
 
 ## 설치
@@ -86,7 +86,7 @@ Appseal은 bubblewrap으로 AppImage 프로세스를 격리합니다. **Appseal 
 
 ## 언어
 
-러시아어, 브라질 포르투갈어, 유럽 포르투갈어, 이탈리아어, 영어, 독일어, 프랑스어, 폴란드어, 아랍어, 우크라이나어, 터키어, 스페인어, 일본어, 한국어, 네덜란드어, 베트남어, 중국어 간체 및 중국어 번체를 지원합니다.
+러시아어, 브라질 포르투갈어, 유럽 포르투갈어, 이탈리아어, 영어, 독일어, 프랑스어, 폴란드어, 아랍어, 우크라이나어, 터키어, 스페인어, 일본어, 한국어, 네덜란드어, 베트남어, 중국어 간체 및 중국어 번체를 지원합니다. 스웨덴어와 핀란드어도 지원합니다.
 
 - **자동 선택:** Appseal은 시스템 언어(`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`)를 사용합니다. 해당 언어의 번역이 없으면 인터페이스는 영어로 표시됩니다.
 - **수동 선택:** 모든 AppImage → 공통 설정 → 언어. 언어 이름은 해당 언어로 표시됩니다. 선택한 언어는 Appseal을 다시 시작한 후 적용되며, “시스템 기본값”을 선택하면 자동 선택으로 돌아갑니다.

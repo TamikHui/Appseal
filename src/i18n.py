@@ -23,12 +23,14 @@ DOMAIN = "appseal"
 # "en" is the language of the source strings; it has no separate .po file.
 LANGUAGES = {
     "ru": "Русский",
+    "sv": "Svenska",
     "pt_BR": "Português (Brasil)",
     "pt_PT": "Português (Portugal)",
     "it": "Italiano",
     "en": "English",
     "de": "Deutsch",
     "fr": "Français",
+    "fi": "Suomi",
     "pl": "Polski",
     "ar": "العربية",
     "uk": "Українська",

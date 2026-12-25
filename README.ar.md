@@ -16,7 +16,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg" alt="GPL-3.0-or-later license"></a>
 </p>
 
-[English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · **العربية**
+[English](README.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt_BR.md) · [Português (Portugal)](README.pt_PT.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · **العربية**
 
 <div dir="rtl" align="right">
 
@@ -43,12 +43,12 @@
 - مرشّح لاستدعاءات النظام (seccomp)، ومجلد `/tmp` معزول، وخيار استخدام صناديق رمل متداخلة.
 - تُطبَّق التغييرات فورًا. ويتولى Appseal تحديث سكربت التشغيل في `~/.local/bin` ومدخل التطبيق في قائمة التطبيقات.
 - تبقى الإعدادات محفوظة عند نقل ملف AppImage إلى مجلد آخر.
-- الواجهة متاحة بـ 18 لغة، وتُستخدم لغة النظام افتراضيًا (راجع [اللغات](#اللغات)).
+- الواجهة متاحة بـ 20 لغة، وتُستخدم لغة النظام افتراضيًا (راجع [اللغات](#اللغات)).
 - نافذة متكيفة: تعمل على الشاشات التي لا يقل عرضها عن 360 بكسل، بما فيها الهواتف. على الشاشات الضيقة تظهر قائمة التطبيقات والإعدادات بالتتابع، وعلى الشاشات الواسعة تظهر جنبًا إلى جنب.
 
 ## اللغات
 
-الروسية، والبرتغالية البرازيلية، والبرتغالية الأوروبية، والإيطالية، والإنجليزية، والألمانية، والفرنسية، والبولندية، والعربية، والأوكرانية، والتركية، والإسبانية، واليابانية، والصينية المبسطة، والصينية التقليدية。 وتتوفر أيضًا الكورية والهولندية والفيتنامية.
+الروسية، والبرتغالية البرازيلية، والبرتغالية الأوروبية، والإيطالية، والإنجليزية، والألمانية، والفرنسية، والبولندية، والعربية، والأوكرانية، والتركية، والإسبانية، واليابانية، والصينية المبسطة، والصينية التقليدية。 وتتوفر أيضًا الكورية والهولندية والفيتنامية. وتتوفر أيضًا السويدية والفنلندية.
 
 - **الاختيار الافتراضي:** يستخدم Appseal لغة النظام (`LANGUAGE` و`LC_ALL` و`LC_MESSAGES` و`LANG`). إذا لم تتوفر ترجمة للغة المحددة، تظهر الواجهة بالإنجليزية.
 - **الاختيار اليدوي:** «كل تطبيقات AppImage» ← «الإعدادات المشتركة» ← «اللغة». تُعرض أسماء اللغات بلغاتها الأصلية. يسري الاختيار بعد إعادة تشغيل Appseal؛ اختر «افتراضي النظام» للعودة إلى الاختيار التلقائي.
