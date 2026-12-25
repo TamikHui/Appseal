@@ -1,4 +1,4 @@
-project('appseal', version: '1.2.0', meson_version: '>= 0.59.0')
+project('appseal', version: '1.3.0', meson_version: '>= 0.59.0')
 
 i18n = import('i18n')
 

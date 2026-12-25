@@ -86,7 +86,7 @@ These permissions are granted to Appseal itself. Installing Appseal therefore me
 
 ## Languages
 
-Russian, Brazilian Portuguese, European Portuguese, Italian, English, German, French, Polish, Arabic, Ukrainian, Turkish, Spanish, Japanese, Simplified Chinese and Traditional Chinese. Korean, Dutch and Vietnamese are also available. Swedish and Finnish are also available.
+Russian, Brazilian Portuguese, European Portuguese, Italian, English, German, French, Polish, Arabic, Ukrainian, Turkish, Spanish, Japanese, Simplified Chinese and Traditional Chinese. Korean, Dutch, Vietnamese, Swedish and Finnish are also available.
 
 - **Automatic:** Appseal uses the system language (`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`). If there is no translation for it, the interface is in English.
 - **Manual:** All AppImages → Shared settings → Language. Language names are shown in their own language. The choice takes effect after a restart; "System default" restores automatic selection.

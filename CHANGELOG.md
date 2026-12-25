@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [1.3.0] — 2026-12-26
+
+### Added
+- Korean, Dutch, Vietnamese, Swedish and Finnish interface translations, bringing Appseal to 20 languages.
+- Localized README files for all five new languages; language navigation and language lists are updated throughout the documentation.
+
+### Changed
+- The primary “Run” action now stands alone as the prominent application action.
+- Application data details and the destructive delete action are grouped at the bottom of the settings page, separate from the frequent launch action. The existing confirmation dialog is retained.
+
 ## [1.2.0] — 2026-12-19
 
 ### Added

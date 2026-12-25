@@ -339,9 +339,7 @@ class AppsealWindow(Adw.ApplicationWindow):
         self.btn_log = Gtk.Button(label=_("Open"), valign=Gtk.Align.CENTER)
         self.btn_log.connect("clicked", lambda *_: self._open_log())
         self.row_log.add_suffix(self.btn_log)
-        self.row_data = Adw.ActionRow(title=_("Application data"), subtitle_lines=2,
-                                      subtitle=_("Private home folder, used when access to yours is off"))
-        for r in (self.row_file, self.sw_integrate, self.row_log, self.row_data):
+        for r in (self.row_file, self.sw_integrate, self.row_log):
             self.g_app.add(r)
         page.add(self.g_app)
 
@@ -356,8 +354,12 @@ class AppsealWindow(Adw.ApplicationWindow):
 
         # Destructive action is separated from Run and placed at the end of the page.
         self.g_danger = Adw.PreferencesGroup(
-            description=_("Only the app’s private sandbox data is deleted. The original AppImage file "
-                          "and its menu integration are kept."))
+            title=_("Application data"),
+            description=_("The settings and files the app saved in the sandbox’s private home folder will be deleted. "
+                          "Your own files are not affected. This cannot be undone."))
+        self.row_data = Adw.ActionRow(
+            title=_("Private home folder, used when access to yours is off"), subtitle_lines=2)
+        self.g_danger.add(self.row_data)
         self.btn_data = Adw.ButtonRow(title=_("Delete…"), start_icon_name="user-trash-symbolic")
         self.btn_data.add_css_class("destructive-action")
         self.btn_data.connect("activated", self._on_delete_data)
